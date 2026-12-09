@@ -78,6 +78,20 @@
        "key": "to",
        "label": "Link to page (optional, e.g. /interests/music)",
        "type": "text"
+      },
+      {
+       "key": "icon",
+       "label": "Icon",
+       "type": "select",
+       "options": [
+        "travel",
+        "music",
+        "gaming",
+        "learning",
+        "watching",
+        "photography",
+        "other"
+       ]
       }
      ]
     },
@@ -761,6 +775,77 @@
      "key": "imageAlt",
      "label": "Photo description",
      "type": "text"
+    }
+   ]
+  },
+  "photos": {
+   "label": "Photography",
+   "kind": "list",
+   "titleKey": "title",
+   "subtitleKey": "place",
+   "fields": [
+    {
+     "key": "src",
+     "label": "Photo (path like /photos/me.webp, or URL)",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "title",
+     "label": "Title",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "alt",
+     "label": "Description (for screen readers)",
+     "type": "text"
+    },
+    {
+     "key": "category",
+     "label": "Category",
+     "type": "select",
+     "options": [
+      "Landscape",
+      "Street",
+      "Portrait",
+      "Nature",
+      "Architecture",
+      "Night",
+      "Other"
+     ]
+    },
+    {
+     "key": "place",
+     "label": "Place",
+     "type": "text"
+    },
+    {
+     "key": "date",
+     "label": "Date taken (e.g. Mar 2026)",
+     "type": "text"
+    },
+    {
+     "key": "camera",
+     "label": "Camera / lens / settings",
+     "type": "text"
+    },
+    {
+     "key": "note",
+     "label": "Story behind the shot",
+     "type": "textarea"
+    },
+    {
+     "key": "width",
+     "label": "Width in px (optional, avoids layout shift)",
+     "type": "number",
+     "min": 1
+    },
+    {
+     "key": "height",
+     "label": "Height in px (optional)",
+     "type": "number",
+     "min": 1
     }
    ]
   }

@@ -21,12 +21,13 @@ export const about = {
   ],
   // Personal interests, shown as highlighted pills.
   hobbies: [
-    {label: 'Travelling', to: '/interests/travelling'},
-    {label: 'Listening to Music', to: '/interests/music'},
-    {label: 'Playing Video Games', to: '/interests/gaming'},
-    {label: 'Learning New Technologies', to: '/interests/learning'},
-    {label: 'Watching TV Series & Movies', to: '/interests/watching'},
-  ] as {label: string; to?: string}[],
+    {label: 'Travelling', to: '/interests/travelling', icon: 'travel'},
+    {label: 'Photography', to: '/interests/photography', icon: 'photography'},
+    {label: 'Listening to Music', to: '/interests/music', icon: 'music'},
+    {label: 'Playing Video Games', to: '/interests/gaming', icon: 'gaming'},
+    {label: 'Learning New Technologies', to: '/interests/learning', icon: 'learning'},
+    {label: 'Watching TV Series & Movies', to: '/interests/watching', icon: 'watching'},
+  ] as {label: string; to?: string; icon?: string}[],
   interests: [
     'Full-Stack Development',
     'Backend & APIs',
@@ -536,6 +537,18 @@ export const setup: SetupPart[] = [
   {part: 'Phone', group: 'Phones', name: 'iPhone 16 Pro', detail: 'US model · 128GB · Black', image: '/setup/iphone.webp', imageAlt: 'iPhone 16 Pro in black titanium, back and side'},
   {part: 'Secondary Phone', group: 'Phones', name: 'Redmi K20 Pro', detail: 'Global variant · 6GB RAM · 64GB · Blue', image: '/setup/redmi.webp', imageAlt: 'Redmi K20 Pro in blue, front'},
   {part: 'Laptop', group: 'Laptop', name: 'ASUS TUF F15', detail: 'Intel CPU · 16GB RAM · NVIDIA GeForce RTX 3050 4GB', image: '/setup/laptop.webp', imageAlt: 'ASUS TUF Gaming F15 laptop'},
+];
+
+export type Photo = {
+  src: string; title: string; alt?: string; category?: string; place?: string; date?: string; camera?: string; note?: string;
+  width?: number; height?: number;
+};
+/** Shots I have taken, shown on the Photography page (/interests/photography). Add {src, title, ...}; editable in /admin. */
+export const photos: Photo[] = [
+  {src: '/photos/liquid-gold.webp', title: 'Liquid Gold', alt: 'Sunset light breaking into gold ripples on dark water', category: 'Nature', place: 'Niladri Lake, Sunamganj', note: 'Gold never sits still; it only looks precious when it catches the light. The lake was just water for most of the day, and a few minutes of sunset made it priceless. Most of life is that: ordinary until the angle changes.', width: 1600, height: 2000},
+  {src: '/photos/the-lone-watch.webp', title: 'The Lone Watch', alt: 'A crow silhouetted on a power line against an overcast sky', category: 'Nature', place: 'Sunamganj Highway, Sunamganj', note: 'A crow on a wire, looking at the world like it owns the view. Whoever has the best seat is rarely the one working the hardest. Sometimes the wisest move is to sit still, watch the traffic of everyone else\'s panic, and not be in a hurry.', width: 1600, height: 2000},
+  {src: '/photos/after-hours.webp', title: 'After Hours', alt: 'A red neon sign blurred behind a rain-covered window at night', category: 'Night', place: 'Tanguar Haor, Sunamganj', note: 'Through a rain-soaked window, a sign you could read perfectly well by day becomes pure feeling. A little blur makes things beautiful. Perhaps clarity is overrated, and the best moments are the ones we can only half make out.', width: 1600, height: 2000},
+  {src: '/photos/911.webp', title: '911', alt: 'An airliner passing overhead between clouds and a concrete tower', category: 'Architecture', place: 'BRAC University, Dhaka', note: 'A plane flies past a building that hasn\'t moved in years, and both think they\'re the important one. Some of us are built to go places, others to be the ground someone leaves from. Neither can do without the other.', width: 1600, height: 2000},
 ];
 
 export type Learning = {title: string; note?: string; tags: string[]};

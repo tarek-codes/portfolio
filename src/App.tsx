@@ -19,6 +19,7 @@ const lazyPage = (name: 'TravelPage' | 'MusicPage' | 'WatchingPage' | 'GamingPag
 const TravelPage = lazyPage('TravelPage'), MusicPage = lazyPage('MusicPage'), WatchingPage = lazyPage('WatchingPage'),
   GamingPage = lazyPage('GamingPage'), LearningPage = lazyPage('LearningPage');
 import SetupPage from './pages/Setup';
+const PhotographyPage = lazy(() => import('./pages/Photography'));
 import ThemeToggle from './ThemeToggle';
 import SectionRail from './SectionRail';
 import {toneStyle} from './ui';
@@ -68,6 +69,10 @@ function Shell() {
                 <div style={{display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 8}}>
                   <div />
                   <HStack gap={2} align="center" wrap="wrap" justify="center">
+                    <span className="nav-sec" style={toneStyle('home')}>
+                      <Button label="Home" variant="ghost"
+                        onClick={() => { const l = getLenis(); if (l) l.scrollTo(0); else window.scrollTo({top: 0, behavior: 'smooth'}); }} />
+                    </span>
                     <span className="nav-sec" style={toneStyle('about')}><Button label="About" variant="ghost" href="#about" /></span>
                     <span className="nav-sec" style={toneStyle('experience')}><Button label="Experience" variant="ghost" href="#experience" /></span>
                     <span className="nav-sec" style={toneStyle('education')}><Button label="Education" variant="ghost" href="#education" /></span>
@@ -86,6 +91,7 @@ function Shell() {
                 <Route path="/" element={<Home />} />
                 <Route path="/projects/:slug" element={<ProjectPage />} />
                 <Route path="/interests/travelling" element={<TravelPage />} />
+                <Route path="/interests/photography" element={<PhotographyPage />} />
                 <Route path="/interests/music" element={<MusicPage />} />
                 <Route path="/interests/watching" element={<WatchingPage />} />
                 <Route path="/interests/gaming" element={<GamingPage />} />

@@ -1,3 +1,4 @@
+import {hobbyIcon, hobbyColor} from '../hobby-icons';
 import {VStack} from '@astryxdesign/core/VStack';
 import {HStack} from '@astryxdesign/core/HStack';
 import {Text} from '@astryxdesign/core/Text';
@@ -66,19 +67,21 @@ export default function Home() {
               <VStack gap={1.5}>
                 <Text color="secondary" size="sm">Outside of Work</Text>
                 <HStack gap={1.5} wrap="wrap">
-                  {about.hobbies.map((h) =>
+                  {about.hobbies.map((h) => {
+                    const icon = <Icon icon={hobbyIcon(h.icon)} size="xsm" color="inherit" />;
+                    return (
                     h.to?.startsWith('#') ? (
                       <a key={h.label} href={h.to} style={{textDecoration: 'none'}} aria-label={`${h.label}: jump to the section`}>
-                        <Badge label={`${h.label} →`} variant="neutral" />
+                        <Badge label={`${h.label} →`} variant={hobbyColor(h.icon)} icon={icon} />
                       </a>
                     ) : h.to ? (
                       <RouterLink key={h.label} to={h.to} style={{textDecoration: 'none'}} aria-label={`${h.label}: open page`}>
-                        <Badge label={`${h.label} →`} variant="neutral" />
+                        <Badge label={`${h.label} →`} variant={hobbyColor(h.icon)} icon={icon} />
                       </RouterLink>
                     ) : (
-                      <Badge key={h.label} label={h.label} variant="neutral" />
-                    ),
-                  )}
+                      <Badge key={h.label} label={h.label} variant={hobbyColor(h.icon)} icon={icon} />
+                    ));
+                  })}
                 </HStack>
               </VStack>
             </VStack>
