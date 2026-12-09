@@ -36,9 +36,21 @@ const skillBrand = {
   Redis: siRedis, Docker: siDocker, Git: siGit, Celery: siCelery, Postman: siPostman, Figma: siFigma,
 };
 
-export const skillIcons: Record<string, ReturnType<typeof make>> = Object.fromEntries(
-  Object.entries(skillBrand).map(([k, v]) => [k, make(v.path)]),
-);
+/** A letter of a language's own script as an icon (for the spoken languages), drawn in the pill's colour. */
+const glyph = (ch: string) =>
+  function GlyphIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" overflow="visible" {...props}>
+        <text x="12" y="13" textAnchor="middle" dominantBaseline="central" fontSize="27" fontWeight="700" fill="currentColor"
+          fontFamily="'Noto Sans Bengali', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Segoe UI', system-ui, sans-serif">{ch}</text>
+      </svg>
+    );
+  };
+
+export const skillIcons: Record<string, ReturnType<typeof make>> = {
+  ...Object.fromEntries(Object.entries(skillBrand).map(([k, v]) => [k, make(v.path)])),
+  Bangla: glyph('অ'), English: glyph('A'), Japanese: glyph('あ'),
+};
 
 /** Brand colours for skills with no logo in simple-icons (and the spoken languages). */
 const extraColors: Record<string, string> = {

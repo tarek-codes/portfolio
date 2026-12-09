@@ -16,7 +16,7 @@ export const profile = {
 export const about = {
   photo: '/img_trk.jpeg',
   paragraphs: [
-    'I’m Tarek, or Shrabon to the people who know me best. I’m a software engineer from Dhaka who’s happiest when a messy idea turns into something that actually works, and who would rather ship it than just talk about it.',
+    'Hello, I’m Tarek. I’m a software engineer from Dhaka who’s happiest when a messy idea turns into something that actually works, and who would rather ship it than just talk about it.',
     'Away from the keyboard you’ll find me exploring Bangladesh, lost in a playlist, or halfway through another series. And somewhere in the group chat, I’m usually the one making everyone laugh.',
   ],
   // Personal interests, shown as highlighted pills.
