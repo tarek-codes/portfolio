@@ -14,7 +14,7 @@ import {profile, about, experience, education, projects, skills, achievements} f
 import {Logo, Section, BulletList, SkillPill} from '../ui';
 import {Icon} from '@astryxdesign/core/Icon';
 import {brandIcons, skillIcons} from '../icons';
-import {XMarkIcon, MapPinIcon, ComputerDesktopIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon} from '@heroicons/react/24/outline';
+import {CalendarDaysIcon, XMarkIcon, MapPinIcon, ComputerDesktopIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon} from '@heroicons/react/24/outline';
 import ProjectSlider from '../ProjectSlider';
 import {PhotoWreath} from '../ForestFlora';
 
@@ -159,12 +159,12 @@ export default function Home() {
                 <div className="inst-hero-shade" />
                 <button type="button" className="inst-close" aria-label="Close" onClick={() => setSchool(null)}><XMarkIcon /></button>
                 <div className="inst-hero-text">
-                  <small>{school.when}</small>
                   <h3>{school.school}</h3>
                 </div>
               </div>
               <div className="inst-body">
                 <HStack gap={2} wrap="wrap">
+                  {school.when && <Badge label={school.when} variant="neutral" icon={<Icon icon={CalendarDaysIcon} size="xsm" color="inherit" />} />}
                   <Badge label={school.degree} variant="neutral" icon={<Icon icon={AcademicCapIcon} size="xsm" color="inherit" />} />
                   <Badge label={school.location ?? school.where} variant="neutral" icon={<Icon icon={MapPinIcon} size="xsm" color="inherit" />} />
                 </HStack>
