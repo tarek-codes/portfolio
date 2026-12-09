@@ -10,12 +10,12 @@ import {Link} from '@astryxdesign/core/Link';
 import {Button} from '@astryxdesign/core/Button';
 import {Token} from '@astryxdesign/core/Token';
 import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
-import {travel, playlists, watched, games, learning, type Place, type Spot} from '../content';
+import {travel, playlists, favartists, favgenres, favsongs, listened, nowplaying, favalbums, type Song, watched, games, learning, type Place, type Spot} from '../content';
 import {DISTRICTS} from '../bd-map';
 import TravelMap from '../TravelMap';
 import {Section} from '../ui';
 import {InterestShell} from './shell';
-import {MusicalNoteIcon, FilmIcon, TvIcon, PuzzlePieceIcon, LightBulbIcon} from '@heroicons/react/24/outline';
+import {SpeakerWaveIcon, RectangleStackIcon, MicrophoneIcon, TagIcon, HeartIcon, ClockIcon, MusicalNoteIcon, FilmIcon, TvIcon, PuzzlePieceIcon, LightBulbIcon} from '@heroicons/react/24/outline';
 
 /* ---------------- Travelling ---------------- */
 
@@ -194,16 +194,133 @@ export function TravelPage() {
 
 /* ---------------- Music ---------------- */
 
+const cover = {border: '1px solid rgba(128,128,128,0.35)'} as const;
+
+/** A round or square picture that falls back to the first letter when there is none. */
+function Pic({src, name, round, size, fill}: {src?: string; name: string; round?: boolean; size: number; fill?: boolean}) {
+  const r = round ? '50%' : 10;
+  const w = fill ? '100%' : size;
+  return src ? (
+    <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" style={{...cover, width: w, height: w, objectFit: 'cover', borderRadius: r, flex: 'none', display: 'block'}} />
+  ) : (
+    <div aria-hidden="true" style={{...cover, width: w, height: w, borderRadius: r, flex: 'none', display: 'grid', placeItems: 'center', fontWeight: 600, fontSize: size / 3}}>{name.slice(0, 1)}</div>
+  );
+}
+
+function SongRow({s, n, big}: {s: Song; n: number; big?: boolean}) {
+  const body = (
+    <HStack gap={3} align="center" style={{minWidth: 0}}>
+      <Text color="secondary" size="sm" style={{width: 22, flex: 'none', fontVariantNumeric: 'tabular-nums'}}>{String(n).padStart(2, '0')}</Text>
+      <Pic src={s.image} name={s.title} size={big ? 64 : 48} />
+      <VStack gap={0.5} style={{minWidth: 0}}>
+        <Text weight="semibold" style={{overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>{s.title}</Text>
+        <Text color="secondary" size="sm" style={{overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>{s.artist}</Text>
+        {big && s.note && <Text color="secondary" size="sm" textWrap="pretty">{s.note}</Text>}
+      </VStack>
+    </HStack>
+  );
+  return s.link ? <a href={s.link} target="_blank" rel="noreferrer" style={{color: 'inherit', textDecoration: 'none'}} aria-label={`${s.title} by ${s.artist}: open`}>{body}</a> : body;
+}
+
 export function MusicPage() {
+  const nothing = !nowplaying.length && !favalbums.length && !favartists.length && !favgenres.length && !favsongs.length && !listened.length && !playlists.length;
   return (
     <InterestShell
       title="Music"
-      intro="Music follows me everywhere: while coding, while travelling, while doing nothing at all. These are my playlists.">
-      {playlists.length === 0 ? (
+      intro="Music follows me everywhere: while coding, while travelling, while doing nothing at all. These are the artists, genres and songs that keep me company.">
+      {nothing && (
         <Section id="playlists" title="Playlists" icon={MusicalNoteIcon}>
-          <Text color="secondary">My playlists are being curated. Check back soon.</Text>
+          <Text color="secondary">My music taste is being curated. Check back soon.</Text>
         </Section>
-      ) : (
+      )}
+
+      {nowplaying.length > 0 && (
+        <Section id="nowplaying" title="Currently Listening" icon={SpeakerWaveIcon}>
+          <div data-stagger style={{display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))'}}>
+            {nowplaying.map((s, i) => <div key={s.title + s.artist + i} data-item><SongRow s={s} n={i + 1} big /></div>)}
+          </div>
+        </Section>
+      )}
+
+      {favartists.length > 0 && (
+        <Section id="artists" title="Favourite Artists" icon={MicrophoneIcon}>
+          <div data-stagger style={{display: 'grid', gap: 28, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 150px), 1fr))'}}>
+            {favartists.map((a) => {
+              const inner = (
+                <VStack gap={2} align="center" style={{textAlign: 'center'}}>
+                  <Pic src={a.image} name={a.name} round size={132} />
+                  <Text weight="semibold" textWrap="balance">{a.name}</Text>
+                  {a.note && <Text color="secondary" size="sm" textWrap="pretty">{a.note}</Text>}
+                </VStack>
+              );
+              return (
+                <div key={a.name} data-item>
+                  {a.link ? <a href={a.link} target="_blank" rel="noreferrer" style={{color: 'inherit', textDecoration: 'none'}} aria-label={`${a.name}: open`}>{inner}</a> : inner}
+                </div>
+              );
+            })}
+          </div>
+        </Section>
+      )}
+
+      {favgenres.length > 0 && (
+        <Section id="genres" title="Favourite Genres" icon={TagIcon}>
+          <div data-stagger>
+            <HStack gap={3} wrap="wrap">
+              {favgenres.map((g) => (
+                <div key={g.name} data-item title={g.note}>
+                  <HStack gap={2} align="center" style={{...cover, borderRadius: 999, padding: '6px 18px 6px 6px'}}>
+                    <Pic src={g.image} name={g.name} round size={36} />
+                    <Text weight="semibold">{g.name}</Text>
+                  </HStack>
+                </div>
+              ))}
+            </HStack>
+          </div>
+        </Section>
+      )}
+
+      {favsongs.length > 0 && (
+        <Section id="favsongs" title="Favourite Songs" icon={HeartIcon}>
+          <div data-stagger style={{display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))'}}>
+            {favsongs.map((s, i) => <div key={s.title + s.artist} data-item><SongRow s={s} n={i + 1} big /></div>)}
+          </div>
+        </Section>
+      )}
+
+      {favalbums.length > 0 && (
+        <Section id="albums" title="Favourite Albums" icon={RectangleStackIcon}>
+          <div data-stagger style={{display: 'grid', gap: 28, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 170px), 1fr))'}}>
+            {favalbums.map((a) => {
+              const inner = (
+                <VStack gap={2}>
+                  <div style={{aspectRatio: '1 / 1'}}><Pic src={a.image} name={a.title} size={170} fill /></div>
+                  <VStack gap={0.5}>
+                    <Text weight="semibold" textWrap="balance">{a.title}</Text>
+                    <Text color="secondary" size="sm">{a.artist}</Text>
+                    {a.note && <Text color="secondary" size="sm" textWrap="pretty">{a.note}</Text>}
+                  </VStack>
+                </VStack>
+              );
+              return (
+                <div key={a.title + a.artist} data-item>
+                  {a.link ? <a href={a.link} target="_blank" rel="noreferrer" style={{color: 'inherit', textDecoration: 'none'}} aria-label={`${a.title} by ${a.artist}: open`}>{inner}</a> : inner}
+                </div>
+              );
+            })}
+          </div>
+        </Section>
+      )}
+
+      {listened.length > 0 && (
+        <Section id="listened" title="Songs I've Listened To" icon={ClockIcon}>
+          <div data-stagger style={{display: 'grid', gap: 18, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))'}}>
+            {listened.map((s, i) => <div key={s.title + s.artist + i} data-item><SongRow s={s} n={i + 1} /></div>)}
+          </div>
+        </Section>
+      )}
+
+      {playlists.length > 0 && (
         <Section id="playlists" title="Playlists" icon={MusicalNoteIcon}>
           <div data-stagger>
             <Grid columns={{minWidth: 320, max: 2}} gap={4}>

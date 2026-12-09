@@ -6,6 +6,7 @@ import {Text} from '@astryxdesign/core/Text';
 import {Icon} from '@astryxdesign/core/Icon';
 import type {Project} from './content';
 import {skillColor} from './icons';
+import {TitleSprout} from './ForestFlora';
 
 export function Logo({src, name, bg, initials}: {src?: string; name: string; bg?: string; initials?: string}) {
   return (
@@ -33,6 +34,12 @@ export const TONES: Record<string, [string, string, string, string]> = {
   skills: ['#ddd6fe', '#4c1d95', '#4c1d95', '#ddd6fe'],
   achievements: ['#fed7aa', '#7c2d12', '#7c2d12', '#fed7aa'],
   home: ['#e5e7eb', '#111827', '#374151', '#f3f4f6'],
+  artists: ['#fbcfe8', '#831843', '#831843', '#fbcfe8'],
+  genres: ['#ddd6fe', '#4c1d95', '#4c1d95', '#ddd6fe'],
+  favsongs: ['#fecdd3', '#881337', '#881337', '#fecdd3'],
+  listened: ['#bae6fd', '#0c4a6e', '#0c4a6e', '#bae6fd'],
+  nowplaying: ['#bbf7d0', '#14532d', '#14532d', '#bbf7d0'],
+  albums: ['#fed7aa', '#7c2d12', '#7c2d12', '#fed7aa'],
   shots: ['#e9d5ff', '#581c87', '#581c87', '#e9d5ff'],
   overview: ['#99f6e4', '#134e4a', '#134e4a', '#99f6e4'],
   highlights: ['#fef08a', '#713f12', '#713f12', '#fef08a'],
@@ -65,6 +72,7 @@ export function Section({id, title, icon, children}: {id: string; title: string;
           style={toneStyle(id)}>
           {icon && <Icon icon={icon} size="lg" color="inherit" />}
           <Heading level={2} type="display-3" color="inherit">{title}</Heading>
+          {id !== 'about' && <TitleSprout />}
         </div>
       </div>
       {children}

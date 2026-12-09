@@ -1,7 +1,7 @@
 // Single source of truth for portfolio content. Sources: CV (2026), GitHub, old portfolio.
 export const profile = {
   name: 'Tarek Alam Bhuiyan',
-  role: 'Software Engineer · AI-Native Full-Stack Developer',
+  role: 'Software Engineer · AI-Native Full-Stack Developer · Generalist',
   summary:
     'Based in Dhaka, Bangladesh, I build full-stack web applications, backend services and AI systems: REST APIs, authentication, real-time features, RAG pipelines and ML models. BSc in Computer Science & Engineering from BRAC University, with a solid footing in data structures, algorithms and system design.',
   email: 'tarekalambhuiyan@gmail.com',
@@ -92,7 +92,7 @@ export const experience: (Org & {kind: ExperienceKind; role: string; org: string
   },
 ];
 
-export const education: (Org & {degree: string; school: string; when: string; where: string; note: string})[] = [
+export const education: (Org & {degree: string; school: string; when: string; where: string; note: string; location?: string; lat?: number; lon?: number; bio?: string; image?: string; imageAlt?: string})[] = [
   {
     degree: 'BSc in Computer Science & Engineering',
     school: 'BRAC University',
@@ -100,6 +100,9 @@ export const education: (Org & {degree: string; school: string; when: string; wh
     when: 'Jan 2022 – Jan 2026',
     where: 'Dhaka',
     note: 'Thesis: XEB-FuseNet, a multimodal deep-learning framework for thoracic disease diagnosis.',
+    location: 'Kha 224, Bir Uttam Rafiqul Islam Avenue, Merul Badda, Dhaka', lat: 23.7735, lon: 90.4242,
+    bio: 'A private research university in Dhaka, founded in 2001 as a branch of Sir Fazle Hasan Abed\u2019s BRAC. This is where I earned my BSc in Computer Science & Engineering and wrote my thesis.',
+    image: '/institutions/bracu.webp', imageAlt: 'An aerial view of the BRAC University campus in Merul Badda, with its solar roof, green rooftop field and green facade',
   },
   {
     degree: 'Higher Secondary Certificate (HSC), Science',
@@ -108,6 +111,9 @@ export const education: (Org & {degree: string; school: string; when: string; wh
     when: 'Jan 2019 – Dec 2020',
     where: 'Dhaka',
     note: '',
+    location: 'Mohammadpur, Dhaka', lat: 23.767, lon: 90.368,
+    bio: 'A public co-educational school and college in Dhaka with more than 3,500 students. I completed my Higher Secondary Certificate here, in the Science group.',
+    image: '/institutions/mmsc.webp', imageAlt: 'The main academic building of Government Mohammadpur Model School and College behind its playground',
   },
   {
     degree: 'Secondary School Certificate (SSC), Science',
@@ -116,6 +122,9 @@ export const education: (Org & {degree: string; school: string; when: string; wh
     when: 'Jan 2017 – Dec 2018',
     where: 'Dhaka',
     note: '',
+    location: 'Mirpur Road, Lalmatia, Dhaka 1215', lat: 23.75755, lon: 90.37542,
+    bio: 'A public boys\u2019 school on Mirpur Road. It sheltered the Mukti Bahini during the Liberation War, and it is where I finished my Secondary School Certificate, in the Science group.',
+    image: '/institutions/dgbhs.webp', imageAlt: 'The school building and playground of Dhanmondi Government Boys\u2019 High School',
   },
 ];
 
@@ -175,6 +184,26 @@ export const projects: Project[] = [
       'Built on the Symile-MIMIC dataset.',
     ],
     stack: ['PyTorch', 'InceptionV3', 'ResNet1D', 'MLP', 'Grad-CAM'],
+  },
+  {
+    slug: 'fishlens',
+    name: 'FishLens',
+    kind: 'Capstone · Deep Learning · Full-Stack',
+    summary:
+      'Identifies 28 freshwater fish species from a single photo with 99.89% accuracy, Grad-CAM explanations and an 83 MB INT8 model that runs in ~75 ms on a CPU.',
+    overview:
+      'My final capstone for the SICIP Machine Learning & Deep Learning Certification at BRAC University. Fish markets in Bangladesh still sort fish by eye, which is slow and error-prone for look-alikes such as Rui, Katla and Mrigal. FishLens takes one fish photo and returns the top species with English, Bangla and scientific names, confidence scores, a "Not sure" warning below a validation-calibrated threshold, and Grad-CAM heatmaps that show what drove the decision.',
+    highlights: [
+      'Test Macro-F1 of 0.9984 and 99.89% top-1 accuracy on a held-out set of 4,740 images, evaluated once after the model was frozen.',
+      'Leakage-free splits: perceptual-hash deduplication found 3,234 near-duplicate groups before the 70/15/15 split.',
+      '30 MLflow runs across 6 pretrained backbones and 3 study stages; the winner is ViT-B/16 with a custom FishLensHead.',
+      'Deployed as an 83.25 MB INT8 ONNX model, about 76% smaller, at ~75 ms per image on a CPU with no accuracy loss.',
+      'Honest about limits: accuracy falls to 56.89% on out-of-distribution photos from other regions, which is the main next step.',
+      'A FastAPI + Next.js workbench with batch prediction, 8-model comparison and a species atlas, plus a lightweight Streamlit app, both in Docker.',
+    ],
+    stack: ['PyTorch', 'ViT-B/16', 'ONNX', 'MLflow', 'FastAPI', 'Next.js', 'Docker'],
+    hero: '/shots/fishlens-prediction.jpg',
+    code: 'https://github.com/tarek-codes/Fish_Species_Recognition_System',
   },
   {
     slug: 'assignflow',
@@ -514,6 +543,24 @@ export const travel: Place[] = [
 export type Playlist = {name: string; description: string; href: string; embed?: string};
 /** Playlists: add {name, description, href} (and optionally a Spotify/YouTube embed URL). */
 export const playlists: Playlist[] = [];
+
+export type Artist = {name: string; image?: string; link?: string; note?: string};
+/** Artists I love, shown on the Music page. Add them in /admin with the search. */
+export const favartists: Artist[] = [];
+
+export type Genre = {name: string; image?: string; note?: string};
+/** Genres I love, shown on the Music page. */
+export const favgenres: Genre[] = [];
+
+export type Song = {title: string; artist: string; image?: string; link?: string; note?: string};
+/** My favourite songs: the ones I come back to. */
+export const favsongs: Song[] = [];
+/** Songs I have listened to. */
+export const listened: Song[] = [];
+/** What I am listening to right now. */
+export const nowplaying: Song[] = [];
+/** My favourite albums (title = the album, artist = who made it). */
+export const favalbums: Song[] = [];
 
 export type Watched = {title: string; year?: string; kind: 'series' | 'movie'; poster?: string; rating?: number; note?: string; link?: string; watchedOn?: string};
 /** Series and movies I have watched: add {title, year, kind, note}. */

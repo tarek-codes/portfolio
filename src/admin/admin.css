@@ -53,3 +53,5 @@ textarea.adm-input { resize: vertical; line-height: 1.5; }
 .adm-hit-body { flex: 1; min-width: 0; }
 .adm-hit-body p { margin: 2px 0 0; font-size: 13px; }
 @media (max-width: 760px) { .adm-layout { grid-template-columns: 1fr; } .adm-nav { flex-direction: row; flex-wrap: wrap; position: static; } }
+
+.adm-hit img.adm-sq, .adm-hit .adm-sq, .adm-thumb.adm-sq { width: 56px; height: 56px; }

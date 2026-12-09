@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 import gsap from 'gsap';
 import {profile} from './content';
 import {visitorCount} from './visitors';
+import {FooterGrowth} from './ForestFlora';
 import './footer.css';
 
 const lift = (el: HTMLElement, y: number) => gsap.to(el, {y, duration: 0.35, ease: 'power3.out', overwrite: 'auto'});
@@ -11,6 +12,7 @@ export default function Footer() {
   useEffect(() => { void visitorCount().then(setVisitors); }, []);
   return (
     <footer className="tfoot" data-footer>
+      <FooterGrowth />
       <div className="tf-wrap">
         <div className="tf-cta" data-foot-in>
           <div>

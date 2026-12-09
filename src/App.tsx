@@ -1,4 +1,5 @@
 import {Suspense, lazy, useCallback, useEffect, useState} from 'react';
+import {flushSync} from 'react-dom';
 import {BrowserRouter, Route, Routes, useLocation} from 'react-router-dom';
 import {Theme} from '@astryxdesign/core/theme';
 import {Layout, LayoutContent} from '@astryxdesign/core/Layout';
@@ -6,8 +7,12 @@ import {VStack} from '@astryxdesign/core/VStack';
 import {HStack} from '@astryxdesign/core/HStack';
 import {Button} from '@astryxdesign/core/Button';
 import '../astryx-themes'; // loads the theme's CSS and fonts
-import {siteTheme} from './theme';
-import {DARK, LIGHT} from './palette';
+import {themeFor} from './theme';
+import {vibeById, type VibeId} from './themes';
+import {setFloodColors} from './theme-rain/engine';
+import ThemePicker from './ThemePicker';
+import BinaryRain from './BinaryRain';
+import './vibes.css';
 import {getLenis, useMotion} from './motion';
 import Home from './pages/Home';
 import ProjectPage from './pages/ProjectPage';
@@ -33,13 +38,32 @@ function Shell() {
     window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
   );
   const {pathname} = useLocation();
+  const [vibeId, setVibeId] = useState<VibeId>(() => {
+    try { return vibeById(localStorage.getItem('pf-vibe') ?? '').id; } catch { return 'classic'; }
+  });
+  const vibe = vibeById(vibeId);
   useEffect(() => {
-    const c = mode === 'dark' ? DARK : LIGHT;
-    document.documentElement.dataset.theme = mode;
-    document.documentElement.style.backgroundColor = c.bg;
-    document.documentElement.style.setProperty('--bg', c.bg);
-    document.documentElement.style.setProperty('--fg', c.ink);
-  }, [mode]);
+    const c = mode === 'dark' ? vibe.dark : vibe.light;
+    const root = document.documentElement;
+    root.dataset.theme = mode;
+    root.dataset.vibe = vibe.id;
+    root.style.backgroundColor = c.bg;
+    const vars: Record<string, string> = {'--bg': c.bg, '--fg': c.ink, '--surface': c.surface, '--muted': c.muted, '--line': c.border, '--ink2': c.ink2, '--accent': c.accent, '--on-accent': c.onAccent};
+    for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
+    setFloodColors(vibe.light.bg, vibe.dark.bg);
+  }, [mode, vibe]);
+  useEffect(() => { void vibe.loadFonts?.(); }, [vibe]); // a saved theme brings its fonts in when the page opens
+
+  /** Picks a look: waits for its fonts, then swaps the whole page with a quick cross-fade. */
+  const pickVibe = useCallback(async (id: VibeId) => {
+    const next = vibeById(id);
+    try { await next.loadFonts?.(); } catch { /* the page still switches, with fallback fonts */ }
+    try { localStorage.setItem('pf-vibe', id); } catch { /* private mode: the choice just isn't remembered */ }
+    const swap = () => flushSync(() => setVibeId(id));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const doc = document as Document & {startViewTransition?: (cb: () => void) => unknown};
+    if (doc.startViewTransition && !reduced) doc.startViewTransition(swap); else swap();
+  }, []);
   useContentVersion(); // re-render when edited content arrives
   const isHome = pathname === '/';
   const [pageTick, setPageTick] = useState(0); // bumps when an on-demand page has mounted
@@ -59,7 +83,7 @@ function Shell() {
   }, [pathname]);
 
   return (
-    <Theme theme={siteTheme} mode={mode}>
+    <Theme theme={themeFor(vibe)} mode={mode}>
       <Layout
         content={
           <LayoutContent role="main" padding={6} style={{paddingBlock: 'var(--page-pad)'}}>
@@ -80,7 +104,8 @@ function Shell() {
                     <span className="nav-sec" style={toneStyle('skills')}><Button label="Skills" variant="ghost" href="#skills" /></span>
                     <span className="nav-sec" style={toneStyle('achievements')}><Button label="Achievements" variant="ghost" href="#achievements" /></span>
                   </HStack>
-                  <HStack justify="end" align="center">
+                  <HStack justify="end" align="center" gap={2}>
+                    <ThemePicker vibe={vibe.id} mode={mode} onPick={pickVibe} />
                     <ThemeToggle mode={mode} onChange={setMode} />
                   </HStack>
                 </div>
@@ -106,6 +131,7 @@ function Shell() {
           </LayoutContent>
         }
       />
+      {vibe.id === 'terminal' && <BinaryRain mode={mode} />}
       <SectionRail pathname={pathname} />
       {isHome && <Footer />}
     </Theme>

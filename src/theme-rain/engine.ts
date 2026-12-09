@@ -70,6 +70,12 @@ const THEMES: Record<ThemeName, { bg: string; ring: string }> = {
   dark: { bg: DARK.bg, ring: "rgba(255, 255, 255, 0.10)" },
 };
 
+/** The page looks change with the chosen theme, so the flood is told the backgrounds of the current one. */
+export function setFloodColors(light: string, dark: string) {
+  THEMES.light.bg = light;
+  THEMES.dark.bg = dark;
+}
+
 const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 /* the flood grows steadily and lands at full speed, with no slow tail while it crawls into the corners */
 const FLOOD_EASE = "cubic-bezier(0.4, 0.15, 0.55, 0.95)";

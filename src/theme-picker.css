@@ -1,0 +1,14 @@
+.vp-list { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.vp-card {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 12px 8px 8px; cursor: pointer; text-align: left; font: inherit; color: inherit;
+  background: transparent; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 12px; transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.vp-card:hover { background: color-mix(in srgb, currentColor 7%, transparent); transform: translateX(2px); }
+.vp-card.on { border-color: currentColor; background: color-mix(in srgb, currentColor 9%, transparent); }
+.vp-card:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.vp-prev { flex: none; width: 64px; height: 44px; border: 1px solid; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 9px; }
+.vp-prev b { font-size: 15px; line-height: 1; font-weight: 700; }
+.vp-prev i { display: block; height: 4px; width: 30px; border-radius: 2px; }
+.vp-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.vp-text strong { font-size: 14px; }
+.vp-text small { font-size: 12px; opacity: 0.7; }

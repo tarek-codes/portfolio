@@ -7,6 +7,7 @@
 //   PUT    /api/content/:name        {value}  (auth)   save a collection
 //   DELETE /api/content/:name                 (auth)   drop edits, back to the built-in default
 //   GET    /api/search?type=&q=      (auth)  movie / series search
+//   GET    /api/music?type=&q=       (auth)  artist / track / album / genre search (Deezer's free public API)
 //   GET    /api/letterboxd?user=     (auth)  a Letterboxd diary (public RSS feed)
 // The password is never stored: only an scrypt hash of it (ADMIN_PASSWORD_HASH), plus a secret for signing sessions.
 import crypto from 'node:crypto';
@@ -342,6 +343,39 @@ async function letterboxd(user) {
   return {source: 'Letterboxd', results};
 }
 
+/* ---------------- music search (Deezer's public API: free, no key) ---------------- */
+
+const musicCache = new Map();
+let genreList;
+async function music(type, q) {
+  if (!['artist', 'track', 'album', 'genre'].includes(type)) throw new HttpError(400, 'type must be artist, track, album or genre.');
+  q = String(q || '').trim();
+  if (type !== 'genre' && (q.length < 2 || q.length > 100)) throw new HttpError(400, 'Type at least 2 characters.');
+  const key = `${type}|${q.toLowerCase()}`;
+  const hit = musicCache.get(key);
+  if (hit && Date.now() - hit.at < 10 * 60 * 1000) return hit.data;
+  let results;
+  if (type === 'genre') {
+    genreList ||= (await getJson('https://api.deezer.com/genre')).data || [];
+    results = genreList
+      .filter((g) => g.id !== 0 && g.name.toLowerCase().includes(q.toLowerCase()))
+      .map((g) => ({title: g.name, subtitle: '', artist: '', image: g.picture_big || '', link: ''}));
+  } else if (type === 'artist') {
+    const d = await getJson(`https://api.deezer.com/search/artist?limit=12&q=${encodeURIComponent(q)}`);
+    results = (d.data || []).map((a) => ({title: a.name, subtitle: '', artist: '', image: a.picture_big || '', link: a.link || ''}));
+  } else if (type === 'album') {
+    const d = await getJson(`https://api.deezer.com/search/album?limit=15&q=${encodeURIComponent(q)}`);
+    results = (d.data || []).map((a) => ({title: a.title, subtitle: '', artist: a.artist?.name || '', image: a.cover_big || '', link: a.link || ''}));
+  } else {
+    const d = await getJson(`https://api.deezer.com/search/track?limit=15&q=${encodeURIComponent(q)}`);
+    results = (d.data || []).map((s) => ({title: s.title_short || s.title, subtitle: s.album?.title || '', artist: s.artist?.name || '', image: s.album?.cover_big || '', link: s.link || ''}));
+  }
+  const data = {source: 'Deezer', results};
+  if (musicCache.size > 200) musicCache.clear();
+  musicCache.set(key, {at: Date.now(), data});
+  return data;
+}
+
 /* ---------------- routes ---------------- */
 
 export async function handle({method, url, headers = {}, body, ip = 'unknown'}) {
@@ -390,6 +424,7 @@ export async function handle({method, url, headers = {}, body, ip = 'unknown'}) 
     }
 
     if (method === 'GET' && p === '/api/search') { checkToken(headers); return json(200, await search(u.searchParams.get('type'), u.searchParams.get('q'))); }
+    if (method === 'GET' && p === '/api/music') { checkToken(headers); return json(200, await music(u.searchParams.get('type'), u.searchParams.get('q'))); }
     if (method === 'GET' && p === '/api/letterboxd') { checkToken(headers); return json(200, await letterboxd(u.searchParams.get('user'))); }
 
     throw new HttpError(404, 'Not found.');

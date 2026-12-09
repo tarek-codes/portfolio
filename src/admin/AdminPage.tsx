@@ -6,6 +6,7 @@ import type {Watched} from '../content';
 import {ApiError, api, getToken, setToken} from './api';
 import {FieldsForm} from './Form';
 import MediaSearch from './MediaSearch';
+import MusicSearch, {MUSIC, MUSIC_TABS} from './MusicSearch';
 import './admin.css';
 
 type Obj = Record<string, unknown>;
@@ -121,6 +122,7 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
       setMsg({kind: 'ok', text: 'Reset to the default.'});
     } catch (e) { setMsg({kind: 'err', text: (e as Error).message}); } finally { setBusy(false); }
   };
+  const addMusic = async (adds: Obj[]) => { await save([...list, ...adds], `Added ${adds.length} to "${def.label}".`); };
   const addMedia = async (adds: Watched[]) => { await save([...list, ...adds], `Added ${adds.length} to your watched list.`); };
 
   return (
@@ -128,7 +130,7 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
       <header className="adm-top">
         <div>
           <h1>Admin</h1>
-          <p className="adm-muted">Saving to {info.storage === 'upstash' ? 'the cloud database' : 'a local file'} · movie and series search via {info.tmdb ? 'TMDB' : 'TVmaze and Wikipedia'}</p>
+          <p className="adm-muted">Saving to {info.storage === 'upstash' ? 'the cloud database' : 'a local file'} · movie and series search via {info.tmdb ? 'TMDB' : 'TVmaze and Wikipedia'} · music search via Deezer</p>
         </div>
         <div className="adm-row-actions">
           <button className="adm-btn adm-secondary" onClick={() => navigate('/')}>View site</button>
@@ -138,16 +140,26 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
 
       <div className="adm-layout">
         <nav className="adm-nav" aria-label="Content">
-          {COLLECTION_NAMES.map((n) => (
-            <button key={n} className={n === name ? 'on' : ''} onClick={() => pick(n)}>{COLLECTIONS[n].label}</button>
+          {COLLECTION_NAMES.filter((n) => n !== 'playlists' && (!MUSIC[n] || n === MUSIC_TABS[0].name)).map((n) => (
+            // the four music lists share one entry here; its tabs switch between them
+            MUSIC[n]
+              ? <button key="music" className={MUSIC[name] ? 'on' : ''} onClick={() => pick(MUSIC_TABS[0].name)}>Music</button>
+              : <button key={n} className={n === name ? 'on' : ''} onClick={() => pick(n)}>{COLLECTIONS[n].label}</button>
           ))}
         </nav>
 
         <main className="adm-main">
           <div className="adm-main-head">
-            <h2>{def.label}</h2>
-            <button className="adm-btn adm-secondary" onClick={() => void reset()} disabled={busy}>Reset to default</button>
+            <h2>{MUSIC[name] ? 'Music' : def.label}</h2>
+            <button className="adm-btn adm-secondary" onClick={() => void reset()} disabled={busy}>{MUSIC[name] ? `Reset ${def.label.toLowerCase()}` : 'Reset to default'}</button>
           </div>
+          {MUSIC[name] && (
+            <div className="adm-tabs" role="tablist" aria-label="Music lists">
+              {MUSIC_TABS.map((x) => (
+                <button key={x.name} role="tab" aria-selected={x.name === name} className={x.name === name ? 'on' : ''} onClick={() => pick(x.name)}>{x.label}</button>
+              ))}
+            </div>
+          )}
           {msg && <p role={msg.kind === 'err' ? 'alert' : 'status'} className={msg.kind === 'err' ? 'adm-error' : 'adm-ok'}>{msg.text}</p>}
 
           {def.kind === 'object' ? (
@@ -168,6 +180,7 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
           ) : (
             <>
               {name === 'watched' && <MediaSearch items={list as unknown as Watched[]} onAdd={addMedia} />}
+              {MUSIC[name] && <MusicSearch key={name} name={name} items={list} onAdd={addMusic} />}
               <div className="adm-actions">
                 <button className="adm-btn" onClick={() => { setDraft(blankItem(def)); setEditing('new'); }}>+ Add {def.label.toLowerCase()} manually</button>
               </div>
@@ -176,6 +189,7 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
                 {list.map((it, i) => (
                   <li key={i} className="adm-item">
                     {name === 'watched' && (it.poster ? <img className="adm-thumb" src={String(it.poster)} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <div className="adm-thumb adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
+                    {MUSIC[name] && (it.image ? <img className="adm-thumb adm-sq" src={String(it.image)} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <div className="adm-thumb adm-sq adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
                     <div className="adm-item-body">
                       <strong>{titleOf(it)}</strong>
                       {subOf(it) && <span className="adm-muted"> · {subOf(it)}</span>}

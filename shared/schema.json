@@ -209,6 +209,42 @@
      "key": "initials",
      "label": "Initials (if no logo)",
      "type": "text"
+    },
+    {
+     "key": "location",
+     "label": "Exact location (address shown in the popup)",
+     "type": "text"
+    },
+    {
+     "key": "lat",
+     "label": "Latitude (for the aerial map)",
+     "type": "number",
+     "min": -90,
+     "max": 90,
+     "step": 1e-05
+    },
+    {
+     "key": "lon",
+     "label": "Longitude (for the aerial map)",
+     "type": "number",
+     "min": -180,
+     "max": 180,
+     "step": 1e-05
+    },
+    {
+     "key": "bio",
+     "label": "Short bio (shown in the popup)",
+     "type": "textarea"
+    },
+    {
+     "key": "image",
+     "label": "Photo of the institution (path or URL)",
+     "type": "text"
+    },
+    {
+     "key": "imageAlt",
+     "label": "Photo description",
+     "type": "text"
     }
    ]
   },
@@ -734,7 +770,7 @@
    ]
   },
   "setup": {
-   "label": "My setup (PC parts)",
+   "label": "My Setup",
    "kind": "list",
    "titleKey": "name",
    "subtitleKey": "part",
@@ -846,6 +882,197 @@
      "label": "Height in px (optional)",
      "type": "number",
      "min": 1
+    }
+   ]
+  },
+  "favartists": {
+   "label": "Favourite artists",
+   "kind": "list",
+   "titleKey": "name",
+   "fields": [
+    {
+     "key": "name",
+     "label": "Artist",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "image",
+     "label": "Picture (path or URL)",
+     "type": "text"
+    },
+    {
+     "key": "link",
+     "label": "Link (Deezer / Spotify)",
+     "type": "url"
+    },
+    {
+     "key": "note",
+     "label": "Why I like it (optional)",
+     "type": "textarea"
+    }
+   ]
+  },
+  "favgenres": {
+   "label": "Favourite genres",
+   "kind": "list",
+   "titleKey": "name",
+   "fields": [
+    {
+     "key": "name",
+     "label": "Genre",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "image",
+     "label": "Picture (path or URL)",
+     "type": "text"
+    },
+    {
+     "key": "note",
+     "label": "Why I like it (optional)",
+     "type": "textarea"
+    }
+   ]
+  },
+  "favsongs": {
+   "label": "Favourite songs",
+   "kind": "list",
+   "titleKey": "title",
+   "subtitleKey": "artist",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Song",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "artist",
+     "label": "Artist",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "image",
+     "label": "Cover (path or URL)",
+     "type": "text"
+    },
+    {
+     "key": "link",
+     "label": "Link (Deezer / Spotify / YouTube)",
+     "type": "url"
+    },
+    {
+     "key": "note",
+     "label": "Why I like it (optional)",
+     "type": "textarea"
+    }
+   ]
+  },
+  "listened": {
+   "label": "Songs I've listened to",
+   "kind": "list",
+   "titleKey": "title",
+   "subtitleKey": "artist",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Song",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "artist",
+     "label": "Artist",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "image",
+     "label": "Cover (path or URL)",
+     "type": "text"
+    },
+    {
+     "key": "link",
+     "label": "Link (Deezer / Spotify / YouTube)",
+     "type": "url"
+    },
+    {
+     "key": "note",
+     "label": "Why I like it (optional)",
+     "type": "textarea"
+    }
+   ]
+  },
+  "favalbums": {
+   "label": "Favourite albums",
+   "kind": "list",
+   "titleKey": "title",
+   "subtitleKey": "artist",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Album",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "artist",
+     "label": "Artist",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "image",
+     "label": "Cover (path or URL)",
+     "type": "text"
+    },
+    {
+     "key": "link",
+     "label": "Link (Deezer / Spotify / YouTube)",
+     "type": "url"
+    },
+    {
+     "key": "note",
+     "label": "Why I like it (optional)",
+     "type": "textarea"
+    }
+   ]
+  },
+  "nowplaying": {
+   "label": "Currently listening",
+   "kind": "list",
+   "titleKey": "title",
+   "subtitleKey": "artist",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Song",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "artist",
+     "label": "Artist",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "image",
+     "label": "Cover (path or URL)",
+     "type": "text"
+    },
+    {
+     "key": "link",
+     "label": "Link (Deezer / Spotify / YouTube)",
+     "type": "url"
+    },
+    {
+     "key": "note",
+     "label": "Why I like it (optional)",
+     "type": "textarea"
     }
    ]
   }

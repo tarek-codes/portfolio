@@ -8,15 +8,19 @@ import {Link} from '@astryxdesign/core/Link';
 import {Token} from '@astryxdesign/core/Token';
 import {Badge} from '@astryxdesign/core/Badge';
 import {Link as RouterLink, useNavigate} from 'react-router-dom';
+import {useState} from 'react';
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
 import {profile, about, experience, education, projects, skills, achievements} from '../content';
 import {Logo, Section, BulletList, SkillPill} from '../ui';
 import {Icon} from '@astryxdesign/core/Icon';
 import {brandIcons, skillIcons} from '../icons';
-import {ComputerDesktopIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon} from '@heroicons/react/24/outline';
+import {XMarkIcon, MapPinIcon, ComputerDesktopIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon} from '@heroicons/react/24/outline';
 import ProjectSlider from '../ProjectSlider';
+import {PhotoWreath} from '../ForestFlora';
 
 export default function Home() {
   const navigate = useNavigate();
+  const [school, setSchool] = useState<(typeof education)[number] | null>(null); // the institution whose popup is open
   return (
     <>
       <VStack gap={4} style={{paddingBlock: 'var(--hero-pad)'}}>
@@ -53,8 +57,9 @@ export default function Home() {
         <div data-reveal>
           {/* photo and text sit together, vertically centred; they stack on narrow screens */}
           <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 56}}>
-            <div style={{flex: '0 0 auto', maxWidth: '100%'}}>
+            <div style={{flex: '0 0 auto', maxWidth: '100%', position: 'relative'}}>
               <img className="about-photo" src={about.photo} alt={`Portrait of ${profile.name}`} />
+              <PhotoWreath />
             </div>
             <VStack gap={5} style={{flex: '1 1 340px', minWidth: 0, gap: 'var(--text-gap)'}}>
               {about.paragraphs.map((t) => <Text key={t} textWrap="pretty">{t}</Text>)}
@@ -128,14 +133,49 @@ export default function Home() {
                       <Text weight="semibold">{e.degree}</Text>
                       <Text color="secondary">{e.when}</Text>
                     </HStack>
-                    <Text>{e.school} <Text color="secondary">· {e.where}</Text></Text>
+                    <Text>
+                      {e.bio || e.image ? (
+                        <button type="button" className="inst-name" onClick={() => setSchool(e)} aria-haspopup="dialog" aria-label={`${e.school}: show location and bio`}>{e.school}</button>
+                      ) : e.school}{' '}
+                      <Text color="secondary">· {e.where}</Text>
+                    </Text>
                     {e.note && <Text textWrap="pretty">{e.note}</Text>}
                   </VStack>
+                  {e.image && (
+                    <button type="button" className="inst-thumb" onClick={() => setSchool(e)} aria-haspopup="dialog" aria-label={`${e.school}: show location and bio`}>
+                      <img src={e.image} alt={e.imageAlt ?? e.school} loading="lazy" />
+                    </button>
+                  )}
                 </HStack>
               </div>
             ))}
           </VStack>
         </div>
+        <Dialog isOpen={Boolean(school)} onOpenChange={(open) => { if (!open) setSchool(null); }} width={600} padding={0}>
+          {school && (
+            <div className="inst-card">
+              <div className="inst-hero">
+                {school.image && <img src={school.image} alt={school.imageAlt ?? school.school} />}
+                <div className="inst-hero-shade" />
+                <button type="button" className="inst-close" aria-label="Close" onClick={() => setSchool(null)}><XMarkIcon /></button>
+                <div className="inst-hero-text">
+                  <small>{school.when}</small>
+                  <h3>{school.school}</h3>
+                </div>
+              </div>
+              <div className="inst-body">
+                <HStack gap={2} wrap="wrap">
+                  <Badge label={school.degree} variant="neutral" icon={<Icon icon={AcademicCapIcon} size="xsm" color="inherit" />} />
+                  <Badge label={school.location ?? school.where} variant="neutral" icon={<Icon icon={MapPinIcon} size="xsm" color="inherit" />} />
+                </HStack>
+                {school.bio && <Text textWrap="pretty" size="lg">{school.bio}</Text>}
+                <a className="inst-map" href={school.lat !== undefined && school.lon !== undefined ? `https://www.google.com/maps/search/?api=1&query=${school.lat},${school.lon}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${school.school}, ${school.location ?? school.where}`)}`} target="_blank" rel="noreferrer">
+                  <Icon icon={MapPinIcon} size="sm" color="inherit" /> Open in Google Maps <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          )}
+        </Dialog>
       </Section>
 
       <Section id="projects" title="Projects" icon={RectangleStackIcon}>
