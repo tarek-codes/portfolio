@@ -1,6 +1,6 @@
 import type {ComponentType, SVGProps} from 'react';
 import {
-  GlobeAsiaAustraliaIcon, MusicalNoteIcon, PuzzlePieceIcon, LightBulbIcon, FilmIcon, CameraIcon, SparklesIcon,
+  GlobeAsiaAustraliaIcon, MusicalNoteIcon, PuzzlePieceIcon, LightBulbIcon, FilmIcon, CameraIcon, SparklesIcon, PencilSquareIcon,
 } from '@heroicons/react/24/outline';
 
 type IconType = ComponentType<SVGProps<SVGSVGElement>>;
@@ -9,6 +9,7 @@ type IconType = ComponentType<SVGProps<SVGSVGElement>>;
 export const HOBBY_ICONS: Record<string, IconType> = {
   travel: GlobeAsiaAustraliaIcon,
   photography: CameraIcon,
+  writing: PencilSquareIcon,
   music: MusicalNoteIcon,
   gaming: PuzzlePieceIcon,
   learning: LightBulbIcon,
@@ -19,9 +20,10 @@ export const HOBBY_ICONS: Record<string, IconType> = {
 export const hobbyIcon = (key?: string): IconType => HOBBY_ICONS[key ?? ''] ?? SparklesIcon;
 
 /** Badge colour for each hobby, so the pills on the home page are not all grey. */
-export const HOBBY_COLORS: Record<string, 'teal' | 'purple' | 'pink' | 'orange' | 'yellow' | 'red' | 'blue' | 'neutral'> = {
+export const HOBBY_COLORS: Record<string, 'teal' | 'purple' | 'pink' | 'orange' | 'yellow' | 'red' | 'blue' | 'cyan' | 'neutral'> = {
   travel: 'teal',
   photography: 'purple',
+  writing: 'cyan',
   music: 'pink',
   gaming: 'orange',
   learning: 'yellow',

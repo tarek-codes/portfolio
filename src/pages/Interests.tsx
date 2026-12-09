@@ -194,7 +194,7 @@ export function TravelPage() {
 
 /* ---------------- Music ---------------- */
 
-const cover = {border: '1px solid rgba(128,128,128,0.35)'} as const;
+const cover = {border: '1px solid var(--edge)'} as const;
 
 /** A round or square picture that falls back to the first letter when there is none. */
 function Pic({src, name, round, size, fill}: {src?: string; name: string; round?: boolean; size: number; fill?: boolean}) {

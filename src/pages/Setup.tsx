@@ -57,10 +57,10 @@ export default function SetupPage() {
             className="tab-panel"
             style={{display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))'}}>
             {parts.map((p) => (
-              <div key={p.part + p.name} style={{border: '1px solid rgba(128,128,128,0.35)', borderRadius: 12, padding: 20}}>
+              <div key={p.part + p.name} style={{border: '1px solid var(--edge)', borderRadius: 12, padding: 20}}>
                 <VStack gap={3}>
                   {!p.image && (
-                    <div aria-hidden="true" style={{width: '100%', aspectRatio: '4 / 3', borderRadius: 8, border: '1px dashed rgba(128,128,128,0.35)', display: 'grid', placeItems: 'center'}}>
+                    <div aria-hidden="true" style={{width: '100%', aspectRatio: '4 / 3', borderRadius: 8, border: '1px dashed var(--edge)', display: 'grid', placeItems: 'center'}}>
                       <Icon icon={ICONS[p.part.toLowerCase()] ?? CubeIcon} size="lg" color="secondary" />
                     </div>
                   )}

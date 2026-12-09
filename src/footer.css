@@ -16,7 +16,7 @@
 }
 .tfoot .tf-go { background: var(--fg); color: var(--bg); }
 .tf-go:hover { transform: translateY(-2px); }
-.tf-ghost { border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); }
+.tf-ghost { border: 1px solid var(--edge); }
 .tf-ghost:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--fg) 8%, transparent); }
 
 .tfoot .tf-count { margin: 0; padding-bottom: 24px; text-align: center; font-size: 14px; color: color-mix(in srgb, var(--fg) 75%, transparent); }

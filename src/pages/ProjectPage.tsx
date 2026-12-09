@@ -64,7 +64,7 @@ export default function ProjectPage() {
               {p.shots.map((w) => (
                 <div key={w.src} style={{width: 'min(560px, 85vw)', flex: 'none'}}>
                   <VStack gap={2}>
-                    <div style={{border: '1px solid rgba(128,128,128,0.35)', borderRadius: 12, overflow: 'hidden', aspectRatio: '16 / 10'}}>
+                    <div style={{border: '1px solid var(--edge)', borderRadius: 12, overflow: 'hidden', aspectRatio: '16 / 10'}}>
                       <img src={w.src} alt={`${p.name} ${w.page} page`} loading="lazy"
                         style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}} />
                     </div>

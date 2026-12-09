@@ -209,7 +209,7 @@ export default function Home() {
                 <div data-reveal><Heading level={3} weight="semibold">{group}</Heading></div>
                 <div data-stagger style={{display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))'}}>
                   {items.map((a) => (
-                    <div key={a.title} data-item style={{border: '1px solid rgba(128,128,128,0.35)', borderRadius: 12, padding: 16}}>
+                    <div key={a.title} data-item style={{border: '1px solid var(--edge)', borderRadius: 12, padding: 16}}>
                       <VStack gap={3}>
                         <VStack gap={0.5}>
                           {a.href

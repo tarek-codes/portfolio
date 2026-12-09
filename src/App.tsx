@@ -25,6 +25,8 @@ const TravelPage = lazyPage('TravelPage'), MusicPage = lazyPage('MusicPage'), Wa
   GamingPage = lazyPage('GamingPage'), LearningPage = lazyPage('LearningPage');
 import SetupPage from './pages/Setup';
 const PhotographyPage = lazy(() => import('./pages/Photography'));
+const WritingPage = lazy(() => import('./pages/Writing'));
+const WritingPostPage = lazy(() => import('./pages/Writing').then((m) => ({default: m.WritingPostPage})));
 import ThemeToggle from './ThemeToggle';
 import SectionRail from './SectionRail';
 import {toneStyle} from './ui';
@@ -48,7 +50,9 @@ function Shell() {
     root.dataset.theme = mode;
     root.dataset.vibe = vibe.id;
     root.style.backgroundColor = c.bg;
-    const vars: Record<string, string> = {'--bg': c.bg, '--fg': c.ink, '--surface': c.surface, '--muted': c.muted, '--line': c.border, '--ink2': c.ink2, '--accent': c.accent, '--on-accent': c.onAccent};
+    const vars: Record<string, string> = {'--bg': c.bg, '--fg': c.ink, '--surface': c.surface, '--muted': c.muted, '--line': c.border, '--ink2': c.ink2, '--accent': c.accent, '--on-accent': c.onAccent,
+      // the border of cards and pills: clearly visible in light mode, softer in dark
+      '--edge': mode === 'light' ? (vibe.id === 'classic' ? 'rgba(0, 0, 0, 0.34)' : `color-mix(in srgb, ${c.border} 55%, ${c.ink})`) : vibe.id === 'classic' ? 'rgba(128, 128, 128, 0.35)' : c.border};
     for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
     setFloodColors(vibe.light.bg, vibe.dark.bg);
   }, [mode, vibe]);
@@ -117,6 +121,8 @@ function Shell() {
                 <Route path="/projects/:slug" element={<ProjectPage />} />
                 <Route path="/interests/travelling" element={<TravelPage />} />
                 <Route path="/interests/photography" element={<PhotographyPage />} />
+                <Route path="/interests/writing" element={<WritingPage />} />
+                <Route path="/interests/writing/:slug" element={<WritingPostPage />} />
                 <Route path="/interests/music" element={<MusicPage />} />
                 <Route path="/interests/watching" element={<WatchingPage />} />
                 <Route path="/interests/gaming" element={<GamingPage />} />

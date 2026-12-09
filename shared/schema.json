@@ -90,7 +90,8 @@
         "learning",
         "watching",
         "photography",
-        "other"
+        "other",
+        "writing"
        ]
       }
      ]
@@ -1074,6 +1075,53 @@
      "key": "note",
      "label": "Why I like it (optional)",
      "type": "textarea"
+    }
+   ]
+  },
+  "writing": {
+   "label": "Writing",
+   "kind": "list",
+   "titleKey": "title",
+   "subtitleKey": "kind",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Title",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "kind",
+     "label": "Type",
+     "type": "select",
+     "options": [
+      "Blog",
+      "Piece",
+      "Story",
+      "Poem",
+      "Note",
+      "Essay"
+     ]
+    },
+    {
+     "key": "date",
+     "label": "Date (e.g. 2026-12-09)",
+     "type": "text"
+    },
+    {
+     "key": "excerpt",
+     "label": "Short summary (shown in the list)",
+     "type": "textarea"
+    },
+    {
+     "key": "body",
+     "label": "Text. A blank line starts a new paragraph. ## Heading, > quote, - list item, --- divider; **bold**, *italic*, `code`, [link](https://…)",
+     "type": "textarea"
+    },
+    {
+     "key": "link",
+     "label": "Link to read it elsewhere instead (optional, e.g. Medium)",
+     "type": "url"
     }
    ]
   }

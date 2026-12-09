@@ -23,6 +23,7 @@ export const about = {
   hobbies: [
     {label: 'Travelling', to: '/interests/travelling', icon: 'travel'},
     {label: 'Photography', to: '/interests/photography', icon: 'photography'},
+    {label: 'Writing', to: '/interests/writing', icon: 'writing'},
     {label: 'Listening to Music', to: '/interests/music', icon: 'music'},
     {label: 'Playing Video Games', to: '/interests/gaming', icon: 'gaming'},
     {label: 'Learning New Technologies', to: '/interests/learning', icon: 'learning'},
@@ -587,6 +588,16 @@ export const setup: SetupPart[] = [
   {part: 'Keyboard', group: 'Peripherals', name: 'Dareu FLEX75', detail: '75% hot-swappable gasket keyboard · Bluetooth, 2.4G and USB-C · White', image: '/setup/keyboard.webp', imageAlt: 'Dareu FLEX75 75% gasket keyboard in white'},
   {part: 'Mouse', group: 'Peripherals', name: 'VXE R1 SE+', detail: 'Ultra-light wireless gaming mouse · White', image: '/setup/mouse.webp', imageAlt: 'VXE R1 SE+ wireless gaming mouse in white'},
 ];
+
+export type Post = {
+  title: string; kind?: string; date?: string; excerpt?: string; body?: string; link?: string;
+};
+/**
+ * My writing: random pieces and blog posts, shown on the Writing page (/interests/writing). Add them in /admin ("Writing").
+ * The body is plain text: a blank line starts a new paragraph; "## Heading", "> quote", "- list item", "---" for a divider,
+ * and **bold**, *italic*, `code` and [links](https://example.com) work inside a paragraph.
+ */
+export const writing: Post[] = [];
 
 export type Photo = {
   src: string; title: string; alt?: string; category?: string; place?: string; date?: string; camera?: string; note?: string;

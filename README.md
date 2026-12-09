@@ -4,7 +4,7 @@
 
 ### A minimal, motion-rich developer portfolio with a built-in admin
 
-Software Engineer · AI-Native Full-Stack Developer · Dhaka, Bangladesh
+Software Engineer · AI-Native Full-Stack Developer · Generalist · Dhaka, Bangladesh
 
 <p>
   <img alt="React 19" src="https://img.shields.io/badge/React-19-20232a?logo=react&logoColor=61dafb">
@@ -25,6 +25,7 @@ Software Engineer · AI-Native Full-Stack Developer · Dhaka, Bangladesh
 
 - [Highlights](#highlights)
 - [Tour of the site](#tour-of-the-site)
+- [Themes](#themes)
 - [Design and motion](#design-and-motion)
 - [Admin](#admin)
 - [Under the hood](#under-the-hood)
@@ -40,26 +41,27 @@ Software Engineer · AI-Native Full-Stack Developer · Dhaka, Bangladesh
 
 | | |
 | --- | --- |
-| **Everything is editable** | A password-protected `/admin` edits every piece of content (profile, projects, places, playlists, even the PC parts list) with no code changes and no database. |
+| **Everything is editable** | A password-protected `/admin` edits every piece of content (profile, projects, places, music, photos, writing, even the PC parts list) with no code changes and no database. Music, movies and series are added by searching, not typing. |
 | **Fits the first screen** | The name, bio and About Me are sized from the window height, so the landing view fits one screen on any laptop or desktop. Phones scroll normally. |
 | **Motion with restraint** | Lenis smooth scrolling and GSAP reveals. Section icons draw themselves and titles type out as you reach them. All of it switches off under `prefers-reduced-motion`. |
 | **Light and dark** | A white light mode and a near-black dark mode, both strictly monochrome apart from per-section accent colours, with a droplet animation when you switch. |
-| **Light on the wire** | Interest pages and the admin load on demand, images are WebP at display size, and the main script is about 242 KB gzipped. |
+| **Five more looks** | A theme picker beside the light/dark switch restyles the whole site: Terminal, Paper, Neon, Forest and Brutalist, each with its own palette, fonts, shapes and a few quiet touches. See [Themes](#themes). |
+| **Light on the wire** | Interest pages and the admin load on demand, images are WebP at display size, and the main script is about 231 KB gzipped. |
 | **Private visitor count** | A unique-visitor counter that stores only salted hashes of random IDs. No cookies, no personal data. |
 
 ## Tour of the site
 
 ### Home page
 
-The single page has a top bar that links to every section and a timeline on the right edge that follows where you are.
+The single page has a top bar (a **Home** pill, a link to every section, the theme picker and the light/dark switch) and a timeline on the right edge that follows where you are.
 
 | Section | What is in it |
 | --- | --- |
 | **Hero** | Name, role, short bio, and pills for GitHub, LinkedIn, LeetCode, X and **My Setup**. |
-| **About Me** | Portrait, bio, professional-interest chips, and "Outside of Work" chips that open the interest pages. |
+| **About Me** | Portrait, bio, professional-interest chips, and coloured "Outside of Work" chips with icons (Travelling, Photography, Writing, Music, Games, Learning, Watching) that open the interest pages. |
 | **Experience** | Work and research roles with company logos, dates and bullet points. |
-| **Education** | Degree, school and notes, with school logos. |
-| **Projects** | A slider of 11 project cards that drifts right to left, pauses on hover or focus, moves a card at a time with the arrow buttons or ← / → keys, and has a numbered pager (`01`–`11`) to jump to any project. Fades out softly at both edges. |
+| **Education** | Degree, school and notes, with school logos and a small photo of each institution. Click a name or its photo for a popup with a larger photo, the exact location, a short bio and a Google Maps link. |
+| **Projects** | A slider of 12 project cards (including the FishLens capstone) that drifts right to left, pauses on hover or focus, moves a card at a time with the arrow buttons or ← / → keys, and has a numbered pager (`01`–`12`) to jump to any project. Fades out softly at both edges. |
 | **Skills** | Pills in brand colours with icons, grouped into Languages, Web & Backend, AI / ML, Data & Tools and Spoken Languages. |
 | **Achievements & Certificates** | A card grid split into **Hackathons**, **Certifications** and **Training**, each card with its certificate or poster image. |
 | **Footer** | Call to action, the unique-visitor count and a giant wordmark whose letters rise in and lift on hover. |
@@ -78,7 +80,9 @@ Every project has its own page at `/projects/<slug>` with an overview, highlight
 | Page | What is in it |
 | --- | --- |
 | **Travelling** `/interests/travelling` | **Bangladesh only**, cut out of a clean grey basemap (light or dark, with no place names of its own): the 64 district outlines are drawn on top with the visited ones in green and every district named (names grow as you zoom, and crowded ones appear as you zoom in), plus a progress counter and a list of places. Pick a place and the map flies to it and drops numbered pins on its spots, with street-level detail up to full zoom. The edges fade into the page, and dark mode gets a dark map. **Tap any spot (in the list or on the map) to open a popup** with a hero photo, an interesting fact and a photo credit. |
-| **Music** `/interests/music` | Playlists. |
+| **Photography** `/interests/photography` | A masonry wall of my shots with category tabs. Titles are always visible on the photos. Click one for a lightbox that shows the whole photo with its title, location and a short reflection (← / → to move, Esc to close). |
+| **Writing** `/interests/writing` | My random pieces and blog posts as a grid of cards (type, date, title, summary, reading time). Each opens at `/interests/writing/<title>` in a narrow reading layout; a post can also just link out (for example to Medium). The text supports paragraphs, `##` headings, `>` quotes, `-` lists, `---`, **bold**, *italic*, `code` and links. |
+| **Music** `/interests/music` | Currently listening, favourite artists, favourite genres, favourite songs, favourite albums and songs I have listened to, each with its cover or picture and a link. Playlists appear too if any are added. Every list is filled by searching in the admin. |
 | **Watching** `/interests/watching` | A poster grid of movies and series with ratings. |
 | **Video Games** `/interests/gaming` | Games with platform and notes. |
 | **Learning** `/interests/learning` | What I am learning right now, with tags. |
@@ -90,7 +94,7 @@ Every project has its own page at `/projects/<slug>` with an overview, highlight
 
 ### My Setup
 
-`/setup` shows the gear I use, with **tabs** to switch between the **PC** (case, CPU, GPU, motherboard, RAM, storage, cooler and OS), the **laptop** and the **phones** in the same place. Each part is a card with an icon, its exact model and a product photo.
+`/setup` shows the gear I use, with **tabs** to switch between the **PC** (case, CPU, GPU, motherboard, RAM, storage, cooler and OS), the **laptop**, the **phones** and the **peripherals** (Dareu FLEX75 keyboard, VXE R1 SE+ mouse) in the same place. Each part is a card with an icon, its exact model and a product photo.
 
 <p align="center">
   <img src="docs/screenshots/setup.jpg" alt="The My Setup page" width="70%">
@@ -104,6 +108,21 @@ The whole site is responsive. On phones the top bar wraps, the project slider us
   <img src="docs/screenshots/mobile.jpg" alt="The home page on a phone: hero, projects and achievements" width="90%">
 </p>
 
+## Themes
+
+A swatch button next to the light/dark switch opens a list of looks. The choice is remembered in the browser and applies to every page. Each look is a small design system (a heading face and a body face, layered surfaces with one accent, one corner-radius scale, soft or hard shadows), has its own light and dark palette, and keeps every text pair above WCAG AA contrast.
+
+| Look | Character |
+| --- | --- |
+| **Classic** | The original: minimal black and white, content first. The default. |
+| **Terminal** | A developer-tool look. Monospace headings and labels, a clean sans for reading, one soft green accent, a `$` prompt with a blinking cursor, and a faint rain of 0s and 1s behind the page that fades out under the text. |
+| **Paper** | Editorial. Warm paper tones, serif type (Fraunces and Newsreader), an italic name and generous line spacing, with no decoration. |
+| **Neon** | Midnight violet with one soft glow at the top, a white-to-violet name and gradient accents. |
+| **Forest** | Calm and botanical: soft greens, rounded shapes, Lora and Nunito type. Slender vines grow round every section title (except About Me) and the portrait, and grass grows along the footer, all driven by your scrolling (nothing is there until you scroll, and it recedes if you scroll back). |
+| **Brutalist** | Neo-brutalist: bold yellow (black in dark mode), 2px borders, hard offset shadows and uppercase Archivo type. |
+
+Nothing in a look is drawn over the page, flickers or runs by itself, apart from Terminal's cursor and rain and Forest's scroll-grown plants, which sit *behind* the content, never take clicks, pause or hide when they should, and are off or fully grown for `prefers-reduced-motion`. Palettes and fonts live in `src/themes.ts`, the Astryx themes in `src/theme.ts` and the per-look rules in `src/vibes.css`.
+
 ## Design and motion
 
 - **Palette.** One file, `src/palette.ts`, drives the page background, cards, borders and text for light and dark. Light mode is plain white with black text (`#000` on `#fff`); dark mode is `#121212`. Each section has its own accent colour for its header and its hover state in the top bar.
@@ -112,6 +131,7 @@ The whole site is responsive. On phones the top bar wraps, the project slider us
 - **Section headers.** The icon is drawn stroke by stroke and the title types out as each section scrolls into view. The first screen, which is already visible, appears at once.
 - **Always starts at the top.** A refresh, the browser back button and the "Home" links all land at the very top.
 - **Accessible.** Keyboard operable (the slider, the pager, popups and the map spots), focus rings, contrast above WCAG AA, labelled controls, and `prefers-reduced-motion` support.
+- **Clear borders in light mode.** Cards and pills use one `--edge` variable, stronger in light mode and softer in dark, so they stay legible on white.
 - **Design system.** UI built from [Astryx](https://astryx.atmeta.com/docs/getting-started) components and its neutral theme. The rules live in [`DESIGN.md`](DESIGN.md).
 
 ## Admin
@@ -121,14 +141,17 @@ Open `/admin` and sign in. Visitors can only read; every change needs a signed s
 | Collection | Edits |
 | --- | --- |
 | Profile, About me | Name, role, bio, links, photo, interests, hobbies |
-| Experience, Education | Roles and schools, logos, dates, bullet points |
+| Experience, Education | Roles and schools, logos, dates, bullet points; for schools also a photo, exact address, map coordinates and the popup bio |
 | Projects | Cards, summaries, stacks, highlights, screenshots |
 | Skills | Groups and items |
 | Achievements | Hackathons, certifications and training, with images and links |
 | Travel places | Places, spots with coordinates, districts, facts, hero images and credits |
 | Movies & series | Search as you type, poster and rating; import a Letterboxd diary |
-| Playlists, Video games, Learning | Lists with notes and tags |
-| My setup | PC parts with names, details and photos |
+| Music | One entry with six tabs: artists, genres, favourite songs, favourite albums, currently listening and songs listened to. Search [Deezer](https://developers.deezer.com/api) as you type and press Add. |
+| Photography | Photos with title, type, place, date, camera and a short reflection |
+| Writing | Pieces and blog posts: title, type, date, summary, text, optional outside link |
+| Video games, Learning | Lists with notes and tags |
+| My Setup | PC parts, laptop, phones and peripherals with names, details and photos |
 
 Everything has defaults in `src/content.ts`. Edits are stored on the server and loaded on top of them, and **Reset to default** removes an edit. The forms and the server-side validation both come from one file, [`shared/schema.json`](shared/schema.json): to make a new field editable, add it there.
 
@@ -141,11 +164,13 @@ Everything has defaults in `src/content.ts`. Edits are stored on the server and 
 | UI | Astryx components and `@astryxdesign/theme-neutral` |
 | Motion | GSAP (ScrollTrigger) and Lenis |
 | Maps | [Leaflet](https://leafletjs.com/) with Esri's grey canvas basemap |
+| Music search | [Deezer](https://developers.deezer.com/api)'s free public API (no key), called from the server |
+| Fonts | Self-hosted with [Fontsource](https://fontsource.org/); a theme's fonts load only when it is picked |
 | Icons | Heroicons and Simple Icons |
 | Server | A small dependency-free Node API (`server/`) that also runs as a Vercel function |
 | Storage | A JSON file, or Upstash Redis / Vercel KV for hosts without a disk |
 
-**Performance.** The interest pages (with the Bangladesh map and Leaflet) and the admin are split into chunks that load only when opened, so the main script is about 712 KB (242 KB gzipped) instead of 1.17 MB. All spot and certificate images are WebP at display size.
+**Performance.** The interest pages (with the Bangladesh map and Leaflet), the Photography and Writing pages and the admin are split into chunks that load only when opened, so the main script is about 702 KB (231 KB gzipped) instead of more than 1 MB. All spot and certificate images are WebP at display size.
 
 **Privacy and security.**
 
@@ -196,6 +221,7 @@ Copy `.env.example` to `.env` (or set these in your host's environment).
 | `PUT /api/content/:name` | Token | Saves a collection. |
 | `DELETE /api/content/:name` | Token | Resets a collection to its default. |
 | `GET /api/search?type=&q=` | Token | Movie or series search. |
+| `GET /api/music?type=&q=` | Token | Artist, song, album or genre search (`type` is `artist`, `track`, `album` or `genre`), through Deezer. |
 | `GET /api/letterboxd?user=` | Token | Imports a Letterboxd diary from its public RSS feed. |
 
 ## Deploying
@@ -210,10 +236,14 @@ The admin needs a server, so the site cannot be hosted as static files alone.
 ```
 src/
   App.tsx, main.tsx          routes, theme, layout, on-demand page loading
-  pages/                     Home, ProjectPage, Interests (travel, music, watching, games, learning), Setup, shell
-  admin/                     the /admin screen (generic form editor, movie search)
+  pages/                     Home, ProjectPage, Interests (travel, music, watching, games, learning), Photography, Writing, Setup, shell
+  admin/                     the /admin screen (generic form editor, movie search, music search)
   content.ts                 built-in content        remote.ts   loads saved edits on top
-  palette.ts, theme.ts       page colours and the Astryx theme
+  palette.ts, theme.ts       Classic's page colours and the Astryx theme builder
+  themes.ts, vibes.css       the five extra looks: palettes, fonts, shapes and per-look rules
+  ThemePicker.tsx            the theme button and list      BinaryRain.tsx  Terminal's rain
+  ForestFlora.tsx            Forest's scroll-grown vines and grass
+  hobby-icons.ts             icons and colours for the Outside of Work chips
   motion.ts                  Lenis + GSAP setup, scroll reveals, section-header effects
   ProjectSlider.tsx          the drifting project slider and its numbered pager
   Footer.tsx, SectionRail.tsx, ThemeToggle.tsx, visitors.ts
@@ -222,7 +252,7 @@ src/
 server/                      API core, storage (file or Redis), adapters, production server
 api/                         Vercel function
 shared/schema.json           the editable-content schema used by the admin and the server
-public/                      images, logos, certificates, place and part photos
+public/                      images, logos, certificates, institution, place, part and photography photos
 docs/screenshots/            the pictures in this README
 ```
 
@@ -234,6 +264,9 @@ docs/screenshots/            the pictures in this README
 - The theme-change animation is adapted from the Theme Switch component by [Pin UI](https://www.pinui.xyz/components/theme-switch) (see the header of `src/theme-rain/engine.ts`).
 - The Travelling map uses Esri's World Light/Dark Gray Canvas basemap (tiles © Esri, HERE, Garmin, © OpenStreetMap contributors) through [Leaflet](https://leafletjs.com/). The district map was inspired by [Unseen Bangladesh](https://unseenbd.com/). Its outlines are simplified from administrative boundary data used in the AVN project; check the data provider's licence (GADM is free for non-commercial use) before reusing them.
 - Photos in the Travelling popups come from [Wikimedia Commons](https://commons.wikimedia.org/) under free licences (CC BY, CC BY-SA, CC0). Each popup shows the author and licence and links to the file page. The facts are drawn from Wikipedia.
+- Music search results (names, covers and pictures) come from [Deezer](https://developers.deezer.com/api)'s public API.
+- Institution photos in the Education popups: Government Mohammadpur Model School and College and Dhanmondi Government Boys' High School from [Wikimedia Commons](https://commons.wikimedia.org/) (CC BY-SA); the BRAC University campus photo is from the university's own website.
+- Fonts (JetBrains Mono, Inter, Fraunces, Newsreader, Space Grotesk, Lora, Nunito, Archivo) are served through [Fontsource](https://fontsource.org/) under their open licences.
 - Movie and series data comes from TVmaze, Wikipedia, TMDB (optional) and Letterboxd's public feed.
 - Company, school, certificate and product logos and photos (including the My Setup product images) belong to their owners and are shown to describe my work, education and equipment.
 

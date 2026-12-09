@@ -13,7 +13,7 @@ export function Logo({src, name, bg, initials}: {src?: string; name: string; bg?
     <div
       style={{
         width: 48, height: 48, flex: 'none', borderRadius: 10, background: bg ?? '#000', color: '#fff',
-        border: '1px solid rgba(128,128,128,0.35)', display: 'grid', placeItems: 'center', overflow: 'hidden',
+        border: '1px solid var(--edge)', display: 'grid', placeItems: 'center', overflow: 'hidden',
         fontSize: 14, fontWeight: 600, letterSpacing: '0.02em',
       }}>
       {src ? (
@@ -40,6 +40,7 @@ export const TONES: Record<string, [string, string, string, string]> = {
   listened: ['#bae6fd', '#0c4a6e', '#0c4a6e', '#bae6fd'],
   nowplaying: ['#bbf7d0', '#14532d', '#14532d', '#bbf7d0'],
   albums: ['#fed7aa', '#7c2d12', '#7c2d12', '#fed7aa'],
+  writing: ['#c7d2fe', '#312e81', '#312e81', '#c7d2fe'],
   shots: ['#e9d5ff', '#581c87', '#581c87', '#e9d5ff'],
   overview: ['#99f6e4', '#134e4a', '#134e4a', '#99f6e4'],
   highlights: ['#fef08a', '#713f12', '#713f12', '#fef08a'],
@@ -81,7 +82,7 @@ export function Section({id, title, icon, children}: {id: string; title: string;
 }
 
 const frame = {
-  border: '1px solid rgba(128,128,128,0.35)', borderRadius: 12, overflow: 'hidden', aspectRatio: '16 / 10',
+  border: '1px solid var(--edge)', borderRadius: 12, overflow: 'hidden', aspectRatio: '16 / 10',
 } as const;
 
 /** Hero image for a project: its live screenshot, or a typographic tile when it has none. */
