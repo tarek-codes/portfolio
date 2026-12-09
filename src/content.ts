@@ -584,7 +584,7 @@ export const setup: SetupPart[] = [
   {part: 'Phone', group: 'Phones', name: 'iPhone 16 Pro', detail: 'US model · 128GB · Black', image: '/setup/iphone.webp', imageAlt: 'iPhone 16 Pro in black titanium, back and side'},
   {part: 'Secondary Phone', group: 'Phones', name: 'Redmi K20 Pro', detail: 'Global variant · 6GB RAM · 64GB · Blue', image: '/setup/redmi.webp', imageAlt: 'Redmi K20 Pro in blue, front'},
   {part: 'Laptop', group: 'Laptop', name: 'ASUS TUF F15', detail: 'Intel CPU · 16GB RAM · NVIDIA GeForce RTX 3050 4GB', image: '/setup/laptop.webp', imageAlt: 'ASUS TUF Gaming F15 laptop'},
-  {part: 'Keyboard', group: 'Peripherals', name: 'Dareu FLEX75', detail: '75% hot-swappable gasket keyboard · Bluetooth, 2.4G and USB-C · White'},
+  {part: 'Keyboard', group: 'Peripherals', name: 'Dareu FLEX75', detail: '75% hot-swappable gasket keyboard · Bluetooth, 2.4G and USB-C · White', image: '/setup/keyboard.webp', imageAlt: 'Dareu FLEX75 75% gasket keyboard in white'},
   {part: 'Mouse', group: 'Peripherals', name: 'VXE R1 SE+', detail: 'Ultra-light wireless gaming mouse · White', image: '/setup/mouse.webp', imageAlt: 'VXE R1 SE+ wireless gaming mouse in white'},
 ];
 
