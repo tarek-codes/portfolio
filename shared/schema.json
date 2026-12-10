@@ -283,6 +283,11 @@
      "type": "textarea"
     },
     {
+     "key": "problem",
+     "label": "Problem statement",
+     "type": "textarea"
+    },
+    {
      "key": "highlights",
      "label": "Highlights (one per line)",
      "type": "strings"

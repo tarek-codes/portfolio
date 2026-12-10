@@ -9,7 +9,7 @@ import {Link} from '@astryxdesign/core/Link';
 import {Token} from '@astryxdesign/core/Token';
 import {Carousel} from '@astryxdesign/core/Carousel';
 import {projects} from '../content';
-import {InformationCircleIcon, SparklesIcon, ComputerDesktopIcon, ArrowRightIcon, ArrowLeftIcon} from '@heroicons/react/24/outline';
+import {InformationCircleIcon, ExclamationTriangleIcon, CpuChipIcon, SparklesIcon, ComputerDesktopIcon, ArrowRightIcon, ArrowLeftIcon} from '@heroicons/react/24/outline';
 import {Section, ProjectHero, BulletList} from '../ui';
 
 export default function ProjectPage() {
@@ -45,13 +45,24 @@ export default function ProjectPage() {
       <Section id="overview" title="Overview" icon={InformationCircleIcon}>
         <VStack gap={4}>
           <Text textWrap="pretty">{p.overview}</Text>
-          {p.stack.length > 0 && (
+        </VStack>
+      </Section>
+
+      {p.problem && (
+        <Section id="problem" title="Problem Statement" icon={ExclamationTriangleIcon}>
+          <div data-reveal><Text textWrap="pretty">{p.problem}</Text></div>
+        </Section>
+      )}
+
+      {p.stack.length > 0 && (
+        <Section id="stack" title="Tech Stack" icon={CpuChipIcon}>
+          <div data-reveal>
             <HStack gap={1.5} wrap="wrap">
               {p.stack.map((s) => <Token key={s} label={s} />)}
             </HStack>
-          )}
-        </VStack>
-      </Section>
+          </div>
+        </Section>
+      )}
 
       <Section id="highlights" title="Highlights" icon={SparklesIcon}>
         <div data-reveal><BulletList items={p.highlights} /></div>

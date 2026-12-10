@@ -2,7 +2,7 @@
 @import '@astryxdesign/core/astryx.css';
 
 /* Page colours. Light mode is white. The real values live in src/palette.ts. */
-:root { --bg: light-dark(#ffffff, #121212); --fg: light-dark(#000000, #ffffff); --edge: rgba(128, 128, 128, 0.35); } /* --edge: the border of cards, pills and photos; App.tsx makes it stronger in light mode */ /* fallback until App.tsx sets them from src/palette.ts */
+:root { --bg: light-dark(#fbfbfc, #121212); --fg: light-dark(#000000, #ffffff); --edge: rgba(128, 128, 128, 0.35); } /* --edge: the border of cards, pills and photos; App.tsx makes it stronger in light mode */ /* fallback until App.tsx sets them from src/palette.ts */
 
 /* The first screen (name, bio and About Me) is sized from the window height, so it fits in one view on any laptop or desktop,
    with the leftover room as empty space. Phones scroll normally (see the max-width rules below). */

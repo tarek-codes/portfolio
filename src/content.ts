@@ -137,6 +137,7 @@ export type Project = {
   kind: string;
   summary: string;
   overview: string;
+  problem?: string;
   highlights: string[];
   stack: string[];
   hero?: string;
@@ -153,6 +154,8 @@ export const projects: Project[] = [
     summary: 'A victim-led public record of state violence in Bangladesh, documenting cases since 2009.',
     overview:
       'The All Victims & Veterans Network (AVN) is a public, open-access record of state violence in Bangladesh: extra-judicial killings, border killings, custodial deaths, death-penalty records and the Shapla massacre. I work on it as part of the R&D team at Penta Global Limited.',
+    problem:
+      'Records of state violence in Bangladesh are scattered, hard to verify and rarely presented from the victims’ side. AVN needed one structured, open-access record that anyone can search, with messy case data cleaned and transformed so it can be trusted.',
     highlights: [
       'Research and technical analysis for the platform.',
       'Data cleaning, preprocessing and transformation to structure and process AVN case records.',
@@ -177,6 +180,8 @@ export const projects: Project[] = [
       'Hierarchical attention-based fusion of chest X-rays, ECG and blood labs for thoracic disease diagnosis. 0.916 AUC for Edema.',
     overview:
       'My BSc thesis: a tri-modal deep-learning framework that diagnoses five thoracic disease classes by fusing chest X-rays, ECG signals and blood laboratory data. Fusion is hierarchical and attention-gated, so the model decides how much each modality should contribute for a given patient.',
+    problem:
+      'Diagnosing thoracic disease from one signal misses what doctors read together: the chest X-ray, the ECG and the blood labs. The problem was to fuse all three modalities and let the model decide how much each one should count for a given patient.',
     highlights: [
       'Modality-specific encoders: InceptionV3 for chest X-rays, 1D-ResNet for ECG, an MLP for blood labs.',
       'Two-stage hierarchical attention fusion, ordered like the clinical diagnostic pathway.',
@@ -194,6 +199,8 @@ export const projects: Project[] = [
       'Identifies 28 freshwater fish species from a single photo with 99.89% accuracy, Grad-CAM explanations and an 83 MB INT8 model that runs in ~75 ms on a CPU.',
     overview:
       'My final capstone for the SICIP Machine Learning & Deep Learning Certification at BRAC University. Fish markets in Bangladesh still sort fish by eye, which is slow and error-prone for look-alikes such as Rui, Katla and Mrigal. FishLens takes one fish photo and returns the top species with English, Bangla and scientific names, confidence scores, a "Not sure" warning below a validation-calibrated threshold, and Grad-CAM heatmaps that show what drove the decision.',
+    problem:
+      'Fish markets in Bangladesh still sort fish by eye, which is slow and error-prone for look-alikes such as Rui, Katla and Mrigal. The goal was a model that names the species from a single photo, says when it is unsure, and runs fast on a plain CPU.',
     highlights: [
       'Test Macro-F1 of 0.9984 and 99.89% top-1 accuracy on a held-out set of 4,740 images, evaluated once after the model was frozen.',
       'Leakage-free splits: perceptual-hash deduplication found 3,234 near-duplicate groups before the 70/15/15 split.',
@@ -213,6 +220,8 @@ export const projects: Project[] = [
     summary: 'Role-based assignment and submission management platform with 15+ REST endpoints and Redis caching.',
     overview:
       'A modern assignment management platform with dedicated portals for admins, teachers and students: classes, assignments, multi-file submissions, grading, analytics and bilingual UI.',
+    problem:
+      'Teachers, students and admins often manage assignments through scattered tools and chat threads. AssignFlow gives each role its own portal for classes, submissions, grading and analytics in one place.',
     highlights: [
       '3 user roles, 7+ core modules, authentication, protected routes, submissions and dashboards.',
       '15+ REST endpoints with ASP.NET Core for authentication, assignments, submissions, grading, classes and analytics.',
@@ -235,6 +244,8 @@ export const projects: Project[] = [
     summary: 'Deterministic result processing and GPA calculation for secondary schools, with a formal sign-off before publishing.',
     overview:
       'Built in the 4-hour Lofistack Hackathon 2026 as part of Team VibeStack, the 1st Runner-Up. A tabulation suite for head examiners, teachers and school administrators that processes marks into grade points, GPA and printable transcripts.',
+    problem:
+      'Processing school results by hand invites rounding drift, missed failing subjects and unreviewed publication. The task was a deterministic engine that validates marks, calculates GPA exactly and requires a formal sign-off before results go out.',
     highlights: [
       'Dual-component verification: theory and practical marks must each pass on their own before subject aggregation.',
       'Elective bonus and compulsory-failure locking, following standard curriculum guidelines.',
@@ -253,16 +264,36 @@ export const projects: Project[] = [
   {
     slug: 'khoroch',
     name: 'Khoroch',
-    kind: 'AI · Full-Stack',
-    summary: 'AI-powered expense tracker with voice-to-expense, receipt OCR and a bilingual interface.',
+    kind: 'AI · Full-Stack · Live',
+    summary: 'Bilingual (English and বাংলা) AI expense tracker: speak or snap a receipt and Gemini logs it for you.',
     overview:
-      'An expense tracker that makes logging money effortless: speak or snap a receipt and Gemini extracts the transaction. It covers budgets, bills, subscriptions, lending and analytics.',
+      'A personal finance manager built for Bangladesh and global workflows. Say "Uber ride 250 taka and dinner 450 taka" in English or Bangla, or upload a receipt photo, and Gemini turns it into structured entries. It also covers budgets, utility bills, subscriptions, a lend and borrow ledger and spending analytics. The frontend runs on Vercel and the API with PostgreSQL on Render.',
+    problem:
+      'Tracking everyday spending is tedious, and most apps are English-only and ignore how people in Bangladesh pay, such as bKash and Nagad. Khoroch makes logging effortless: speak or snap a receipt, in Bangla or English, and the AI files it.',
     highlights: [
-      'Expense CRUD, budgets, bills, subscriptions, lending and analytics.',
-      'Voice-to-expense and receipt OCR powered by Google Gemini Flash.',
-      'Bilingual UI and role-based access.',
+      'Voice-to-expense in Bangla and English: extracts merchants, amounts, categories and payment channels such as bKash.',
+      'Receipt OCR with Gemini Vision: multi-item totals, taxes and discounts, with receipts stored on Cloudinary.',
+      'Dashboard with budget progress, category donut chart, 6-month spending trend and payment-method breakdown.',
+      'Utility bills tracker (DESCO, NESCO, DPDC, Titas, WASA), recurring subscription renewals and a lend and borrow ledger with one-click settlement.',
+      'Instant English / বাংলা switch with Bengali numerals and Taka (৳), plus light and dark themes.',
+      'Hardened backend: JWT with refresh secrets, login rate limiting, Helmet headers and configurable CORS.',
     ],
-    stack: ['Next.js', 'React', 'NestJS', 'TypeORM', 'PostgreSQL', 'Gemini'],
+    stack: ['Next.js 16', 'React 19', 'NestJS', 'TypeORM', 'PostgreSQL', 'Gemini', 'Zustand', 'Tailwind CSS', 'Cloudinary'],
+    hero: '/shots/khoroch-home.jpg',
+    live: 'https://khorochbd.vercel.app',
+    shots: [
+      {page: 'Landing', src: '/shots/khoroch-home.jpg', href: 'https://khorochbd.vercel.app/'},
+      {page: 'Features', src: '/shots/khoroch-features.jpg', href: 'https://khorochbd.vercel.app/#features'},
+      {page: 'Voice entry', src: '/shots/khoroch-voice.jpg', href: 'https://khorochbd.vercel.app/'},
+      {page: 'Receipt scan', src: '/shots/khoroch-receipt.jpg', href: 'https://khorochbd.vercel.app/'},
+      {page: 'How it works', src: '/shots/khoroch-steps.jpg', href: 'https://khorochbd.vercel.app/'},
+      {page: 'Dashboard', src: '/shots/khoroch-dashboard.jpg', href: 'https://khorochbd.vercel.app/'},
+      {page: 'Expenses', src: '/shots/khoroch-expenses.jpg', href: 'https://khorochbd.vercel.app/'},
+      {page: 'Bills', src: '/shots/khoroch-bills.jpg', href: 'https://khorochbd.vercel.app/'},
+      {page: 'Subscriptions', src: '/shots/khoroch-subscriptions.jpg', href: 'https://khorochbd.vercel.app/'},
+      {page: 'Lend & Borrow', src: '/shots/khoroch-lend-borrow.jpg', href: 'https://khorochbd.vercel.app/'},
+      {page: 'Analytics', src: '/shots/khoroch-analytics.jpg', href: 'https://khorochbd.vercel.app/'},
+    ],
     code: 'https://github.com/tarek-codes/Khoroch-AI-Powered-Expense-Tracker',
   },
   {
@@ -272,6 +303,8 @@ export const projects: Project[] = [
     summary: 'Community-powered venue and event discovery for Dhaka, with Google sign-in that cut login time ~60%.',
     overview:
       'A discovery platform for venues and events in Dhaka. Users check in, save wishlists and leave ratings and reviews; admins moderate through role-based dashboards. Built by an Agile team of five.',
+    problem:
+      'Finding good venues and events in Dhaka relies on word of mouth and scattered social posts. VibeSpot gives the community one place to discover, check in, save and review, with quick Google sign-in.',
     highlights: [
       '8+ core features: discovery, check-ins, wishlists, ratings and reviews.',
       '12+ REST APIs with Laravel Sanctum token authentication and role-based admin dashboards.',
@@ -287,6 +320,8 @@ export const projects: Project[] = [
     summary: 'Pet adoption and management system with JWT auth, RBAC and real-time chat.',
     overview:
       'A comprehensive pet adoption and management system: listings, adoption requests, lost reports and health tracking, with one-to-one messaging between users.',
+    problem:
+      'Pet adoption, lost-pet reports and health records are usually handled in separate places, with no direct line between owners and adopters. PetSphere brings them together with built-in one-to-one chat.',
     highlights: [
       '10+ core features including pet listings, adoption requests, lost reports and health tracking.',
       '15+ RESTful endpoints with JWT authentication and role-based authorization.',
@@ -302,6 +337,8 @@ export const projects: Project[] = [
     summary: 'Compares word representations on ~340k QA pairs. Best: BiLSTM + Skip-gram at 0.725 accuracy.',
     overview:
       'A comparative study of text representations for multi-class text classification, pairing BoW, TF-IDF, GloVe and Skip-gram with classical ML and neural models.',
+    problem:
+      'Choosing how to turn text into numbers (BoW, TF-IDF, GloVe or Skip-gram) strongly affects a classifier, yet the trade-offs are rarely compared on one dataset. This study measures them side by side on about 340k question-answer pairs.',
     highlights: [
       '~340k question-answer pairs across 10 categories.',
       'Best result: BiLSTM with Skip-gram embeddings at 0.725 accuracy.',
@@ -312,16 +349,28 @@ export const projects: Project[] = [
   {
     slug: 'mycopredict',
     name: 'MycoPredict',
-    kind: 'Machine Learning',
-    summary: 'Mushroom edibility classification on 8,124 samples with 92%+ average accuracy across 6+ models.',
+    kind: 'Machine Learning · Live Demo',
+    summary: 'Mushroom edibility classification on 8,124 samples, with an interactive web demo that predicts from 21 traits.',
     overview:
-      'Classifies mushrooms as edible or poisonous on the UCI Mushroom dataset, from exploratory analysis and feature encoding through model comparison.',
+      'Classifies mushrooms as edible or poisonous on the UCI Mushroom dataset, from exploratory analysis and feature encoding through model comparison. The live demo lets you pick any of 21 traits, leave the rest unknown, and get a prediction with a confidence score.',
+    problem:
+      'Telling edible mushrooms from poisonous ones by eye is risky. This project asks how reliably standard machine-learning models can make that call from a mushroom’s recorded features.',
     highlights: [
       '8,124 samples with 22 features.',
       '6+ models compared on accuracy, F1, recall and AUC.',
       '92%+ average accuracy.',
+      'Live demo with a model switcher (decision tree, random forest, naive Bayes, k-nearest neighbors) and each model’s accuracy, confusion matrix and most informative traits.',
+      'Predicts from partial input: unknown traits are allowed, and the result comes with a confidence score.',
+      'Honest about limits: near-perfect scores reflect how separable this dataset is, not real-world reliability, and the demo warns never to eat a wild mushroom based on it.',
     ],
     stack: ['scikit-learn', 'Pandas', 'Seaborn', 'NumPy'],
+    hero: '/shots/mycopredict-home.jpg',
+    live: 'https://mycopredict.vercel.app/',
+    shots: [
+      {page: 'Demo', src: '/shots/mycopredict-home.jpg', href: 'https://mycopredict.vercel.app/'},
+      {page: 'Poisonous prediction', src: '/shots/mycopredict-poisonous.jpg', href: 'https://mycopredict.vercel.app/'},
+      {page: 'Edible prediction (light)', src: '/shots/mycopredict-edible.jpg', href: 'https://mycopredict.vercel.app/'},
+    ],
     code: 'https://github.com/tarek-codes/MycoPredict-Mushroom-Edibility-Prediction-Using-ML',
   },
   {
@@ -331,6 +380,8 @@ export const projects: Project[] = [
     summary: 'An autonomous, off-grid irrigation and remote monitoring system with a dual water source.',
     overview:
       'A university project (Oct\u2013Dec 2025, BRAC University): an autonomous, solar-powered smart irrigation and remote monitoring system designed to improve water efficiency and cut manual labor in urban and small-scale agriculture.',
+    problem:
+      'Urban and small-scale growers waste water and spend time watering by hand, often without reliable grid power. The aim was an autonomous, solar-powered system that waters on its own and can be monitored remotely.',
     highlights: [
       'Autonomous and off-grid, powered by solar.',
       'Dual water source with remote monitoring.',
@@ -345,6 +396,8 @@ export const projects: Project[] = [
     summary: 'A multi-zone enterprise network connecting five organizations and an apartment committee.',
     overview:
       'A university project (Nov\u2013Dec 2025, BRAC University): a multi-zone enterprise network designed and simulated in Cisco Packet Tracer, connecting five organizational networks and an apartment committee network.',
+    problem:
+      'Connecting several organizations and a residential committee needs careful addressing and services so every zone can reach the others. The task was to design and simulate that multi-zone network with efficient subnetting.',
     highlights: [
       'Network topology with VLSM subnetting and IP addressing.',
       'Router interface configuration, DHCP, DNS, web and email services.',

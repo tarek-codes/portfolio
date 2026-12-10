@@ -4,7 +4,7 @@
  * and the theme-change flood (src/theme-rain/engine.ts), which must match the page exactly or it would flash.
  */
 export const LIGHT = {
-  bg: '#ffffff', // the page
+  bg: '#fbfbfc', // the page (matches pdfarhad.com light)
   surface: '#f5f5f5', // cards, raised surfaces
   muted: '#ebebeb', // chips, subtle fills
   border: '#d4d4d4',

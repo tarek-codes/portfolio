@@ -4,7 +4,7 @@ import './section-rail.css';
 
 const SHORT: Record<string, string> = {
   about: 'About', experience: 'Experience', education: 'Education', projects: 'Projects', skills: 'Skills', learning: 'Learning',
-  achievements: 'Achievements', overview: 'Overview', highlights: 'Highlights', pages: 'Live pages', next: 'Next',
+  achievements: 'Achievements', overview: 'Overview', problem: 'Problem', stack: 'Tech stack', highlights: 'Highlights', pages: 'Live pages', next: 'Next',
 };
 
 /**
