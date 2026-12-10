@@ -8,8 +8,8 @@ export class ApiError extends Error {
   constructor(status: number, message: string) { super(message); this.status = status; }
 }
 
-export async function api<T = unknown>(path: string, init: {method?: string; body?: unknown; auth?: boolean} = {}): Promise<T> {
-  const headers: Record<string, string> = {};
+export async function api<T = unknown>(path: string, init: {method?: string; body?: unknown; auth?: boolean; headers?: Record<string, string>} = {}): Promise<T> {
+  const headers: Record<string, string> = {...init.headers};
   if (init.body !== undefined) headers['Content-Type'] = 'application/json';
   if (init.auth !== false && getToken()) headers.Authorization = `Bearer ${getToken()}`;
   let res: Response;

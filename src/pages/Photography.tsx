@@ -9,7 +9,6 @@ import {Tab, TabList} from '@astryxdesign/core/TabList';
 import {CameraIcon, PhotoIcon, XMarkIcon, ChevronLeftIcon, ChevronRightIcon, MapPinIcon} from '@heroicons/react/24/outline';
 import {photos, type Photo} from '../content';
 import {getLenis} from '../motion';
-import {Section} from '../ui';
 import {InterestShell} from './shell';
 import '../photography.css';
 
@@ -69,9 +68,12 @@ export default function PhotographyPage() {
   const places = new Set(photos.map((p) => p.place).filter(Boolean)).size;
 
   return (
-    <InterestShell title="Photography" intro="Frames I stopped for: places I’ve travelled, light I couldn’t walk past, and small moments from an ordinary day.">
-      <Section id="shots" title="My Shots" icon={CameraIcon}>
-        {photos.length === 0 ? (
+    <InterestShell
+      title="My Shots"
+      icon={CameraIcon}
+      tone="shots"
+      intro="Frames I stopped for: places I’ve travelled, light I couldn’t walk past, and small moments from an ordinary day.">
+      {photos.length === 0 ? (
           <div data-reveal className="ph-empty">
             <Icon icon={PhotoIcon} size="lg" color="secondary" />
             <Text weight="semibold">The first roll is being developed</Text>
@@ -111,7 +113,6 @@ export default function PhotographyPage() {
             </div>
           </VStack>
         )}
-      </Section>
       {open !== null && shown[open] && <Lightbox items={shown} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
     </InterestShell>
   );

@@ -229,13 +229,13 @@ export function MusicPage() {
       title="Music"
       intro="Music follows me everywhere: while coding, while travelling, while doing nothing at all. These are the artists, genres and songs that keep me company.">
       {nothing && (
-        <Section id="playlists" title="Playlists" icon={MusicalNoteIcon}>
+        <Section id="playlists" title="Playlists" icon={MusicalNoteIcon} hasDivider={false}>
           <Text color="secondary">My music taste is being curated. Check back soon.</Text>
         </Section>
       )}
 
       {nowplaying.length > 0 && (
-        <Section id="nowplaying" title="Currently Listening" icon={SpeakerWaveIcon}>
+        <Section id="nowplaying" title="Currently Listening" icon={SpeakerWaveIcon} hasDivider={false}>
           <div data-stagger style={{display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))'}}>
             {nowplaying.map((s, i) => <div key={s.title + s.artist + i} data-item><SongRow s={s} n={i + 1} big /></div>)}
           </div>
@@ -243,7 +243,7 @@ export function MusicPage() {
       )}
 
       {favartists.length > 0 && (
-        <Section id="artists" title="Favourite Artists" icon={MicrophoneIcon}>
+        <Section id="artists" title="Favourite Artists" icon={MicrophoneIcon} hasDivider={false}>
           <div data-stagger style={{display: 'grid', gap: 28, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 150px), 1fr))'}}>
             {favartists.map((a) => {
               const inner = (
@@ -264,7 +264,7 @@ export function MusicPage() {
       )}
 
       {favgenres.length > 0 && (
-        <Section id="genres" title="Favourite Genres" icon={TagIcon}>
+        <Section id="genres" title="Favourite Genres" icon={TagIcon} hasDivider={false}>
           <div data-stagger>
             <HStack gap={3} wrap="wrap">
               {favgenres.map((g) => (
@@ -281,7 +281,7 @@ export function MusicPage() {
       )}
 
       {favsongs.length > 0 && (
-        <Section id="favsongs" title="Favourite Songs" icon={HeartIcon}>
+        <Section id="favsongs" title="Favourite Songs" icon={HeartIcon} hasDivider={false}>
           <div data-stagger style={{display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))'}}>
             {favsongs.map((s, i) => <div key={s.title + s.artist} data-item><SongRow s={s} n={i + 1} big /></div>)}
           </div>
@@ -289,7 +289,7 @@ export function MusicPage() {
       )}
 
       {favalbums.length > 0 && (
-        <Section id="albums" title="Favourite Albums" icon={RectangleStackIcon}>
+        <Section id="albums" title="Favourite Albums" icon={RectangleStackIcon} hasDivider={false}>
           <div data-stagger style={{display: 'grid', gap: 28, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 170px), 1fr))'}}>
             {favalbums.map((a) => {
               const inner = (
@@ -313,7 +313,7 @@ export function MusicPage() {
       )}
 
       {listened.length > 0 && (
-        <Section id="listened" title="Songs I've Listened To" icon={ClockIcon}>
+        <Section id="listened" title="Songs I've Listened To" icon={ClockIcon} hasDivider={false}>
           <div data-stagger style={{display: 'grid', gap: 18, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))'}}>
             {listened.map((s, i) => <div key={s.title + s.artist + i} data-item><SongRow s={s} n={i + 1} /></div>)}
           </div>
@@ -321,7 +321,7 @@ export function MusicPage() {
       )}
 
       {playlists.length > 0 && (
-        <Section id="playlists" title="Playlists" icon={MusicalNoteIcon}>
+        <Section id="playlists" title="Playlists" icon={MusicalNoteIcon} hasDivider={false}>
           <div data-stagger>
             <Grid columns={{minWidth: 320, max: 2}} gap={4}>
               {playlists.map((p) => (
@@ -366,7 +366,7 @@ export function WatchingPage() {
       title="Watching"
       intro="Good stories are my favourite way to switch off. Here is what I have watched.">
       {watched.length === 0 ? (
-        <Section id="watched" title="Watched" icon={FilmIcon}>
+        <Section id="watched" title="Watched" icon={FilmIcon} hasDivider={false}>
           <Text color="secondary">My watch list is on its way. Check back soon.</Text>
         </Section>
       ) : (
@@ -374,7 +374,7 @@ export function WatchingPage() {
           const items = watched.filter((w) => w.kind === kind);
           if (!items.length) return null;
           return (
-            <Section key={kind} id={kind} title={label} icon={kind === 'series' ? TvIcon : FilmIcon}>
+            <Section key={kind} id={kind} title={label} icon={kind === 'series' ? TvIcon : FilmIcon} hasDivider={false}>
               <div data-stagger>
                 <Grid columns={{minWidth: 140, max: 6}} gap={5}>
                   {items.map((w) => {
@@ -428,31 +428,46 @@ export function GamingPage() {
   return (
     <InterestShell
       title="Video Games"
+      icon={PuzzlePieceIcon}
+      tone="games"
       intro="Games are how I recharge, and how I lose track of time. Here is what I play.">
-      <Section id="games" title="Games" icon={PuzzlePieceIcon}>
-        {games.length === 0 ? (
-          <Text color="secondary">My game list is on its way. Check back soon.</Text>
-        ) : (
-          <div data-stagger>
-            <VStack gap={4}>
-              {games.map((g) => (
-                <div key={g.title} data-item>
-                  <HStack gap={3} align="start">
-                    {g.cover && <img src={g.cover} alt="" loading="lazy" style={{width: 72, height: 72, objectFit: 'cover', borderRadius: 10, flex: 'none'}} />}
+      {games.length === 0 ? (
+        <Text color="secondary">My game list is on its way. Check back soon.</Text>
+      ) : (
+        <div data-stagger>
+          <Grid columns={{minWidth: 240, max: 3}} gap={6}>
+            {games.map((g) => (
+              <div key={g.title} data-item>
+                <VStack gap={2}>
+                  {g.cover ? (
+                    <img
+                      src={g.cover}
+                      alt={`${g.title} cover`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      style={{width: '100%', aspectRatio: '231 / 87', objectFit: 'cover', borderRadius: 10, border: `1px solid ${ink(18)}`, display: 'block'}}
+                    />
+                  ) : (
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        width: '100%', aspectRatio: '231 / 87', borderRadius: 10, background: ink(6), border: `1px solid ${ink(18)}`,
+                        display: 'grid', placeItems: 'center', padding: 12, textAlign: 'center', fontWeight: 600, fontSize: 15,
+                      }}>
+                      {g.title}
+                    </div>
+                  )}
                   <VStack gap={0.5}>
-                    <HStack gap={2} wrap="wrap">
-                      <Text weight="semibold">{g.title}</Text>
-                      {g.platform && <Text color="secondary">{g.platform}</Text>}
-                    </HStack>
-                    {g.note && <Text color="secondary" textWrap="pretty">{g.note}</Text>}
+                    <Text weight="semibold" size="sm">{g.title}</Text>
+                    {g.platform && <Text color="secondary" size="sm">{g.platform}</Text>}
+                    {g.note && <Text color="secondary" size="sm" textWrap="pretty">{g.note}</Text>}
                   </VStack>
-                  </HStack>
-                </div>
-              ))}
-            </VStack>
-          </div>
-        )}
-      </Section>
+                </VStack>
+              </div>
+            ))}
+          </Grid>
+        </div>
+      )}
     </InterestShell>
   );
 }
@@ -464,7 +479,7 @@ export function LearningPage() {
     <InterestShell
       title="Learning New Technologies"
       intro="I like picking up new tools and ideas, and then building something with them to see if they stick. Here is what I am into right now.">
-      <Section id="learning" title="What I am learning" icon={LightBulbIcon}>
+      <Section id="learning" title="What I am learning" icon={LightBulbIcon} hasDivider={false}>
         {learning.length === 0 ? (
           <Text color="secondary">My learning list is on its way. Check back soon.</Text>
         ) : (

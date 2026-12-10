@@ -63,11 +63,11 @@ export function toneStyle(id: string) {
   return {['--pill-bg' as string]: `light-dark(${lb}, ${db})`, ['--pill-fg' as string]: `light-dark(${lf}, ${df})`};
 }
 
-export function Section({id, title, icon, children}: {id: string; title: string; icon?: ComponentType<SVGProps<SVGSVGElement>>; children: ReactNode}) {
+export function Section({id, title, icon, hasDivider = true, children}: {id: string; title: string; icon?: ComponentType<SVGProps<SVGSVGElement>>; hasDivider?: boolean; children: ReactNode}) {
   return (
     // every section after About Me gets extra breathing room above it
     <VStack gap={6} as="section" id={id} style={{marginTop: id === 'about' ? 0 : 'var(--section-gap)', gap: 'var(--sec-gap)'}}>
-      <div data-reveal><Divider /></div>
+      {hasDivider && <div data-reveal><Divider /></div>}
       <div data-reveal>
         <div
           className="sec-pill"

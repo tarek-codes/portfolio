@@ -2,11 +2,12 @@ import {useEffect, useState} from 'react';
 import {useNavigate} from 'react-router-dom';
 import {COLLECTIONS, COLLECTION_NAMES, type CollectionDef} from '../schema';
 import {applyCollection, getCollection, resetCollection, useContentVersion} from '../remote';
-import type {Watched} from '../content';
+import type {Game, Watched} from '../content';
 import {ApiError, api, getToken, setToken} from './api';
 import {FieldsForm} from './Form';
 import MediaSearch from './MediaSearch';
 import MusicSearch, {MUSIC, MUSIC_TABS} from './MusicSearch';
+import GameSearch from './GameSearch';
 import './admin.css';
 
 type Obj = Record<string, unknown>;
@@ -124,6 +125,7 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
   };
   const addMusic = async (adds: Obj[]) => { await save([...list, ...adds], `Added ${adds.length} to "${def.label}".`); };
   const addMedia = async (adds: Watched[]) => { await save([...list, ...adds], `Added ${adds.length} to your watched list.`); };
+  const addGames = async (adds: Game[]) => { await save([...list, ...adds], `Added ${adds.length} to your games list.`); };
 
   return (
     <div className="adm">
@@ -181,6 +183,7 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
             <>
               {name === 'watched' && <MediaSearch items={list as unknown as Watched[]} onAdd={addMedia} />}
               {MUSIC[name] && <MusicSearch key={name} name={name} items={list} onAdd={addMusic} />}
+              {name === 'games' && <GameSearch items={list as unknown as Game[]} onAdd={addGames} />}
               <div className="adm-actions">
                 <button className="adm-btn" onClick={() => { setDraft(blankItem(def)); setEditing('new'); }}>+ Add {def.label.toLowerCase()} manually</button>
               </div>
@@ -190,6 +193,7 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
                   <li key={i} className="adm-item">
                     {name === 'watched' && (it.poster ? <img className="adm-thumb" src={String(it.poster)} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <div className="adm-thumb adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
                     {MUSIC[name] && (it.image ? <img className="adm-thumb adm-sq" src={String(it.image)} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <div className="adm-thumb adm-sq adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
+                    {name === 'games' && (it.cover ? <img className="adm-thumb adm-sq" src={String(it.cover)} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <div className="adm-thumb adm-sq adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
                     <div className="adm-item-body">
                       <strong>{titleOf(it)}</strong>
                       {subOf(it) && <span className="adm-muted"> · {subOf(it)}</span>}

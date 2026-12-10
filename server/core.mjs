@@ -281,7 +281,7 @@ async function addInfoboxPosters(results) {
     const d = await getJson(`https://en.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=content&rvslots=main&rvsection=0&titles=${encodeURIComponent(titles)}`);
     const fileOf = new Map();
     for (const pg of Object.values(d.query?.pages || {})) {
-      const text = pg.revisions?.[0]?.slots?.main?.['*'] || '';
+      const text = (pg.revisions?.[0]?.slots?.main?.['*'] || '').replace(/<!--[\s\S]*?-->/g, '');
       const m = text.match(/\|\s*image\s*=\s*(?:\[\[(?:File|Image):)?([^\n|\]]+)/i);
       if (m && /\.(jpe?g|png|webp)\s*$/i.test(m[1])) fileOf.set(pg.title, m[1].trim().replace(/_/g, ' '));
     }
@@ -291,9 +291,27 @@ async function addInfoboxPosters(results) {
     const urlOf = new Map(Object.values(info.query?.pages || {}).map((pg) => [String(pg.title || '').replace(/^File:/, '').replace(/_/g, ' '), pg.imageinfo?.[0]?.thumburl || '']));
     for (const r of missing) {
       const url = urlOf.get(fileOf.get(r._page) || '');
-      if (url) r.poster = url.replace(/^http:/, 'https:');
+      if (url) r.poster = url.replace(/^http:/, 'https:').split('?')[0];
     }
   } catch { /* posters are optional: the result still shows without one */ }
+}
+
+async function imdbMovies(q) {
+  const clean = q.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const bucket = clean[0] || 'x';
+  const d = await getJson(`https://v3.sg.media-imdb.com/suggestion/${bucket}/${encodeURIComponent(q)}.json`);
+  return (d.d || [])
+    .filter((r) => !r.qid || r.qid === 'movie' || r.qid === 'tvMovie')
+    .slice(0, 12)
+    .map((r) => ({
+      title: r.l || '',
+      year: r.y ? String(r.y) : '',
+      kind: 'movie',
+      poster: r.i?.imageUrl ? r.i.imageUrl.replace(/\._V1_\.jpg$/i, '._V1_UX300_.jpg') : '',
+      overview: r.s || '',
+      link: r.id ? `https://www.imdb.com/title/${r.id}/` : `https://letterboxd.com/search/${encodeURIComponent(r.l || '')}/`,
+    }))
+    .filter((r) => r.title);
 }
 
 const searchCache = new Map();
@@ -308,10 +326,16 @@ async function search(type, q) {
   if (process.env.TMDB_API_KEY) data = {source: 'TMDB', results: await tmdb(type, q)};
   else if (type === 'series') data = {source: 'TVmaze', results: await tvmaze(q)};
   else {
-    const results = await withPartialWords(q, wikipediaFilms, (r) => r.title);
-    await addInfoboxPosters(results);
-    results.forEach((r) => delete r._page);
-    data = {source: 'Wikipedia', results};
+    let results = [];
+    try { results = await imdbMovies(q); } catch { results = []; }
+    if (results.length > 0) {
+      data = {source: 'IMDb', results};
+    } else {
+      results = await withPartialWords(q, wikipediaFilms, (r) => r.title);
+      await addInfoboxPosters(results);
+      results.forEach((r) => delete r._page);
+      data = {source: 'Wikipedia', results};
+    }
   }
   if (searchCache.size > 200) searchCache.clear();
   searchCache.set(key, {at: Date.now(), data});
@@ -376,6 +400,115 @@ async function music(type, q) {
   return data;
 }
 
+/* ---------------- Spotify (OAuth Liked Songs + public playlist fallback) ---------------- */
+
+async function spotifyExchange(body) {
+  const clientId = process.env.SPOTIFY_CLIENT_ID;
+  const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
+  if (!clientId) throw new HttpError(400, 'SPOTIFY_CLIENT_ID is not set in .env.');
+  const {code, redirectUri, codeVerifier} = body || {};
+  if (!code || !redirectUri) throw new HttpError(400, 'Missing code or redirectUri.');
+  const form = new URLSearchParams({
+    grant_type: 'authorization_code',
+    code: String(code),
+    redirect_uri: String(redirectUri),
+    client_id: clientId,
+  });
+  if (codeVerifier) form.set('code_verifier', String(codeVerifier));
+  const headers = {'Content-Type': 'application/x-www-form-urlencoded'};
+  if (clientSecret) {
+    headers.Authorization = `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`;
+  }
+  const r = await fetchRetry('https://accounts.spotify.com/api/token', {method: 'POST', headers, body: form.toString()});
+  const data = await r.json();
+  if (!r.ok) throw new HttpError(r.status, data.error_description || data.error || 'Spotify token exchange failed.');
+  return {accessToken: data.access_token, expiresIn: data.expires_in};
+}
+
+async function spotifyLiked(spotifyToken) {
+  if (!spotifyToken) throw new HttpError(400, 'Connect Spotify or paste an access token first.');
+  const d = await getJson('https://api.spotify.com/v1/me/tracks?limit=50', {Authorization: `Bearer ${spotifyToken}`});
+  const results = (d.items || []).map((it) => {
+    const t = it.track || {};
+    const artist = (t.artists || []).map((a) => a.name).join(', ');
+    const imgs = t.album?.images || [];
+    const image = imgs[1]?.url || imgs[0]?.url || '';
+    return {
+      title: t.name || '',
+      artist,
+      subtitle: t.album?.name || '',
+      image,
+      link: t.external_urls?.spotify || '',
+    };
+  }).filter((r) => r.title);
+  return {source: 'Spotify Liked Songs', results};
+}
+
+async function spotifyPlaylist(rawUrl) {
+  const m = String(rawUrl || '').match(/playlist\/([A-Za-z0-9]+)/);
+  if (!m) throw new HttpError(400, 'Paste a valid Spotify playlist URL (open.spotify.com/playlist/...).');
+  const r = await fetchRetry(`https://open.spotify.com/embed/playlist/${m[1]}`, {headers: {'User-Agent': UA}});
+  if (!r.ok) throw new HttpError(502, `Spotify answered ${r.status}.`);
+  const html = await r.text();
+  const nextData = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+  if (!nextData) throw new HttpError(502, 'Could not read tracks from that playlist. Make sure it is public.');
+  const parsed = JSON.parse(nextData[1]);
+  const entity = parsed?.props?.pageProps?.state?.data?.entity || {};
+  const tracks = entity.trackList || [];
+  const cover = entity.coverArt?.sources?.[0]?.url || '';
+  const results = tracks.map((t) => ({
+    title: t.title || '',
+    artist: t.subtitle || '',
+    subtitle: entity.name || 'Spotify Playlist',
+    image: cover,
+    link: t.uri ? `https://open.spotify.com/track/${t.uri.split(':').pop()}` : `https://open.spotify.com/playlist/${m[1]}`,
+  })).filter((t) => t.title);
+  return {source: 'Spotify Playlist', results};
+}
+
+/* ---------------- games search (Steam Store public API: free, no key; Wikipedia fallback) ---------------- */
+
+const gamesCache = new Map();
+async function gamesSearch(q) {
+  q = String(q || '').trim();
+  if (q.length < 2 || q.length > 100) throw new HttpError(400, 'Type at least 2 characters.');
+  const key = q.toLowerCase();
+  const hit = gamesCache.get(key);
+  if (hit && Date.now() - hit.at < 10 * 60 * 1000) return hit.data;
+
+  const d = await getJson(`https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(q)}&l=english&cc=US`);
+  let results = (d.items || []).slice(0, 12).map((it) => {
+    const plats = [];
+    if (it.platforms?.windows) plats.push('PC');
+    if (it.platforms?.mac) plats.push('Mac');
+    if (it.platforms?.linux) plats.push('Linux');
+    return {
+      title: it.name || '',
+      platform: plats.join(' · ') || 'PC',
+      cover: it.tiny_image || (it.id ? `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${it.id}/header.jpg` : ''),
+    };
+  }).filter((r) => r.title);
+
+  let source = 'Steam';
+  if (results.length === 0) {
+    const wikiUrl = 'https://en.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrlimit=8' +
+      `&gsrsearch=${encodeURIComponent(`${q} video game`)}&prop=pageimages&piprop=thumbnail&pithumbsize=400`;
+    const wd = await getJson(wikiUrl);
+    const pages = Object.values(wd.query?.pages || {}).sort((a, b) => a.index - b.index);
+    results = pages.map((p) => ({
+      title: p.title.replace(/\s*\(.*?\)\s*$/, ''),
+      platform: 'PC',
+      cover: (p.thumbnail && p.thumbnail.source) || '',
+    }));
+    source = 'Wikipedia';
+  }
+
+  const data = {source, results};
+  if (gamesCache.size > 200) gamesCache.clear();
+  gamesCache.set(key, {at: Date.now(), data});
+  return data;
+}
+
 /* ---------------- routes ---------------- */
 
 export async function handle({method, url, headers = {}, body, ip = 'unknown'}) {
@@ -425,7 +558,12 @@ export async function handle({method, url, headers = {}, body, ip = 'unknown'}) 
 
     if (method === 'GET' && p === '/api/search') { checkToken(headers); return json(200, await search(u.searchParams.get('type'), u.searchParams.get('q'))); }
     if (method === 'GET' && p === '/api/music') { checkToken(headers); return json(200, await music(u.searchParams.get('type'), u.searchParams.get('q'))); }
+    if (method === 'GET' && p === '/api/games') { checkToken(headers); return json(200, await gamesSearch(u.searchParams.get('q'))); }
     if (method === 'GET' && p === '/api/letterboxd') { checkToken(headers); return json(200, await letterboxd(u.searchParams.get('user'))); }
+    if (method === 'GET' && p === '/api/spotify/config') { checkToken(headers); return json(200, {configured: Boolean(process.env.SPOTIFY_CLIENT_ID), clientId: process.env.SPOTIFY_CLIENT_ID || ''}); }
+    if (method === 'POST' && p === '/api/spotify/exchange') { checkToken(headers); return json(200, await spotifyExchange(body)); }
+    if (method === 'GET' && p === '/api/spotify/liked') { checkToken(headers); return json(200, await spotifyLiked(headers['x-spotify-token'])); }
+    if (method === 'GET' && p === '/api/spotify/playlist') { checkToken(headers); return json(200, await spotifyPlaylist(u.searchParams.get('url'))); }
 
     throw new HttpError(404, 'Not found.');
   } catch (err) {

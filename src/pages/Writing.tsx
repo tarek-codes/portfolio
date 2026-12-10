@@ -81,7 +81,7 @@ export default function WritingPage() {
   const items = withSlugs(writing).sort((a, b) => when(b.post) - when(a.post));
   return (
     <InterestShell title="Writing" intro="Random pieces, thoughts and blog posts: things I wanted to get out of my head and onto a page.">
-      <Section id="writing" title="Pieces & Posts" icon={PencilSquareIcon}>
+      <Section id="writing" title="Pieces & Posts" icon={PencilSquareIcon} hasDivider={false}>
         {items.length === 0 ? (
           <div data-reveal>
             <Text color="secondary">The first piece is still being written. Check back soon.</Text>

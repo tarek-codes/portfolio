@@ -9,7 +9,6 @@ import {
   WrenchScrewdriverIcon, Bars3BottomLeftIcon, DevicePhoneMobileIcon, CommandLineIcon, CursorArrowRaysIcon,
 } from '@heroicons/react/24/outline';
 import {setup} from '../content';
-import {Section} from '../ui';
 import {InterestShell} from './shell';
 
 type IconType = ComponentType<SVGProps<SVGSVGElement>>;
@@ -42,9 +41,12 @@ export default function SetupPage() {
   const [tab, setTab] = useState(TABS[0].value);
   const parts = setup.filter((p) => (p.group ?? 'PC Components') === tab);
   return (
-    <InterestShell title="My Setup" intro="The PC I code, build and play on, plus the laptop and phones I carry and the keyboard and mouse I type and click with. Pick one below.">
-      <Section id="devices" title="My Devices" icon={WrenchScrewdriverIcon}>
-        <VStack gap={5}>
+    <InterestShell
+      title="My Setup"
+      icon={WrenchScrewdriverIcon}
+      tone="devices"
+      intro="The PC I code, build and play on, plus the laptop and phones I carry and the keyboard and mouse I type and click with. Pick one below.">
+      <VStack gap={5}>
           <TabList value={tab} onChange={setTab} role="tablist" hasDivider>
             {TABS.map((t) => (
               <Tab key={t.value} value={t.value} label={t.label} panelId="setup-panel" icon={<Icon icon={t.icon} size="sm" color="inherit" />} />
@@ -81,8 +83,7 @@ export default function SetupPage() {
               </div>
             ))}
           </div>
-        </VStack>
-      </Section>
+      </VStack>
     </InterestShell>
   );
 }
