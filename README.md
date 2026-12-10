@@ -129,8 +129,20 @@ A swatch button next to the light/dark switch opens a list of looks. The choice 
 | **Windows 95** | Retro 95 desktop: classic navy-to-blue title bars on section pills, silver/teal surfaces, `0px` corners and 3D beveled borders. |
 
 <p align="center">
-  <img src="docs/screenshots/themes-freeze.png" alt="The Freeze theme with frosted glass and falling snow" width="49%">
-  <img src="docs/screenshots/themes-win95.png" alt="The Windows 95 theme and horizontal theme slider" width="49%">
+  <img src="docs/screenshots/themes-classic.png" alt="Classic theme" width="49%">
+  <img src="docs/screenshots/themes-terminal.png" alt="Terminal theme" width="49%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/themes-paper.png" alt="Paper theme" width="49%">
+  <img src="docs/screenshots/themes-neon.png" alt="Neon theme" width="49%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/themes-forest.png" alt="Forest theme" width="49%">
+  <img src="docs/screenshots/themes-brutalist.png" alt="Brutalist theme" width="49%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/themes-freeze.png" alt="Freeze theme" width="49%">
+  <img src="docs/screenshots/themes-win95.png" alt="Windows 95 theme" width="49%">
 </p>
 
 Nothing in a look blocks clicks or obscures text: Terminal's rain, Freeze's snow and Forest's scroll-grown plants sit *behind* the content, pause or hide when off-screen or tabbed away, and respect `prefers-reduced-motion`. Palettes and fonts live in `src/themes.ts`, the Astryx themes in `src/theme.ts` and the per-look rules in `src/vibes.css`.
