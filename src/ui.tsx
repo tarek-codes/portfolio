@@ -30,7 +30,7 @@ export const TONES: Record<string, [string, string, string, string]> = {
   about: ['#fde68a', '#78350f', '#78350f', '#fde68a'],
   experience: ['#bfdbfe', '#1e3a8a', '#1e3a8a', '#bfdbfe'],
   education: ['#bbf7d0', '#14532d', '#14532d', '#bbf7d0'],
-  projects: ['#fbcfe8', '#831843', '#831843', '#fbcfe8'],
+  projects: ['#fecaca', '#991b1b', '#7f1d1d', '#fca5a5'],
   skills: ['#ddd6fe', '#4c1d95', '#4c1d95', '#ddd6fe'],
   achievements: ['#fed7aa', '#7c2d12', '#7c2d12', '#fed7aa'],
   home: ['#e5e7eb', '#111827', '#374151', '#f3f4f6'],
@@ -45,6 +45,7 @@ export const TONES: Record<string, [string, string, string, string]> = {
   overview: ['#99f6e4', '#134e4a', '#134e4a', '#99f6e4'],
   highlights: ['#fef08a', '#713f12', '#713f12', '#fef08a'],
   pages: ['#bae6fd', '#0c4a6e', '#0c4a6e', '#bae6fd'],
+  docs: ['#e0e7ff', '#3730a3', '#3730a3', '#e0e7ff'],
   next: ['#fecdd3', '#881337', '#881337', '#fecdd3'],
   playlists: ['#a5f3fc', '#164e63', '#164e63', '#a5f3fc'],
   watched: ['#fecaca', '#7f1d1d', '#7f1d1d', '#fecaca'],
@@ -89,9 +90,9 @@ const frame = {
 export function ProjectHero({project}: {project: Project}) {
   if (project.hero) {
     return (
-      <div style={frame}>
+      <div style={{...frame, background: project.heroFit === 'contain' ? '#ffffff' : undefined}}>
         <img src={project.hero} alt={`${project.name} screenshot`} loading="lazy"
-          style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}} />
+          style={{width: '100%', height: '100%', objectFit: project.heroFit ?? 'cover', display: 'block'}} />
       </div>
     );
   }

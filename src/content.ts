@@ -130,18 +130,22 @@ export const education: (Org & {degree: string; school: string; when: string; wh
 ];
 
 export type Shot = {page: string; src: string; href: string};
+export type Doc = {label: string; href: string};
 
 export type Project = {
   slug: string;
   name: string;
   kind: string;
+  tagline?: string;
   summary: string;
   overview: string;
   problem?: string;
   highlights: string[];
   stack: string[];
   hero?: string;
+  heroFit?: 'cover' | 'contain';
   shots?: Shot[];
+  docs?: Doc[];
   code?: string;
   live?: string;
 };
@@ -151,6 +155,7 @@ export const projects: Project[] = [
     slug: 'avn',
     name: 'AVN',
     kind: 'Research · Data · Live Platform',
+    tagline: 'Public Record of State Violence',
     summary: 'A victim-led public record of state violence in Bangladesh, documenting cases since 2009.',
     overview:
       'The All Victims & Veterans Network (AVN) is a public, open-access record of state violence in Bangladesh: extra-judicial killings, border killings, custodial deaths, death-penalty records and the Shapla massacre. I work on it as part of the R&D team at Penta Global Limited.',
@@ -176,25 +181,31 @@ export const projects: Project[] = [
     slug: 'xeb-fusenet',
     name: 'XEB-FuseNet',
     kind: 'Thesis · Deep Learning',
+    tagline: 'Thoracic Disease Multimodal AI',
     summary:
       'Hierarchical attention-based fusion of chest X-rays, ECG and blood labs for thoracic disease diagnosis. 0.916 AUC for Edema.',
     overview:
-      'My BSc thesis: a tri-modal deep-learning framework that diagnoses five thoracic disease classes by fusing chest X-rays, ECG signals and blood laboratory data. Fusion is hierarchical and attention-gated, so the model decides how much each modality should contribute for a given patient.',
+      'My BSc thesis at BRAC University: a two-stage hierarchical attention-based multimodal deep learning framework that integrates chest X-rays (CXR, 299×299 via InceptionV3), 12-lead ECG signals (12×5000 via 1D-ResNet), and 50 blood laboratory biomarkers (MLP with GELU) across five thoracic disease classes—Atelectasis, Cardiomegaly, Edema, Lung Opacity, and Pleural Effusion—on 11,622 Symile-MIMIC hospital admissions.',
     problem:
-      'Diagnosing thoracic disease from one signal misses what doctors read together: the chest X-ray, the ECG and the blood labs. The problem was to fuse all three modalities and let the model decide how much each one should count for a given patient.',
+      'Diagnosing thoracic disease from a single modality misses complementary cardiopulmonary and biochemical signals that clinicians read together. Existing multimodal approaches often stop at dual modalities or fixed fusion; XEB-FuseNet uses two-stage softmax attention and modality dropout (p = 0.2) to adaptively weight each modality per disease.',
     highlights: [
-      'Modality-specific encoders: InceptionV3 for chest X-rays, 1D-ResNet for ECG, an MLP for blood labs.',
-      'Two-stage hierarchical attention fusion, ordered like the clinical diagnostic pathway.',
-      'Edema AUC of 0.916, beating unimodal (0.872) and dual-fusion (0.893) baselines.',
-      'Grad-CAM for interpretability and DeLong’s test for statistical comparison.',
-      'Built on the Symile-MIMIC dataset.',
+      'Modality-specific encoders: InceptionV3 (2048-d) for CXR, 1D-ResNet (512-d) for 12-lead ECG, and MLP 256→128→64 with GELU for 50 blood lab features.',
+      'Two-stage hierarchical softmax attention: Stage 1 fuses CXR + ECG (256-d); Stage 2 fuses Stage 1 + blood labs (128-d).',
+      'Edema AUC of 0.916 (F1 0.780), outperforming unimodal CXR (0.872 AUC) and dual fusion (0.893 AUC), while cutting Edema false negatives from 301 to 79.',
+      'Pleural Effusion AUC of 0.880 (F1 0.843), Lung Opacity AUC of 0.781 (F1 0.802), and Cardiomegaly F1 of 0.787.',
+      'Grad-CAM visual interpretability on lung/pleural regions and DeLong’s statistical test (p < 0.001) confirming significant multimodal gain.',
     ],
-    stack: ['PyTorch', 'InceptionV3', 'ResNet1D', 'MLP', 'Grad-CAM'],
+    stack: ['PyTorch', 'InceptionV3', 'ResNet1D', 'MLP', 'Grad-CAM', 'AdamW'],
+    hero: '/shots/xeb-fusenet-hero.jpg',
+    docs: [
+      {label: 'XEB-FuseNet Research Paper (PDF)', href: '/docs/xeb-fusenet/XEB-FuseNet.pdf'},
+    ],
   },
   {
     slug: 'fishlens',
     name: 'FishLens',
     kind: 'Capstone · Deep Learning · Full-Stack',
+    tagline: 'Freshwater Fish Species Classifier',
     summary:
       'Identifies 28 freshwater fish species from a single photo with 99.89% accuracy, Grad-CAM explanations and an 83 MB INT8 model that runs in ~75 ms on a CPU.',
     overview:
@@ -217,6 +228,7 @@ export const projects: Project[] = [
     slug: 'assignflow',
     name: 'AssignFlow',
     kind: 'Full-Stack · Live',
+    tagline: 'Assignment Management System',
     summary: 'Role-based assignment and submission management platform with 15+ REST endpoints and Redis caching.',
     overview:
       'A modern assignment management platform with dedicated portals for admins, teachers and students: classes, assignments, multi-file submissions, grading, analytics and bilingual UI.',
@@ -241,6 +253,7 @@ export const projects: Project[] = [
     slug: 'school-result-engine',
     name: 'School Result & GPA Engine',
     kind: 'Hackathon · Full-Stack · Live',
+    tagline: 'School Result & GPA Processing',
     summary: 'Deterministic result processing and GPA calculation for secondary schools, with a formal sign-off before publishing.',
     overview:
       'Built in the 4-hour Lofistack Hackathon 2026 as part of Team VibeStack, the 1st Runner-Up. A tabulation suite for head examiners, teachers and school administrators that processes marks into grade points, GPA and printable transcripts.',
@@ -265,6 +278,7 @@ export const projects: Project[] = [
     slug: 'khoroch',
     name: 'Khoroch',
     kind: 'AI · Full-Stack · Live',
+    tagline: 'AI-Powered Finance Tracker',
     summary: 'Bilingual (English and বাংলা) AI expense tracker: speak or snap a receipt and Gemini logs it for you.',
     overview:
       'A personal finance manager built for Bangladesh and global workflows. Say "Uber ride 250 taka and dinner 450 taka" in English or Bangla, or upload a receipt photo, and Gemini turns it into structured entries. It also covers budgets, utility bills, subscriptions, a lend and borrow ledger and spending analytics. The frontend runs on Vercel and the API with PostgreSQL on Render.',
@@ -300,6 +314,7 @@ export const projects: Project[] = [
     slug: 'vibespot',
     name: 'VibeSpot',
     kind: 'Full-Stack · Team of 5',
+    tagline: 'Venue & Event Discovery Platform',
     summary: 'Community-powered venue and event discovery for Dhaka, with Google sign-in that cut login time ~60%.',
     overview:
       'A discovery platform for venues and events in Dhaka. Users check in, save wishlists and leave ratings and reviews; admins moderate through role-based dashboards. Built by an Agile team of five.',
@@ -317,6 +332,7 @@ export const projects: Project[] = [
     slug: 'petsphere',
     name: 'PetSphere',
     kind: 'Full-Stack',
+    tagline: 'Pet Adoption & Management System',
     summary: 'Pet adoption and management system with JWT auth, RBAC and real-time chat.',
     overview:
       'A comprehensive pet adoption and management system: listings, adoption requests, lost reports and health tracking, with one-to-one messaging between users.',
@@ -334,6 +350,7 @@ export const projects: Project[] = [
     slug: 'word2sense',
     name: 'Word2Sense',
     kind: 'NLP · Research',
+    tagline: 'Word Representation NLP Benchmark',
     summary: 'Compares word representations on ~340k QA pairs. Best: BiLSTM + Skip-gram at 0.725 accuracy.',
     overview:
       'A comparative study of text representations for multi-class text classification, pairing BoW, TF-IDF, GloVe and Skip-gram with classical ML and neural models.',
@@ -350,6 +367,7 @@ export const projects: Project[] = [
     slug: 'mycopredict',
     name: 'MycoPredict',
     kind: 'Machine Learning · Live Demo',
+    tagline: 'Mushroom Edibility Classifier',
     summary: 'Mushroom edibility classification on 8,124 samples, with an interactive web demo that predicts from 21 traits.',
     overview:
       'Classifies mushrooms as edible or poisonous on the UCI Mushroom dataset, from exploratory analysis and feature encoding through model comparison. The live demo lets you pick any of 21 traits, leave the rest unknown, and get a prediction with a confidence score.',
@@ -376,23 +394,30 @@ export const projects: Project[] = [
   {
     slug: 'smart-irrigation',
     name: 'Solar-Powered Smart Irrigation',
-    kind: 'IoT · Embedded Systems',
-    summary: 'An autonomous, off-grid irrigation and remote monitoring system with a dual water source.',
+    kind: 'IoT · Embedded Systems · Robotics',
+    tagline: 'Autonomous Solar Irrigation System',
+    summary: 'An autonomous, off-grid irrigation and remote monitoring system with dual water sources and solar tracking.',
     overview:
-      'A university project (Oct\u2013Dec 2025, BRAC University): an autonomous, solar-powered smart irrigation and remote monitoring system designed to improve water efficiency and cut manual labor in urban and small-scale agriculture.',
+      'A CSE461 Introduction to Robotics project (Oct\u2013Dec 2025, BRAC University): an autonomous, solar-powered smart irrigation system built on Arduino UNO R3 with 8 sensors (soil moisture, dual water-level probes, DHT22, rain sensor, and dual LDRs), 5 actuators, and battery backup. It automatically prioritizes rainwater over fish-tank water, tracks the sun with a 180° servo, and supports wireless remote monitoring and control via Bluetooth (HC-05) and GSM/SMS (SIM800L) alongside an I2C LCD.',
     problem:
-      'Urban and small-scale growers waste water and spend time watering by hand, often without reliable grid power. The aim was an autonomous, solar-powered system that waters on its own and can be monitored remotely.',
+      'Agriculture accounts for roughly 70% of freshwater use, and traditional manual irrigation wastes 30\u201350% through over-watering, lack of monitoring, and unreliable grid power. The goal was a low-cost, off-grid autonomous system that waters only when soil is dry, optimizes water sources, and stays controllable remotely.',
     highlights: [
-      'Autonomous and off-grid, powered by solar.',
-      'Dual water source with remote monitoring.',
-      'Aimed at saving water and reducing manual work in urban and small-scale farming.',
+      'Arduino UNO R3 state-machine controller (IDLE → EVALUATE → WATER → LOCKOUT) triggering dual relay pumps (100 ml/5s) when soil moisture drops below threshold (<300) and rain is not detected.',
+      'Dual water source prioritization: selects rainwater first and falls back to fish-tank water when rainwater is low (<300).',
+      '180° LDR-based solar tracking (2°/5s) for optimal solar charging and battery backup.',
+      'Dual wireless communication via UART (HC-05 Bluetooth & SIM800L GSM/SMS) and live status readout on an I2C 16×2 LCD, aligning with UN SDG 6 & 12.',
     ],
-    stack: ['Embedded Systems', 'IoT'],
+    stack: ['Arduino UNO R3', 'Embedded Systems', 'IoT', 'C++', 'HC-05 Bluetooth', 'SIM800L GSM', 'I2C / UART'],
+    hero: '/shots/smart-irrigation-hero.jpg',
+    docs: [
+      {label: 'Project Poster — CSE461 Introduction to Robotics (PDF)', href: '/docs/smart-irrigation/poster.pdf'},
+    ],
   },
   {
     slug: 'enterprise-network',
     name: 'Enterprise Network Design',
     kind: 'Networking · Cisco Packet Tracer',
+    tagline: 'Multi-Zone Enterprise Network',
     summary: 'A multi-zone enterprise network connecting five organizations and an apartment committee.',
     overview:
       'A university project (Nov\u2013Dec 2025, BRAC University): a multi-zone enterprise network designed and simulated in Cisco Packet Tracer, connecting five organizational networks and an apartment committee network.',
@@ -400,10 +425,20 @@ export const projects: Project[] = [
       'Connecting several organizations and a residential committee needs careful addressing and services so every zone can reach the others. The task was to design and simulate that multi-zone network with efficient subnetting.',
     highlights: [
       'Network topology with VLSM subnetting and IP addressing.',
+      'OSPF dynamic routing, static/default routes, and WAN connectivity.',
       'Router interface configuration, DHCP, DNS, web and email services.',
       'Inter-network communication across all zones.',
     ],
-    stack: ['Cisco Packet Tracer', 'Computer Networking', 'VLSM', 'DHCP', 'DNS'],
+    stack: ['Cisco Packet Tracer', 'Computer Networking', 'VLSM', 'OSPF', 'DHCP', 'DNS'],
+    hero: '/shots/enterprise-network-topology.png',
+    heroFit: 'contain',
+    code: 'https://github.com/tarek-codes/CSE421_Computer-Networks_Project',
+    docs: [
+      {label: 'VLSM Tree, Address Table, Configuration Commands & Assumptions (PDF)', href: '/docs/enterprise-network/vlsm-address-table-config.pdf'},
+      {label: 'End of the Experiment Report (PDF)', href: '/docs/enterprise-network/end-of-experiment.pdf'},
+      {label: 'Work Distribution (PDF)', href: '/docs/enterprise-network/work-distribution.pdf'},
+      {label: 'Cisco Packet Tracer Simulation (.pkt)', href: '/docs/enterprise-network/CSE421_Project_Final.pkt'},
+    ],
   },
 ];
 

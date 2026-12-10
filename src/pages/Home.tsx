@@ -15,7 +15,7 @@ import {Logo, Section, BulletList, SkillPill} from '../ui';
 import {Icon} from '@astryxdesign/core/Icon';
 import {brandIcons, skillIcons} from '../icons';
 import {CalendarDaysIcon, XMarkIcon, MapPinIcon, ComputerDesktopIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon} from '@heroicons/react/24/outline';
-import ProjectSlider from '../ProjectSlider';
+import FloatingProjects from '../FloatingProjects';
 import {PhotoWreath} from '../ForestFlora';
 
 export default function Home() {
@@ -71,7 +71,7 @@ export default function Home() {
               </VStack>
               <VStack gap={1.5}>
                 <Text color="secondary" size="sm">Outside of Work</Text>
-                <HStack gap={1.5} wrap="wrap">
+                <HStack gap={1} wrap="wrap" className="outside-work-pills">
                   {about.hobbies.map((h) => {
                     const icon = <Icon icon={hobbyIcon(h.icon)} size="xsm" color="inherit" />;
                     return (
@@ -179,7 +179,7 @@ export default function Home() {
       </Section>
 
       <Section id="projects" title="Projects" icon={RectangleStackIcon}>
-        <div data-reveal><ProjectSlider projects={projects} /></div>
+        <FloatingProjects projects={projects} />
       </Section>
 
       <Section id="skills" title="Skills" icon={WrenchScrewdriverIcon}>

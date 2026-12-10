@@ -12,10 +12,11 @@ Software Engineer · AI-Native Full-Stack Developer · Generalist · Dhaka, Bang
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white">
   <img alt="GSAP" src="https://img.shields.io/badge/GSAP-ScrollTrigger-88ce02?logo=greensock&logoColor=white">
   <img alt="Astryx" src="https://img.shields.io/badge/UI-Astryx-111111">
+  <img alt="Motion" src="https://img.shields.io/badge/Motion-Animate%20UI%20%2B%20Motion-000000">
   <img alt="Responsive" src="https://img.shields.io/badge/Responsive-phone%20%C2%B7%20tablet%20%C2%B7%20desktop-10b981">
 </p>
 
-<img src="docs/screenshots/landing-light.jpg" alt="The landing screen in light mode" width="49%"> <img src="docs/screenshots/landing-dark.jpg" alt="The landing screen in dark mode" width="49%">
+<img src="docs/screenshots/landing-light.png" alt="The landing screen in light mode" width="49%"> <img src="docs/screenshots/landing-dark.png" alt="The landing screen in dark mode" width="49%">
 
 </div>
 
@@ -45,7 +46,7 @@ Software Engineer · AI-Native Full-Stack Developer · Generalist · Dhaka, Bang
 | **Fits the first screen** | The name, bio and About Me are sized from the window height, so the landing view fits one screen on any laptop or desktop. Phones scroll normally. |
 | **Motion with restraint** | Lenis smooth scrolling and GSAP reveals. Section icons draw themselves and titles type out as you reach them. All of it switches off under `prefers-reduced-motion`. |
 | **Light and dark** | A white light mode and a near-black dark mode, both strictly monochrome apart from per-section accent colours, with a droplet animation when you switch. |
-| **Five more looks** | A theme picker beside the light/dark switch restyles the whole site: Terminal, Paper, Neon, Forest and Brutalist, each with its own palette, fonts, shapes and a few quiet touches. See [Themes](#themes). |
+| **Seven more looks** | A horizontal theme slider beside the light/dark switch restyles the whole site: Terminal, Paper, Neon, Forest, Brutalist, **Freeze** and **Windows 95**, each with its own palette, fonts, shapes and atmosphere. See [Themes](#themes). |
 | **Light on the wire** | Interest pages and the admin load on demand, images are WebP at display size, and the main script is about 231 KB gzipped. |
 | **Private visitor count** | A unique-visitor counter that stores only salted hashes of random IDs. No cookies, no personal data. |
 
@@ -53,7 +54,7 @@ Software Engineer · AI-Native Full-Stack Developer · Generalist · Dhaka, Bang
 
 ### Home page
 
-The single page has a top bar (a **Home** pill, a link to every section, the theme picker and the light/dark switch) and a timeline on the right edge that follows where you are.
+The single page has a top bar (a **Home** pill, a link to every section, the horizontal theme slider and the light/dark switch) and a timeline on the right edge (including **Home**) that jumps directly to any section centered in the viewport.
 
 | Section | What is in it |
 | --- | --- |
@@ -61,19 +62,23 @@ The single page has a top bar (a **Home** pill, a link to every section, the the
 | **About Me** | Portrait, bio, professional-interest chips, and coloured "Outside of Work" chips with icons (Travelling, Photography, Writing, Music, Games, Learning, Watching) that open the interest pages. |
 | **Experience** | Work and research roles with company logos, dates and bullet points. |
 | **Education** | Degree, school and notes, with school logos and a small photo of each institution. Click a name or its photo for a popup with a larger photo, the exact location, a short bio and a Google Maps link. |
-| **Projects** | A slider of 12 project cards (including the FishLens capstone) that drifts right to left, pauses on hover or focus, moves a card at a time with the arrow buttons or ← / → keys, and has a numbered pager (`01`–`12`) to jump to any project. Fades out softly at both edges. |
+| **Projects** | All 12 project cards float in a **circular 3D orbital ring** (`FloatingProjects.tsx` with Motion & Animate UI), highlighting the hovered project in the center space. As you scroll down, the cards smoothly sort into a **3×3 paginated grid** (`01`–`02`) with a vertical rotated **Projects** pill on the left. Each card shows a hero preview and a concise tagline. |
 | **Skills** | Pills in brand colours with icons, grouped into Languages, Web & Backend, AI / ML, Data & Tools and Spoken Languages. |
 | **Achievements & Certificates** | A card grid split into **Hackathons**, **Certifications** and **Training**, each card with its certificate or poster image. |
-| **Footer** | Call to action, the unique-visitor count and a giant wordmark whose letters rise in and lift on hover. |
+| **Footer** | Call to action with icon-labeled **Email me** and LinkedIn-blue **Connect on LinkedIn** pills, the unique-visitor count and a giant wordmark whose letters rise in and lift on hover. |
 
 <p align="center">
-  <img src="docs/screenshots/projects.jpg" alt="The projects slider with its numbered pager" width="49%">
-  <img src="docs/screenshots/achievements.jpg" alt="Achievements grouped into hackathons, certifications and training" width="49%">
+  <img src="docs/screenshots/projects-orbit.png" alt="Circular 3D floating project cards" width="49%">
+  <img src="docs/screenshots/projects-grid.png" alt="Projects sorted into a 3x3 paginated grid with vertical Projects title" width="49%">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/achievements.jpg" alt="Achievements grouped into hackathons, certifications and training" width="70%">
 </p>
 
 ### Project pages
 
-Every project has its own page at `/projects/<slug>` with an overview, highlights, a tech-stack list, and a carousel of live-page screenshots where the project is online. Each page ends with **Previous Project**, **Next Project** and **Main Page** buttons that wrap around.
+Every project has its own page at `/projects/<slug>` with an overview, problem statement, highlights, tech stack, downloadable **Documents** (such as the `XEB-FuseNet` thesis PDF, `CSE461` solar irrigation poster PDF, and `CSE421` network topology/VLSM docs), and a carousel of live-page screenshots where the project is online. A `← Projects` link returns directly to the `#projects` section, and each page ends with **Previous Project**, **Next Project** and **Main Page** buttons.
 
 ### Interest pages
 
@@ -120,8 +125,15 @@ A swatch button next to the light/dark switch opens a list of looks. The choice 
 | **Neon** | Midnight violet with one soft glow at the top, a white-to-violet name and gradient accents. |
 | **Forest** | Calm and botanical: soft greens, rounded shapes, Lora and Nunito type. Slender vines grow round every section title (except About Me) and the portrait, and grass grows along the footer, all driven by your scrolling (nothing is there until you scroll, and it recedes if you scroll back). |
 | **Brutalist** | Neo-brutalist: bold yellow (black in dark mode), 2px borders, hard offset shadows and uppercase Archivo type. |
+| **Freeze** | Glacier & midnight-ice palettes, frosted-glass cards/pills (`backdrop-filter`), soft corner frost blooms, and realistic falling snow (`react-snowfall`) masked to the side margins so text stays crisp. |
+| **Windows 95** | Retro 95 desktop: classic navy-to-blue title bars on section pills, silver/teal surfaces, `0px` corners and 3D beveled borders. |
 
-Nothing in a look is drawn over the page, flickers or runs by itself, apart from Terminal's cursor and rain and Forest's scroll-grown plants, which sit *behind* the content, never take clicks, pause or hide when they should, and are off or fully grown for `prefers-reduced-motion`. Palettes and fonts live in `src/themes.ts`, the Astryx themes in `src/theme.ts` and the per-look rules in `src/vibes.css`.
+<p align="center">
+  <img src="docs/screenshots/themes-freeze.png" alt="The Freeze theme with frosted glass and falling snow" width="49%">
+  <img src="docs/screenshots/themes-win95.png" alt="The Windows 95 theme and horizontal theme slider" width="49%">
+</p>
+
+Nothing in a look blocks clicks or obscures text: Terminal's rain, Freeze's snow and Forest's scroll-grown plants sit *behind* the content, pause or hide when off-screen or tabbed away, and respect `prefers-reduced-motion`. Palettes and fonts live in `src/themes.ts`, the Astryx themes in `src/theme.ts` and the per-look rules in `src/vibes.css`.
 
 ## Design and motion
 
@@ -240,12 +252,12 @@ src/
   admin/                     the /admin screen (generic form editor, movie search, music search)
   content.ts                 built-in content        remote.ts   loads saved edits on top
   palette.ts, theme.ts       Classic's page colours and the Astryx theme builder
-  themes.ts, vibes.css       the five extra looks: palettes, fonts, shapes and per-look rules
-  ThemePicker.tsx            the theme button and list      BinaryRain.tsx  Terminal's rain
+  themes.ts, vibes.css       all eight looks: palettes, fonts, shapes and per-look rules
+  ThemePicker.tsx            horizontal theme slider       BinaryRain.tsx / SnowFall.tsx
   ForestFlora.tsx            Forest's scroll-grown vines and grass
   hobby-icons.ts             icons and colours for the Outside of Work chips
-  motion.ts                  Lenis + GSAP setup, scroll reveals, section-header effects
-  ProjectSlider.tsx          the drifting project slider and its numbered pager
+  motion.ts                  Lenis + GSAP setup, direct centered anchor jumps, section-header effects
+  FloatingProjects.tsx       circular 3D floating project orbit morphing into a 3×3 paginated grid
   Footer.tsx, SectionRail.tsx, ThemeToggle.tsx, visitors.ts
   theme-rain/                the theme-change animation engine
   bd-map.ts                  the 64 district shapes (generated)

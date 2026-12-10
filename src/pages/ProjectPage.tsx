@@ -9,7 +9,7 @@ import {Link} from '@astryxdesign/core/Link';
 import {Token} from '@astryxdesign/core/Token';
 import {Carousel} from '@astryxdesign/core/Carousel';
 import {projects} from '../content';
-import {InformationCircleIcon, ExclamationTriangleIcon, CpuChipIcon, SparklesIcon, ComputerDesktopIcon, ArrowRightIcon, ArrowLeftIcon} from '@heroicons/react/24/outline';
+import {InformationCircleIcon, ExclamationTriangleIcon, CpuChipIcon, SparklesIcon, ComputerDesktopIcon, DocumentTextIcon, ArrowRightIcon, ArrowLeftIcon} from '@heroicons/react/24/outline';
 import {Section, ProjectHero, BulletList} from '../ui';
 
 export default function ProjectPage() {
@@ -25,8 +25,8 @@ export default function ProjectPage() {
     <>
       <VStack gap={4} paddingBlock={4}>
         <div data-hero>
-          <RouterLink to="/" style={{color: 'inherit'}}>
-            <Text color="secondary">← Home</Text>
+          <RouterLink to="/#projects" style={{color: 'inherit'}}>
+            <Text color="secondary">← Projects</Text>
           </RouterLink>
         </div>
         <div data-hero><Text color="secondary">{p.kind}</Text></div>
@@ -87,6 +87,20 @@ export default function ProjectPage() {
                 </div>
               ))}
             </Carousel>
+          </div>
+        </Section>
+      )}
+
+      {p.docs && p.docs.length > 0 && (
+        <Section id="docs" title="Documents" icon={DocumentTextIcon}>
+          <div data-reveal>
+            <VStack gap={3} align="start">
+              {p.docs.map((d) => (
+                <Link key={d.href} href={d.href} isExternalLink target="_blank" rel="noopener noreferrer" color="primary" hasUnderline>
+                  {d.label}
+                </Link>
+              ))}
+            </VStack>
           </div>
         </Section>
       )}

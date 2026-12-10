@@ -71,6 +71,10 @@ a { text-underline-offset: 3px; }
 /* the project page is wider than the home page, so its hero is a little flatter to keep it from towering over the text */
 .proj-hero > div { aspect-ratio: 16 / 9 !important; }
 
+/* Keep Outside of Work pills compact so they fit cleanly in two rows on desktop */
+.outside-work-pills { gap: 5px 6px !important; }
+.outside-work-pills .astryx-badge { padding-inline: 6px; font-size: 0.72rem; }
+
 /* Education: the institution name and its small photo open a popup */
 .inst-name { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; text-decoration: none; transition: opacity 0.2s; }
 .inst-name:hover, .inst-name:focus-visible { opacity: 0.65; }

@@ -3,7 +3,7 @@ import {DARK, LIGHT} from './palette';
 /** The colours of one theme in one mode. */
 export type Palette = {bg: string; surface: string; muted: string; border: string; ink: string; ink2: string; accent: string; onAccent: string};
 
-export type VibeId = 'classic' | 'terminal' | 'paper' | 'synthwave' | 'forest' | 'brutalist';
+export type VibeId = 'classic' | 'terminal' | 'paper' | 'synthwave' | 'forest' | 'brutalist' | 'freeze' | 'win95';
 
 export type Vibe = {
   id: VibeId;
@@ -76,6 +76,26 @@ export const VIBES: Vibe[] = [
     fonts: {heading: "'Archivo Black', 'Archivo Variable', system-ui, sans-serif", body: "'Archivo Variable', system-ui, sans-serif"},
     radius: {element: '0px', container: '0px', inner: '0px'},
     loadFonts: () => Promise.all([import('@fontsource/archivo-black'), import('@fontsource-variable/archivo')]),
+  },
+  {
+    id: 'freeze',
+    name: 'Freeze',
+    blurb: 'Frozen solid: falling snow, hanging icicles and frosted ice.',
+    light: {bg: '#eaf5fc', surface: '#f7fcff', muted: '#dceefa', border: '#90c8e8', ink: '#0a2238', ink2: '#3c6382', accent: '#0284c7', onAccent: '#ffffff'},
+    dark: {bg: '#06121e', surface: '#0c1f32', muted: '#122a42', border: '#2a587a', ink: '#e8f6ff', ink2: '#8ec0de', accent: '#7dd3fc', onAccent: '#06192b'},
+    fonts: {heading: "'Space Grotesk Variable', system-ui, sans-serif", body: "'Inter Variable', system-ui, sans-serif"},
+    radius: {element: '10px', container: '14px', inner: '8px'},
+    loadFonts: () => Promise.all([import('@fontsource-variable/space-grotesk'), import('@fontsource-variable/inter')]),
+  },
+  {
+    id: 'win95',
+    name: 'Windows 95',
+    blurb: 'Retro 95 desktop: beveled 3D borders, classic navy & silver.',
+    light: {bg: '#d4d0c8', surface: '#c0c0c0', muted: '#dfdfdf', border: '#808080', ink: '#000000', ink2: '#222222', accent: '#000080', onAccent: '#ffffff'},
+    dark: {bg: '#003838', surface: '#1e2126', muted: '#2a2e35', border: '#6b7280', ink: '#f3f4f6', ink2: '#cbd5e1', accent: '#3b82f6', onAccent: '#ffffff'},
+    fonts: {heading: "'JetBrains Mono Variable', Tahoma, system-ui, sans-serif", body: "'Inter Variable', Tahoma, system-ui, sans-serif"},
+    radius: {element: '0px', container: '0px', inner: '0px'},
+    loadFonts: () => Promise.all([import('@fontsource-variable/jetbrains-mono'), import('@fontsource-variable/inter')]),
   },
 ];
 

@@ -1,5 +1,8 @@
 import {useEffect, useState} from 'react';
 import gsap from 'gsap';
+import {Icon} from '@astryxdesign/core/Icon';
+import {EnvelopeIcon} from '@heroicons/react/24/outline';
+import {brandIcons} from './icons';
 import {profile} from './content';
 import {visitorCount} from './visitors';
 import {FooterGrowth} from './ForestFlora';
@@ -20,8 +23,14 @@ export default function Footer() {
             <p>Open to software engineering and AI/ML roles, and always up for a good laugh.</p>
           </div>
           <div className="tf-btns">
-            <a className="tf-go" href={`mailto:${profile.email}`}>Email me <span aria-hidden="true">→</span></a>
-            <a className="tf-ghost" href={(profile.links.find((l) => l.label === 'LinkedIn') ?? profile.links[0])?.href ?? '#'} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+            <a className="tf-go" href={`mailto:${profile.email}`}>
+              <Icon icon={EnvelopeIcon} size="sm" color="inherit" />
+              Email me <span aria-hidden="true">→</span>
+            </a>
+            <a className="tf-ghost" href={(profile.links.find((l) => l.label === 'LinkedIn') ?? profile.links[0])?.href ?? '#'} target="_blank" rel="noopener noreferrer">
+              <Icon icon={brandIcons.LinkedIn} size="sm" color="inherit" />
+              Connect on LinkedIn <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
         {visitors !== null && <p className="tf-count">{visitors.toLocaleString()} unique {visitors === 1 ? 'visitor' : 'visitors'}</p>}

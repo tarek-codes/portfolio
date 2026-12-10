@@ -1,10 +1,11 @@
 import {useEffect, useState} from 'react';
+import {getLenis} from './motion';
 import {toneStyle} from './ui';
 import './section-rail.css';
 
 const SHORT: Record<string, string> = {
   about: 'About', experience: 'Experience', education: 'Education', projects: 'Projects', skills: 'Skills', learning: 'Learning',
-  achievements: 'Achievements', overview: 'Overview', problem: 'Problem', stack: 'Tech stack', highlights: 'Highlights', pages: 'Live pages', next: 'Next',
+  achievements: 'Achievements', overview: 'Overview', problem: 'Problem', stack: 'Tech stack', highlights: 'Highlights', pages: 'Live pages', docs: 'Docs', next: 'Next',
 };
 
 /**
@@ -20,7 +21,9 @@ export default function SectionRail({pathname}: {pathname: string}) {
     setActive(null);
     const find = () => {
       const els = [...document.querySelectorAll<HTMLElement>('[role=main] section[id], main section[id]')];
-      setItems(els.map((e) => ({id: e.id, label: SHORT[e.id] ?? e.querySelector('h2')?.textContent ?? e.id})));
+      const list = els.map((e) => ({id: e.id, label: SHORT[e.id] ?? e.querySelector('h2')?.textContent ?? e.id}));
+      if (pathname === '/') list.unshift({id: 'top', label: 'Home'});
+      setItems(list);
     };
     const t = setTimeout(find, 400);
     return () => clearTimeout(t);
@@ -32,8 +35,9 @@ export default function SectionRail({pathname}: {pathname: string}) {
     let raf = 0;
     const update = () => {
       raf = 0;
-      let current: string | null = null;
+      let current: string | null = pathname === '/' ? 'top' : null;
       for (const it of items) {
+        if (it.id === 'top') continue;
         const el = document.getElementById(it.id);
         if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = it.id;
       }
@@ -52,7 +56,18 @@ export default function SectionRail({pathname}: {pathname: string}) {
       <ul>
         {items.map((it) => (
           <li key={it.id}>
-            <a href={`#${it.id}`} className={active === it.id ? 'on' : ''} aria-current={active === it.id ? 'true' : undefined} style={toneStyle(it.id)}>
+            <a
+              href={it.id === 'top' ? '#top' : `#${it.id}`}
+              className={active === it.id ? 'on' : ''}
+              aria-current={active === it.id ? 'true' : undefined}
+              style={toneStyle(it.id === 'top' ? 'home' : it.id)}
+              onClick={it.id === 'top' ? (e) => {
+                e.preventDefault();
+                const l = getLenis();
+                if (l) l.scrollTo(0, {immediate: true});
+                else window.scrollTo(0, 0);
+              } : undefined}
+            >
               <span className="rail-label">{it.label}</span>
               <i className="rail-dot" aria-hidden="true" />
             </a>

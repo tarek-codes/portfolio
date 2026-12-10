@@ -23,14 +23,21 @@ export function useMotion(routeKey: string) {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Anchor links scroll through Lenis.
+    // Anchor links (navbar + section rail) jump straight to the target section, centered in the viewport.
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
       if (!a) return;
-      const target = document.querySelector(a.getAttribute('href')!);
+      const href = a.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector<HTMLElement>(href);
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target as HTMLElement, {offset: -24});
+      const rect = target.getBoundingClientRect();
+      const offset = rect.height < window.innerHeight * 0.82
+        ? -Math.max(24, Math.round((window.innerHeight - rect.height) / 2))
+        : -32;
+      lenis.scrollTo(target, {offset, immediate: true});
+      ScrollTrigger.update();
     };
     document.addEventListener('click', onClick);
 

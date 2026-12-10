@@ -12,6 +12,7 @@ import {vibeById, type VibeId} from './themes';
 import {setFloodColors} from './theme-rain/engine';
 import ThemePicker from './ThemePicker';
 import BinaryRain from './BinaryRain';
+import SnowFall from './SnowFall';
 import './vibes.css';
 import {getLenis, useMotion} from './motion';
 import Home from './pages/Home';
@@ -39,7 +40,7 @@ function Shell() {
   const [mode, setMode] = useState<'light' | 'dark'>(
     window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
   );
-  const {pathname} = useLocation();
+  const {pathname, hash} = useLocation();
   const [vibeId, setVibeId] = useState<VibeId>(() => {
     try { return vibeById(localStorage.getItem('pf-vibe') ?? '').id; } catch { return 'classic'; }
   });
@@ -74,17 +75,29 @@ function Shell() {
   const markReady = useCallback(() => setPageTick((t) => t + 1), []);
   useMotion(`${pathname}:${pageTick}`);
 
-  // Every new page opens at the very top, whichever way you got there (link, back button, refresh).
+  // Every new page opens at the very top unless a hash target (like /#projects) is requested.
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     const go = () => {
       const lenis = getLenis();
+      if (hash) {
+        const target = document.querySelector<HTMLElement>(hash);
+        if (target) {
+          const rect = target.getBoundingClientRect();
+          const offset = rect.height < window.innerHeight * 0.82
+            ? -Math.max(24, Math.round((window.innerHeight - rect.height) / 2))
+            : -32;
+          if (lenis) lenis.scrollTo(target, {offset, immediate: true});
+          else target.scrollIntoView({behavior: 'instant', block: 'start'});
+          return;
+        }
+      }
       if (lenis) lenis.scrollTo(0, {immediate: true});
       window.scrollTo(0, 0);
     };
     go();
     requestAnimationFrame(go);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return (
     <Theme theme={themeFor(vibe)} mode={mode}>
@@ -99,7 +112,7 @@ function Shell() {
                   <HStack gap={2} align="center" wrap="wrap" justify="center">
                     <span className="nav-sec" style={toneStyle('home')}>
                       <Button label="Home" variant="ghost"
-                        onClick={() => { const l = getLenis(); if (l) l.scrollTo(0); else window.scrollTo({top: 0, behavior: 'smooth'}); }} />
+                        onClick={() => { const l = getLenis(); if (l) l.scrollTo(0, {immediate: true}); else window.scrollTo(0, 0); }} />
                     </span>
                     <span className="nav-sec" style={toneStyle('about')}><Button label="About" variant="ghost" href="#about" /></span>
                     <span className="nav-sec" style={toneStyle('experience')}><Button label="Experience" variant="ghost" href="#experience" /></span>
@@ -138,6 +151,7 @@ function Shell() {
         }
       />
       {vibe.id === 'terminal' && <BinaryRain mode={mode} />}
+      {vibe.id === 'freeze' && <SnowFall mode={mode} />}
       <SectionRail pathname={pathname} />
       {isHome && <Footer />}
     </Theme>
