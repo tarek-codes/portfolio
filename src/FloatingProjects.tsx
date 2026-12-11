@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useRef, useState, type PointerEvent as RPointerEvent} from 'react';
 import {Link as RouterLink} from 'react-router-dom';
 import {useAnimationFrame, useInView} from 'motion/react';
 import {ReducedMotionConfig, useShouldReduceMotion} from '@animate-ui/react/utils/motion';
@@ -94,6 +94,8 @@ function Pagination({
  * Circular 3D orbital floating cards that smoothly morph into a 3 x 3 paginated grid on scroll.
  * Driven in a single requestAnimationFrame loop with direct DOM transform updates to prevent scroll jitter.
  */
+let swipeFrom: { x: number; y: number } | null = null;
+
 function OrbitToGrid({projects}: {projects: Project[]}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
@@ -266,6 +268,20 @@ function OrbitToGrid({projects}: {projects: Project[]}) {
 
   const hoveredProject = hoveredIdx !== null ? projects[hoveredIdx] : null;
 
+  // swipe the phone grid left/right for the next/previous page
+  const swipe = {
+    onPointerDown: (e: RPointerEvent) => { swipeFrom = { x: e.clientX, y: e.clientY }; },
+    onPointerUp: (e: RPointerEvent) => {
+      const s = swipeFrom; swipeFrom = null;
+      if (!s) return;
+      const dx = e.clientX - s.x;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - s.y) * 1.5) {
+        const p = Math.min(totalPages - 1, Math.max(0, page + (dx < 0 ? 1 : -1)));
+        if (p !== page) handlePageChange(p);
+      }
+    },
+  };
+
   const handlePageChange = (nextPage: number) => {
     hoveredRef.current = null;
     setHoveredIdx(null);
@@ -276,7 +292,7 @@ function OrbitToGrid({projects}: {projects: Project[]}) {
     const slice = projects.slice(pageStart, pageEnd);
     return (
       <div ref={wrapRef}>
-        <div className="orbit-mobile-grid">
+        <div className="orbit-mobile-grid" {...swipe}>
           {slice.map((p) => (
             <RouterLink key={p.slug} to={`/projects/${p.slug}`} className="orbit-link">
               <div className="orbit-card-shell">
@@ -390,7 +406,7 @@ function OrbitToGrid({projects}: {projects: Project[]}) {
         </div>
 
         <div className="orbit-mobile-wrap">
-          <div className="orbit-mobile-grid">
+          <div className="orbit-mobile-grid" {...swipe}>
             {projects.slice(pageStart, pageEnd).map((p) => (
               <RouterLink key={p.slug} to={`/projects/${p.slug}`} className="orbit-link">
                 <div className="orbit-card-shell">

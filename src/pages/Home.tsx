@@ -55,6 +55,9 @@ function PhotoStack() {
   const [leaving, setLeaving] = useState<string | null>(null);
   const many = photos.length > 1;
   const drag = useRef<{ x: number; y: number } | null>(null);
+  const lastTap = useRef(0);
+  // phones and narrow windows get tap wording; touch devices don't reliably fire dblclick, so taps are timed by hand
+  const touchy = window.matchMedia('(pointer: coarse), (max-width: 820px)').matches;
   // a hint on the portrait on page load until the first change
   const [hint, setHint] = useState(many);
   useEffect(() => {
@@ -70,12 +73,17 @@ function PhotoStack() {
   return (
     <div
       className="photo-stack"
-      onDoubleClick={next}
+      onDoubleClick={() => { if (Date.now() + lastTap.current > 700 || lastTap.current >= 0) next(); }}
       // press and fling the photo away sideways (or up/down on a mouse) to see the next one
       onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY }; }}
       onPointerUp={(e) => {
         const d = drag.current; drag.current = null;
-        if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 60) next();
+        if (!d) return;
+        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 60) { next(); return; }
+        if (e.pointerType === 'touch') {
+          const now = Date.now();
+          if (now - lastTap.current < 350) { lastTap.current = -Date.now(); next(); } else lastTap.current = now;
+        }
       }}
       onPointerCancel={() => { drag.current = null; }}
       onKeyDown={(e) => { if (e.key === 'Enter') next(); }}
@@ -83,7 +91,7 @@ function PhotoStack() {
       title={many ? 'Double-click or drag away for the next photo' : undefined}
     >
       <img key={photos[n]} className={`about-photo about-main${n ? ' is-new' : ''}`} src={photos[n]} alt={n ? '' : `Portrait of ${profile.name}`} draggable={false} />
-      {hint && <span className="photo-hint" aria-hidden="true"><CursorArrowRaysIcon width={18} height={18} />{window.matchMedia('(pointer: coarse)').matches ? 'Double-tap' : 'Double-click'} to see next</span>}
+      {hint && <span className="photo-hint" aria-hidden="true"><CursorArrowRaysIcon width={18} height={18} />{touchy ? 'Double-tap' : 'Double-click'} to see next</span>}
       {leaving && <img className="about-photo about-leave" src={leaving} alt="" draggable={false} />}
     </div>
   );
