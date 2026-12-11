@@ -3,7 +3,7 @@ import {DARK, LIGHT} from './palette';
 /** The colours of one theme in one mode. */
 export type Palette = {bg: string; surface: string; muted: string; border: string; ink: string; ink2: string; accent: string; onAccent: string};
 
-export type VibeId = 'classic' | 'terminal' | 'paper' | 'synthwave' | 'forest' | 'brutalist' | 'freeze' | 'win95';
+export type VibeId = 'classic' | 'terminal' | 'paper' | 'synthwave' | 'forest' | 'lava' | 'freeze' | 'win95';
 
 export type Vibe = {
   id: VibeId;
@@ -68,14 +68,14 @@ export const VIBES: Vibe[] = [
     loadFonts: () => Promise.all([import('@fontsource-variable/lora'), import('@fontsource-variable/nunito')]),
   },
   {
-    id: 'brutalist',
-    name: 'Brutalist',
-    blurb: 'Neo-brutalist: bold yellow, hard borders and shadows.',
-    light: {bg: '#ffe600', surface: '#ffffff', muted: '#fff3a0', border: '#000000', ink: '#000000', ink2: '#262626', accent: '#d32f00', onAccent: '#ffffff'},
-    dark: {bg: '#0a0a0a', surface: '#171717', muted: '#111111', border: '#ffe600', ink: '#ffffff', ink2: '#d4d4d4', accent: '#ffe600', onAccent: '#000000'},
-    fonts: {heading: "'Archivo Black', 'Archivo Variable', system-ui, sans-serif", body: "'Archivo Variable', system-ui, sans-serif"},
-    radius: {element: '0px', container: '0px', inner: '0px'},
-    loadFonts: () => Promise.all([import('@fontsource/archivo-black'), import('@fontsource-variable/archivo')]),
+    id: 'lava',
+    name: 'Lava',
+    blurb: 'Molten glow: charred black, ember orange and warm light.',
+    light: {bg: '#fff4ec', surface: '#ffe9da', muted: '#fddcc6', border: '#efb48e', ink: '#2a0e06', ink2: '#6e3a28', accent: '#c2410c', onAccent: '#ffffff'},
+    dark: {bg: '#140806', surface: '#220f0a', muted: '#1b0c08', border: '#5a2517', ink: '#fdeee6', ink2: '#d3a894', accent: '#ff6a2b', onAccent: '#1a0600'},
+    fonts: {heading: "'Space Grotesk Variable', system-ui, sans-serif", body: "'Inter Variable', system-ui, sans-serif"},
+    radius: {element: '8px', container: '12px', inner: '6px'},
+    loadFonts: () => Promise.all([import('@fontsource-variable/space-grotesk'), import('@fontsource-variable/inter')]),
   },
   {
     id: 'freeze',

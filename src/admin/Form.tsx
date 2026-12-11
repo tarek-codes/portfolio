@@ -1,4 +1,6 @@
+import {useState} from 'react';
 import type {Field} from '../schema';
+import {api} from './api';
 
 type Obj = Record<string, unknown>;
 
@@ -96,11 +98,56 @@ function FieldInput({field, value, onChange}: {field: Field; value: unknown; onC
     );
   }
 
+  if (/^(logo|image|hero|photo|poster|cover|src)$/.test(field.key)) return <ImageField id={id} label={label} value={String(value ?? '')} onChange={onChange} />;
+
   return (
     <div className="adm-field">
       {label}
       <input id={id} className="adm-input" type="text" value={String(value ?? '')} onChange={(e) => onChange(e.target.value)}
         placeholder={field.type === 'url' || field.type === 'embed' ? 'https://' : undefined} />
+    </div>
+  );
+}
+
+/** Shrinks a picture in the browser (longest side 1600px, WebP) so it stays small enough to store. */
+async function shrink(file: File): Promise<string> {
+  const bmp = await createImageBitmap(file);
+  let scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  for (;;) {
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
+    const out = c.toDataURL('image/webp', 0.85);
+    if (out.length < 650 * 1024 || scale < 0.2) return out;
+    scale *= 0.75;
+  }
+}
+
+/** A text field for an image address, plus an Upload button and a preview. */
+export function ImageField({id, label, value, onChange}: {id: string; label: React.ReactNode; value: string; onChange: (v: unknown) => void}) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const pick = async (file?: File) => {
+    if (!file) return;
+    setBusy(true); setErr('');
+    try {
+      if (!file.type.startsWith('image/')) throw new Error('Choose an image file.');
+      const r = await api<{url: string}>('/api/upload', {method: 'POST', body: {data: await shrink(file)}});
+      onChange(r.url);
+    } catch (e) { setErr((e as Error).message || 'Upload failed.'); } finally { setBusy(false); }
+  };
+  return (
+    <div className="adm-field">
+      {label}
+      <div className="adm-img-row">
+        {value && <img className="adm-img-prev" src={value} alt="" loading="lazy" />}
+        <input id={id} className="adm-input" type="text" value={value} onChange={(e) => onChange(e.target.value)} placeholder="Paste an address, or upload" />
+        <label className={'adm-btn adm-secondary adm-upload' + (busy ? ' is-busy' : '')}>
+          {busy ? 'Uploading…' : 'Upload'}
+          <input type="file" accept="image/*" hidden disabled={busy} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ''; }} />
+        </label>
+      </div>
+      {err && <span role="alert" className="adm-error">{err}</span>}
     </div>
   );
 }

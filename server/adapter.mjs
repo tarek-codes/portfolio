@@ -1,7 +1,7 @@
 // Connects the API core to Node's http (the dev server, `npm start`) and to Vercel functions (which pre-parse JSON bodies).
 import {handle} from './core.mjs';
 
-const MAX_BODY = 512 * 1024;
+const MAX_BODY = 1.5 * 1024 * 1024;
 
 async function readBody(req) {
   if (req.body !== undefined && req.body !== null) return typeof req.body === 'string' ? safeParse(req.body) : req.body;
@@ -23,6 +23,11 @@ export async function nodeHandler(req, res) {
     const body = await readBody(req);
     const out = await handle({method: req.method, url: req.originalUrl || req.url, headers: req.headers, body, ip});
     res.statusCode = out.status;
+    if (out.raw) {
+      for (const [k, v] of Object.entries(out.headers || {})) res.setHeader(k, v);
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      return void res.end(out.raw);
+    }
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');

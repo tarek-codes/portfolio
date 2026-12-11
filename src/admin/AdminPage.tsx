@@ -1,16 +1,66 @@
-import {useEffect, useState} from 'react';
-import {useNavigate} from 'react-router-dom';
+import {useContext, useEffect, useState} from 'react';
+import {ThemeControls} from '../theme-controls';
+import {Link, useNavigate} from 'react-router-dom';
 import {COLLECTIONS, COLLECTION_NAMES, type CollectionDef} from '../schema';
 import {applyCollection, getCollection, resetCollection, useContentVersion} from '../remote';
 import type {Game, Watched} from '../content';
 import {ApiError, api, getToken, setToken} from './api';
 import {FieldsForm} from './Form';
+import ProfileForm from './ProfileForm';
 import MediaSearch from './MediaSearch';
 import MusicSearch, {MUSIC, MUSIC_TABS} from './MusicSearch';
 import GameSearch from './GameSearch';
+import {UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon, MapPinIcon, FilmIcon, PuzzlePieceIcon, LightBulbIcon, ComputerDesktopIcon, PhotoIcon, PencilSquareIcon, MusicalNoteIcon, ArrowTopRightOnSquareIcon, ArrowRightOnRectangleIcon, Cog6ToothIcon, ChevronDoubleLeftIcon, ChevronDoubleRightIcon, EyeIcon, EyeSlashIcon, LockClosedIcon, FaceSmileIcon} from '@heroicons/react/24/outline';
 import './admin.css';
 
 type Obj = Record<string, unknown>;
+type Icon = typeof UserCircleIcon;
+
+/** the one-line help under each page title */
+const BLURB: Record<string, string> = {
+  profile: 'Your name, headline, summary, contact details and social links, plus the About me text, photo and interests.',
+  experience: 'Jobs and research roles shown in the Experience section, with logos, dates and bullet points.',
+  education: 'Schools and degrees shown in the Education section.',
+  projects: 'Your projects: details, problem statement, tech stack, screenshots and links. Each has its own page.',
+  skills: 'Skill groups and the skills in each.',
+  achievements: 'Awards, certificates and other achievements, with images and links.',
+  travel: 'Places you have been, with photos and credits, shown on the Travelling page.',
+  watched: 'Movies and series you have watched. Search finds posters and details, or import your Letterboxd diary.',
+  games: 'Games you play. Search the Steam store to fill in the cover and details.',
+  learning: 'What you are learning right now.',
+  photos: 'Your photography gallery. Upload photos and give each a title, category and place.',
+  memes: 'Memes for the Memes page. Upload each image and give it a title and an optional caption.',
+  writing: 'Posts shown on the Writing page.',
+  setup: 'The gear and tools on the My Setup page.',
+  favartists: 'Your favourite artists. Search by name to add one with its picture.',
+  favgenres: 'Your favourite music genres. Type to find a genre.',
+  favsongs: 'Your favourite songs. Search a track, or import a Spotify playlist.',
+  listened: 'Songs you have listened to. Search a track, or import a Spotify playlist.',
+  favalbums: 'Your favourite albums. Search by title to add one with its cover.',
+  nowplaying: 'What you are listening to right now.',
+};
+
+/** where each list shows on the public site, for the live preview */
+const PREVIEW: Record<string, string> = {
+  profile: '/', experience: '/#experience', education: '/#education', projects: '/#projects', skills: '/#skills', achievements: '/#achievements',
+  travel: '/interests/travelling', watched: '/interests/watching', games: '/interests/gaming', learning: '/interests/learning',
+  photos: '/interests/photography', memes: '/interests/memes', writing: '/interests/writing', setup: '/setup',
+  favartists: '/interests/music', favgenres: '/interests/music', favsongs: '/interests/music', listened: '/interests/music', favalbums: '/interests/music', nowplaying: '/interests/music',
+};
+
+/** one colour per list, used for its icon and its highlight */
+const COLORS: Record<string, string> = {
+  profile: '#3b82f6', about: '#06b6d4', experience: '#8b5cf6', education: '#6366f1', projects: '#ec4899', skills: '#f59e0b', achievements: '#eab308',
+  travel: '#10b981', watched: '#ef4444', music: '#d946ef', games: '#22c55e', learning: '#f97316', photos: '#0ea5e9', memes: '#eab308', writing: '#14b8a6', setup: '#64748b',
+};
+
+/** The side navigation: a heading and an icon for every list. \`music\` stands for the four music lists, which share one entry. */
+const NAV: {label: string; items: [string, Icon][]}[] = [
+  {label: 'About you', items: [['profile', UserCircleIcon]]},
+  {label: 'Career', items: [['experience', BriefcaseIcon], ['education', AcademicCapIcon], ['projects', RectangleStackIcon], ['skills', WrenchScrewdriverIcon], ['achievements', TrophyIcon]]},
+  {label: 'Interests', items: [['travel', MapPinIcon], ['watched', FilmIcon], ['music', MusicalNoteIcon], ['games', PuzzlePieceIcon], ['learning', LightBulbIcon], ['photos', PhotoIcon], ['memes', FaceSmileIcon], ['writing', PencilSquareIcon]]},
+  {label: 'Site', items: [['setup', ComputerDesktopIcon]]},
+];
 type Info = {storage: string; tmdb: boolean};
 
 const blankItem = (def: CollectionDef): Obj =>
@@ -28,7 +78,7 @@ export default function AdminPage() {
 
   const signOut = () => { setToken(''); setState('out'); };
 
-  if (state === 'checking') return <p className="adm-muted">Checking your session…</p>;
+  if (state === 'checking') return <div className="adm-login-page adm-muted">Checking your session…</div>;
   if (state === 'out') {
     return <Login onDone={(i) => { setInfo(i); sessionStorage.setItem('pf-admin-info', JSON.stringify(i)); setState('in'); }} />;
   }
@@ -41,6 +91,7 @@ function Login({onDone}: {onDone: (info: Info) => void}) {
   const [pw, setPw] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
+  const [show, setShow] = useState(false);
   const submit = async () => {
     setBusy(true); setErr('');
     try {
@@ -50,14 +101,23 @@ function Login({onDone}: {onDone: (info: Info) => void}) {
     } catch (e) { setErr((e as Error).message); } finally { setBusy(false); setPw(''); }
   };
   return (
-    <form className="adm-login" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
-      <h1>Admin</h1>
-      <p className="adm-muted">Sign in to edit the site.</p>
-      <label className="adm-label" htmlFor="adm-pw">Password</label>
-      <input id="adm-pw" className="adm-input" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus />
-      {err && <p role="alert" className="adm-error">{err}</p>}
-      <button className="adm-btn" type="submit" disabled={busy || !pw}>{busy ? 'Signing in…' : 'Sign in'}</button>
-    </form>
+    <div data-lenis-prevent className="adm-login-page">
+      <form className="adm-login" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+        <span className="adm-login-mark" aria-hidden="true"><LockClosedIcon /></span>
+        <h1>Admin Panel</h1>
+        <p className="adm-muted">Sign in to edit your site.</p>
+        <label className="adm-label" htmlFor="adm-pw">Password</label>
+        <div className="adm-pw">
+          <input id="adm-pw" className="adm-input" type={show ? 'text' : 'password'} autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus />
+          <button type="button" className="adm-pw-toggle" onClick={() => setShow((s) => !s)} aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show}>
+            {show ? <EyeSlashIcon aria-hidden="true" /> : <EyeIcon aria-hidden="true" />}
+          </button>
+        </div>
+        {err && <p role="alert" className="adm-error">{err}</p>}
+        <button className="adm-btn adm-login-go" type="submit" disabled={busy || !pw}>{busy ? 'Signing in…' : 'Sign in'}</button>
+        <Link className="adm-login-back" to="/">← Back to the site</Link>
+      </form>
+    </div>
   );
 }
 
@@ -65,26 +125,37 @@ function Login({onDone}: {onDone: (info: Info) => void}) {
 
 function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
   const navigate = useNavigate();
-  useContentVersion();
+  const version = useContentVersion(); // changes after every save, so the preview reloads
+  const [preview, setPreview] = useState(() => localStorage.getItem('pf-admin-preview') === '1');
+  const [pw, setPw] = useState(() => Number(localStorage.getItem('pf-admin-pw')) || 520);
+  const [dragging, setDragging] = useState(false);
+  const themeControls = useContext(ThemeControls);
+  const [page, setPage] = useState(0);
+  const PAGE = 10;
+  const setWidth = (w: number) => { const v = Math.round(Math.min(Math.max(w, 320), window.innerWidth * 0.7)); setPw(v); localStorage.setItem('pf-admin-pw', String(v)); };
+  const togglePreview = () => setPreview((p) => { localStorage.setItem('pf-admin-preview', p ? '0' : '1'); return !p; });
   const [name, setName] = useState('watched');
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem('pf-admin-collapsed') === '1');
+  const toggle = () => setCollapsed((c) => { localStorage.setItem('pf-admin-collapsed', c ? '0' : '1'); return !c; });
   const def = COLLECTIONS[name];
   const [editing, setEditing] = useState<number | 'new' | null>(null);
   const [draft, setDraft] = useState<Obj>({});
+  const [aboutDraft, setAboutDraft] = useState<Obj>(() => getCollection('about') as Obj); // "About me" is edited on the Profile page
   const [msg, setMsg] = useState<{kind: 'ok' | 'err'; text: string} | null>(null);
   const [busy, setBusy] = useState(false);
 
   const current = getCollection(name) as Obj[] | Obj;
   const list = (def.kind === 'list' ? current : []) as Obj[];
 
-  const pick = (n: string) => { setName(n); setEditing(null); setMsg(null); if (COLLECTIONS[n].kind === 'object') setDraft(getCollection(n) as Obj); };
+  const pick = (n: string) => { setPage(0); setName(n); setEditing(null); setMsg(null); if (COLLECTIONS[n].kind === 'object') setDraft(getCollection(n) as Obj); };
   useEffect(() => { if (def.kind === 'object') setDraft(getCollection(name) as Obj); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
 
   /** Sends the whole collection to the server, then shows it on the site straight away. */
-  const save = async (value: unknown, okText = 'Saved. The site is updated.') => {
+  const save = async (value: unknown, okText = 'Saved. The site is updated.', target = name) => {
     setBusy(true); setMsg(null);
     try {
-      const r = await api<{value: unknown}>(`/api/content/${name}`, {method: 'PUT', body: {value}});
-      applyCollection(name, r.value);
+      const r = await api<{value: unknown}>(`/api/content/${target}`, {method: 'PUT', body: {value}});
+      applyCollection(target, r.value);
       setMsg({kind: 'ok', text: okText});
       return true;
     } catch (e) {
@@ -94,6 +165,8 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
     } finally { setBusy(false); }
   };
 
+  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  const cur = Math.min(page, pages - 1); // deleting the last item of a page falls back to the one before
   const titleOf = (it: Obj) => String(it[def.titleKey || def.fields[0].key] ?? '(untitled)');
   const subOf = (it: Obj) => (def.subtitleKey ? String(it[def.subtitleKey] ?? '') : '');
 
@@ -128,32 +201,45 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
   const addGames = async (adds: Game[]) => { await save([...list, ...adds], `Added ${adds.length} to your games list.`); };
 
   return (
-    <div className="adm">
-      <header className="adm-top">
-        <div>
-          <h1>Admin</h1>
-          <p className="adm-muted">Saving to {info.storage === 'upstash' ? 'the cloud database' : 'a local file'} · movie and series search via {info.tmdb ? 'TMDB' : 'TVmaze and Wikipedia'} · music search via Deezer</p>
+    <div data-lenis-prevent className={"adm" + (collapsed ? " collapsed" : "") + (preview ? " previewing" : "") + (dragging ? " dragging" : "")} style={{['--pw' as string]: pw + 'px'}}>
+      <aside className="adm-side">
+        <div className="adm-brand">
+          <span className="adm-brand-mark" aria-hidden="true"><Cog6ToothIcon /></span>
+          <div><strong>Admin</strong><small>Edit your site</small></div>
+          <div className="adm-brand-actions">
+            <button className="adm-icon-btn adm-collapse" onClick={toggle} aria-label={collapsed ? "Expand menu" : "Collapse menu"} aria-expanded={!collapsed} title={collapsed ? "Expand menu" : "Collapse menu"}>{collapsed ? <ChevronDoubleRightIcon aria-hidden="true" /> : <ChevronDoubleLeftIcon aria-hidden="true" />}</button>
+            <button className="adm-icon-btn" onClick={() => navigate('/')} aria-label="View site" title="View site"><ArrowTopRightOnSquareIcon aria-hidden="true" /></button>
+            <button className="adm-icon-btn" onClick={onSignOut} aria-label="Sign out" title="Sign out"><ArrowRightOnRectangleIcon aria-hidden="true" /></button>
+          </div>
         </div>
-        <div className="adm-row-actions">
-          <button className="adm-btn adm-secondary" onClick={() => navigate('/')}>View site</button>
-          <button className="adm-btn adm-secondary" onClick={onSignOut}>Sign out</button>
-        </div>
-      </header>
-
-      <div className="adm-layout">
         <nav className="adm-nav" aria-label="Content">
-          {COLLECTION_NAMES.filter((n) => n !== 'playlists' && (!MUSIC[n] || n === MUSIC_TABS[0].name)).map((n) => (
-            // the four music lists share one entry here; its tabs switch between them
-            MUSIC[n]
-              ? <button key="music" className={MUSIC[name] ? 'on' : ''} onClick={() => pick(MUSIC_TABS[0].name)}>Music</button>
-              : <button key={n} className={n === name ? 'on' : ''} onClick={() => pick(n)}>{COLLECTIONS[n].label}</button>
+          {NAV.map((g) => (
+            <div className="adm-nav-group" key={g.label} style={{flexGrow: g.items.length + 1}}>
+              <span className="adm-nav-label">{g.label}</span>
+              {g.items.filter(([n]) => n === 'music' || COLLECTIONS[n]).map(([n, Ico]) => {
+                const on = n === 'music' ? !!MUSIC[name] : n === name;
+                return (
+                  <button key={n} style={{['--c' as string]: COLORS[n]}} title={collapsed ? (n === 'music' ? 'Music' : COLLECTIONS[n].label) : undefined} className={on ? 'on' : ''} aria-current={on ? 'page' : undefined} onClick={() => pick(n === 'music' ? MUSIC_TABS[0].name : n)}>
+                    <Ico aria-hidden="true" /><span>{n === 'music' ? 'Music' : COLLECTIONS[n].label}</span>
+                  </button>
+                );
+              })}
+            </div>
           ))}
         </nav>
+      </aside>
 
-        <main className="adm-main">
+      <main className="adm-main">
           <div className="adm-main-head">
-            <h2>{MUSIC[name] ? 'Music' : def.label}</h2>
+            <div>
+              <h2>{MUSIC[name] ? 'Music' : def.label}</h2>
+              <p className="adm-muted adm-note">{BLURB[name]}</p>
+            </div>
+            <div className="adm-row-actions">
+            <div className="adm-theme" aria-label="Theme">{themeControls}</div>
+            <button className={'adm-btn adm-secondary' + (preview ? ' adm-on' : '')} onClick={togglePreview} aria-pressed={preview}><EyeIcon aria-hidden="true" style={{width: 18, height: 18}} /> Preview</button>
             <button className="adm-btn adm-secondary" onClick={() => void reset()} disabled={busy}>{MUSIC[name] ? `Reset ${def.label.toLowerCase()}` : 'Reset to default'}</button>
+            </div>
           </div>
           {MUSIC[name] && (
             <div className="adm-tabs" role="tablist" aria-label="Music lists">
@@ -166,8 +252,12 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
 
           {def.kind === 'object' ? (
             <>
-              <FieldsForm fields={def.fields} value={draft} onChange={setDraft} />
-              <div className="adm-actions"><button className="adm-btn" onClick={() => void save(draft)} disabled={busy}>{busy ? 'Saving…' : 'Save'}</button></div>
+              {name === 'profile' ? (
+                <ProfileForm profile={draft} setProfile={setDraft} about={aboutDraft} setAbout={setAboutDraft} />
+              ) : (
+                <FieldsForm fields={def.fields} value={draft} onChange={setDraft} />
+              )}
+              <div className="adm-actions"><button className="adm-btn" onClick={() => void (async () => { if (await save(draft)) { if (name === 'profile') await save(aboutDraft, 'Saved. The site is updated.', 'about'); } })()} disabled={busy}>{busy ? 'Saving…' : 'Save'}</button></div>
             </>
           ) : editing !== null ? (
             <>
@@ -189,10 +279,11 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
               </div>
               {list.length === 0 && <p className="adm-muted">Nothing here yet.</p>}
               <ul className="adm-list">
-                {list.map((it, i) => (
+                {list.slice(cur * PAGE, cur * PAGE + PAGE).map((it, k) => { const i = cur * PAGE + k; return (
                   <li key={i} className="adm-item">
                     {name === 'watched' && (it.poster ? <img className="adm-thumb" src={String(it.poster)} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <div className="adm-thumb adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
                     {MUSIC[name] && (it.image ? <img className="adm-thumb adm-sq" src={String(it.image)} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <div className="adm-thumb adm-sq adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
+                    {name === 'photos' && (it.src ? <img className="adm-thumb adm-sq" src={String(it.src)} alt="" loading="lazy" /> : <div className="adm-thumb adm-sq adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
                     {name === 'games' && (it.cover ? <img className="adm-thumb adm-sq" src={String(it.cover)} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <div className="adm-thumb adm-sq adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
                     <div className="adm-item-body">
                       <strong>{titleOf(it)}</strong>
@@ -205,12 +296,38 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
                       <button className="adm-btn adm-danger" onClick={() => void remove(i)} disabled={busy}>Delete</button>
                     </div>
                   </li>
-                ))}
+                )})}
               </ul>
+              {list.length > 0 && (
+                <nav className="adm-pager" aria-label="Pages">
+                  <button className="adm-mini" onClick={() => setPage(cur - 1)} disabled={cur === 0} aria-label="Previous page">←</button>
+                  {Array.from({length: pages}, (_, k) => (
+                    <button key={k} className={'adm-mini adm-pg' + (k === cur ? ' on' : '')} onClick={() => setPage(k)} aria-current={k === cur ? 'page' : undefined}>{k + 1}</button>
+                  ))}
+                  <button className="adm-mini" onClick={() => setPage(cur + 1)} disabled={cur === pages - 1} aria-label="Next page">→</button>
+                  <span className="adm-muted adm-pg-count">{list.length} item{list.length === 1 ? '' : 's'}</span>
+                </nav>
+              )}
             </>
           )}
-        </main>
-      </div>
+      </main>
+      {preview && (
+        <aside className="adm-preview" aria-label="Preview of the site">
+          <div
+            className="adm-resize" role="separator" aria-orientation="vertical" aria-label="Resize the preview" tabIndex={0} title="Drag to resize"
+            onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setDragging(true); }}
+            onPointerMove={(e) => { if (dragging) setWidth(window.innerWidth - e.clientX - 10); }}
+            onPointerUp={() => setDragging(false)}
+            onKeyDown={(e) => { if (e.key === 'ArrowLeft') setWidth(pw + 24); if (e.key === 'ArrowRight') setWidth(pw - 24); }}
+          />
+          <div className="adm-preview-bar">
+            <span>Live preview</span>
+            <button className="adm-btn adm-secondary adm-close" onClick={togglePreview}>Close preview</button>
+            <a className="adm-newtab" href={PREVIEW[name] || '/'} target="_blank" rel="noreferrer">Open in a new tab</a>
+          </div>
+          <iframe key={`${name}-${version}`} title="Site preview" src={PREVIEW[name] || '/'} />
+        </aside>
+      )}
     </div>
   );
 }

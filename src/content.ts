@@ -25,6 +25,7 @@ export const about = {
     {label: 'Photography', to: '/interests/photography', icon: 'photography'},
     {label: 'Writing', to: '/interests/writing', icon: 'writing'},
     {label: 'Listening to Music', to: '/interests/music', icon: 'music'},
+    {label: 'Memes', to: '/interests/memes', icon: 'memes'},
     {label: 'Playing Video Games', to: '/interests/gaming', icon: 'gaming'},
     {label: 'Learning New Technologies', to: '/interests/learning', icon: 'learning'},
     {label: 'Watching TV Series & Movies', to: '/interests/watching', icon: 'watching'},
@@ -43,11 +44,11 @@ export const about = {
 type Org = {logo?: string; logoBg?: string; initials?: string};
 export type ExperienceKind = 'work' | 'research';
 
-export const experience: (Org & {kind: ExperienceKind; role: string; org: string; when: string; where: string; points: string[]})[] = [
+export const experience: (Org & {kind: ExperienceKind; role: string; org: string; brand?: string; when: string; where: string; points: string[]})[] = [
   {
     role: 'Software Engineer Intern, Development Team',
     kind: 'work',
-    org: 'Lofistack',
+    org: 'Lofistack', brand: '#9b5de5',
     logo: '/logos/lofistack.png', logoBg: '#42296b',
     when: 'Nov 2026 – Present',
     where: 'Remote · Chattogram',
@@ -60,7 +61,7 @@ export const experience: (Org & {kind: ExperienceKind; role: string; org: string
   {
     role: 'Jr. Software Engineer, R&D Team',
     kind: 'work',
-    org: 'Penta Global Limited',
+    org: 'Penta Global Limited', brand: '#3b82f6',
     logo: '/logos/penta-mark.png', logoBg: '#0e1e3d',
     when: 'Sep 2026 – Present',
     where: 'Dhaka',
@@ -72,7 +73,7 @@ export const experience: (Org & {kind: ExperienceKind; role: string; org: string
   {
     role: 'Researcher',
     kind: 'research',
-    org: 'ELITE Research Lab LLC',
+    org: 'ELITE Research Lab LLC', brand: '#6366f1',
     logo: '/logos/elite.png', logoBg: '#f5f5f5',
     when: 'Aug 2026 – Present',
     where: 'Remote · New York, USA',
@@ -81,7 +82,7 @@ export const experience: (Org & {kind: ExperienceKind; role: string; org: string
   {
     role: 'Jr. AI Engineer, Operations Team',
     kind: 'work',
-    org: 'Betopia Limited',
+    org: 'Betopia Limited', brand: '#f97316',
     logo: '/logos/betopia-mark.png', logoBg: '#0b0b0b',
     when: 'Feb 2026 – Aug 2026',
     where: 'Dhaka',
@@ -686,6 +687,18 @@ export type Post = {
  * and **bold**, *italic*, `code` and [links](https://example.com) work inside a paragraph.
  */
 export const writing: Post[] = [];
+
+export type Meme = {src: string; title: string; note?: string};
+/** Memes I like, shown on the Memes page (/interests/memes). Add {src, title, note}; editable in /admin. */
+export const memes: Meme[] = [
+  {src: '/memes/drake-pair-programming.webp', title: 'Pair programming, 2026 edition'},
+  {src: '/memes/this-is-fine-friday.webp', title: 'Friday deploys'},
+  {src: '/memes/spongebob-assignment.webp', title: 'Starting early, a story'},
+  {src: '/memes/disaster-css.webp', title: 'One small CSS change'},
+  {src: '/memes/skeleton-group-project.webp', title: 'Group project energy'},
+  {src: '/memes/absolute-cinema-div.webp', title: 'Centering the div'},
+  {src: '/memes/yelling-works-on-my-machine.webp', title: 'Works on my machine'},
+];
 
 export type Photo = {
   src: string; title: string; alt?: string; category?: string; place?: string; date?: string; camera?: string; note?: string;

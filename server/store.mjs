@@ -33,6 +33,14 @@ function fileStore(file) {
       await write(d);
     },
     ...fileVisitors(path.join(path.dirname(file), 'visitors.json')),
+    async putImage(id, dataUrl) {
+      const dir = path.join(path.dirname(file), 'uploads');
+      await fs.mkdir(dir, {recursive: true});
+      await fs.writeFile(path.join(dir, id), dataUrl);
+    },
+    async getImage(id) {
+      try { return await fs.readFile(path.join(path.dirname(file), 'uploads', id), 'utf8'); } catch { return null; }
+    },
   };
 }
 
@@ -88,6 +96,15 @@ function upstashStore(url, token) {
       delete d.collections[name];
       d.updatedAt = new Date().toISOString();
       await write(d);
+    },
+    async putImage(id, dataUrl) {
+      const r = await fetch(url, {method: 'POST', headers, body: JSON.stringify(['SET', `portfolio:img:${id}`, dataUrl])});
+      if (!r.ok) throw new Error(`Storage write failed (${r.status})`);
+    },
+    async getImage(id) {
+      const r = await fetch(`${url}/get/${encodeURIComponent(`portfolio:img:${id}`)}`, {headers});
+      if (!r.ok) throw new Error(`Storage read failed (${r.status})`);
+      return (await r.json()).result || null;
     },
     async countVisitors() {
       const r = await fetch(url, {method: 'POST', headers, body: JSON.stringify(['SCARD', VISITORS_KEY])});

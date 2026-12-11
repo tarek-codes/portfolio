@@ -5,3 +5,4 @@ dist
 !.env.example
 data/content.json
 data/visitors.json
+data/uploads/

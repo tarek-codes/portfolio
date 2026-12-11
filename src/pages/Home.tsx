@@ -11,12 +11,15 @@ import {Link as RouterLink, useNavigate} from 'react-router-dom';
 import {useState} from 'react';
 import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
 import {profile, about, experience, education, projects, skills, achievements} from '../content';
-import {Logo, Section, BulletList, SkillPill} from '../ui';
+import {Logo, Section, BulletList, SkillPill, toneStyle} from '../ui';
 import {Icon} from '@astryxdesign/core/Icon';
 import {brandIcons, skillIcons} from '../icons';
 import {CalendarDaysIcon, XMarkIcon, MapPinIcon, ComputerDesktopIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon} from '@heroicons/react/24/outline';
 import FloatingProjects from '../FloatingProjects';
 import {PhotoWreath} from '../ForestFlora';
+
+/** the company's own colour as a soft tint with readable text in light and dark mode; falls back to the Experience section colours */
+const brandTone = (c?: string) => (c ? {['--bt-solid' as string]: `color-mix(in srgb, ${c} 68%, #000)`, ['--bt-fg' as string]: `light-dark(color-mix(in srgb, ${c} 62%, #000), color-mix(in srgb, ${c} 55%, #fff))`} : toneStyle('experience'));
 
 export default function Home() {
   const navigate = useNavigate();
@@ -24,7 +27,10 @@ export default function Home() {
   return (
     <>
       <VStack gap={4} style={{paddingBlock: 'var(--hero-pad)'}}>
-        <div data-hero><Heading level={1} type="display-1" textWrap="balance" className="hero-name">{profile.name}</Heading></div>
+        <div data-hero><Heading level={1} type="display-1" textWrap="balance" className="hero-name">
+            {/* secret: three quick clicks on the first word open the admin sign-in */}
+            <span onClick={(e) => { if (e.detail === 3) navigate('/admin'); }}>{profile.name.split(' ')[0]}</span>{profile.name.slice(profile.name.split(' ')[0].length)}
+          </Heading></div>
         <div data-hero>
           <HStack gap={3} wrap="wrap">
             {profile.links.map((l) => (
@@ -107,9 +113,12 @@ export default function Home() {
                       <VStack gap={2} width="100%">
                         <HStack justify="between" wrap="wrap" gap={2}>
                           <Text weight="semibold">{e.role}</Text>
-                          <Text color="secondary">{e.when}</Text>
+                          <span style={{...brandTone(e.brand), color: e.brand ? 'var(--bt-fg)' : 'var(--pill-fg)', fontWeight: 600}}>{e.when}</span>
                         </HStack>
-                        <Text>{e.org} <Text color="secondary">· {e.where}</Text></Text>
+                        <HStack gap={2} align="center" wrap="wrap">
+                          <span style={{...brandTone(e.brand), background: e.brand ? 'var(--bt-solid)' : 'var(--pill-bg)', color: e.brand ? '#fff' : 'var(--pill-fg)', borderRadius: 8, padding: '2px 10px', fontWeight: 600}}>{e.org}</span>
+                          <Text color="secondary">· {e.where}</Text>
+                        </HStack>
                         {e.points.length > 0 && <BulletList items={e.points} />}
                       </VStack>
                     </HStack>

@@ -38,6 +38,9 @@
   clip-path: none !important;
 }
 
+/* Forest: the sideways title in grid view would show its vine bent into a ring, so it has no vine there */
+.orbit-sticky-title .flora { display: none !important; }
+
 .orbit-stage {
   position: relative;
   width: 100%;

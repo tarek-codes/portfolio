@@ -541,6 +541,24 @@ export async function handle({method, url, headers = {}, body, ip = 'unknown'}) 
 
     if (p === '/api/session' && method === 'GET') { checkToken(headers); return json(200, {ok: true}); }
 
+    // images uploaded from the admin: kept in the store, served publicly and cached for good (each upload gets a new id)
+    if (method === 'POST' && p === '/api/upload') {
+      checkToken(headers);
+      const data = body && typeof body.data === 'string' ? body.data : '';
+      const mm = data.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+      if (!mm || data.length > 900 * 1024) throw new HttpError(400, 'Use a JPEG, PNG or WebP image under about 650 KB after resizing.');
+      const id = crypto.randomBytes(12).toString('hex');
+      await getStore().putImage(id, data);
+      return json(200, {url: `/api/img/${id}`});
+    }
+    const im = p.match(/^\/api\/img\/([a-f0-9]{24})$/);
+    if (method === 'GET' && im) {
+      const data = await getStore().getImage(im[1]);
+      const mm = data && data.match(/^data:(image\/[a-z]+);base64,(.+)$/);
+      if (!mm) throw new HttpError(404, 'Not found.');
+      return {status: 200, raw: Buffer.from(mm[2], 'base64'), headers: {'Content-Type': mm[1], 'Cache-Control': 'public, max-age=31536000, immutable'}};
+    }
+
     const m = p.match(/^\/api\/content\/([a-z]+)$/);
     if (m && method === 'PUT') {
       checkToken(headers);

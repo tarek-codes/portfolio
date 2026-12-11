@@ -91,7 +91,8 @@
         "watching",
         "photography",
         "other",
-        "writing"
+        "writing",
+        "memes"
        ]
       }
      ]
@@ -130,6 +131,11 @@
      "label": "Organisation",
      "type": "text",
      "required": true
+    },
+    {
+     "key": "brand",
+     "label": "Brand colour (CSS colour, tints the name pill and dates)",
+     "type": "text"
     },
     {
      "key": "when",
@@ -909,6 +915,31 @@
      "label": "Height in px (optional)",
      "type": "number",
      "min": 1
+    }
+   ]
+  },
+  "memes": {
+   "label": "Memes",
+   "kind": "list",
+   "titleKey": "title",
+   "subtitleKey": "note",
+   "fields": [
+    {
+     "key": "src",
+     "label": "Meme image (upload, or a path / URL)",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "title",
+     "label": "Title",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "note",
+     "label": "Caption (optional)",
+     "type": "text"
     }
    ]
   },

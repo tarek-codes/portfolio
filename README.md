@@ -16,7 +16,7 @@ Software Engineer · AI-Native Full-Stack Developer · Generalist · Dhaka, Bang
   <img alt="Responsive" src="https://img.shields.io/badge/Responsive-phone%20%C2%B7%20tablet%20%C2%B7%20desktop-10b981">
 </p>
 
-<img src="docs/screenshots/landing-light.png" alt="The landing screen in light mode" width="49%"> <img src="docs/screenshots/landing-dark.png" alt="The landing screen in dark mode" width="49%">
+<img src="docs/screenshots/landing-light.jpg" alt="The landing screen in light mode" width="49%"> <img src="docs/screenshots/landing-dark.jpg" alt="The landing screen in dark mode" width="49%">
 
 </div>
 
@@ -46,7 +46,7 @@ Software Engineer · AI-Native Full-Stack Developer · Generalist · Dhaka, Bang
 | **Fits the first screen** | The name, bio and About Me are sized from the window height, so the landing view fits one screen on any laptop or desktop. Phones scroll normally. |
 | **Motion with restraint** | Lenis smooth scrolling and GSAP reveals. Section icons draw themselves and titles type out as you reach them. All of it switches off under `prefers-reduced-motion`. |
 | **Light and dark** | A white light mode and a near-black dark mode, both strictly monochrome apart from per-section accent colours, with a droplet animation when you switch. |
-| **Seven more looks** | A horizontal theme slider beside the light/dark switch restyles the whole site: Terminal, Paper, Neon, Forest, Brutalist, **Freeze** and **Windows 95**, each with its own palette, fonts, shapes and atmosphere. See [Themes](#themes). |
+| **Seven more looks** | A horizontal theme slider beside the light/dark switch restyles the whole site: Terminal, Paper, Neon, Forest, **Lava**, **Freeze** and **Windows 95**, each with its own palette, fonts, shapes and atmosphere. See [Themes](#themes). |
 | **Light on the wire** | Interest pages and the admin load on demand, images are WebP at display size, and the main script is about 231 KB gzipped. |
 | **Private visitor count** | A unique-visitor counter that stores only salted hashes of random IDs. No cookies, no personal data. |
 
@@ -59,13 +59,17 @@ The single page has a top bar (a **Home** pill, a link to every section, the hor
 | Section | What is in it |
 | --- | --- |
 | **Hero** | Name, role, short bio, and pills for GitHub, LinkedIn, LeetCode, X and **My Setup**. |
-| **About Me** | Portrait, bio, professional-interest chips, and coloured "Outside of Work" chips with icons (Travelling, Photography, Writing, Music, Games, Learning, Watching) that open the interest pages. |
-| **Experience** | Work and research roles with company logos, dates and bullet points. |
+| **About Me** | Portrait, bio, professional-interest chips, and coloured "Outside of Work" chips with icons (Travelling, Photography, Writing, Music, Memes, Games, Learning, Watching) that open the interest pages. |
+| **Experience** | Work and research roles with company logos, bullet points and dates. Each company name is a pill in the company's own colour, and its date range matches. |
 | **Education** | Degree, school and notes, with school logos and a small photo of each institution. Click a name or its photo for a popup with a larger photo, the exact location, a short bio and a Google Maps link. |
 | **Projects** | All 12 project cards float in a **circular 3D orbital ring** (`FloatingProjects.tsx` with Motion & Animate UI), highlighting the hovered project in the center space. As you scroll down, the cards smoothly sort into a **3×3 paginated grid** (`01`–`02`) with a vertical rotated **Projects** pill on the left. Each card shows a hero preview and a concise tagline. |
 | **Skills** | Pills in brand colours with icons, grouped into Languages, Web & Backend, AI / ML, Data & Tools and Spoken Languages. |
 | **Achievements & Certificates** | A card grid split into **Hackathons**, **Certifications** and **Training**, each card with its certificate or poster image. |
 | **Footer** | Call to action with icon-labeled **Email me** and LinkedIn-blue **Connect on LinkedIn** pills, the unique-visitor count and a giant wordmark whose letters rise in and lift on hover. |
+
+<p align="center">
+  <img src="docs/screenshots/experience.jpg" alt="The Experience section, with a colour-coded pill for each company" width="70%">
+</p>
 
 <p align="center">
   <img src="docs/screenshots/projects-orbit.png" alt="Circular 3D floating project cards" width="49%">
@@ -89,8 +93,13 @@ Every project has its own page at `/projects/<slug>` with an overview, problem s
 | **Writing** `/interests/writing` | My random pieces and blog posts as a grid of cards (type, date, title, summary, reading time). Each opens at `/interests/writing/<title>` in a narrow reading layout; a post can also just link out (for example to Medium). The text supports paragraphs, `##` headings, `>` quotes, `-` lists, `---`, **bold**, *italic*, `code` and links. |
 | **Music** `/interests/music` | Currently listening, favourite artists, favourite genres, favourite songs, favourite albums and songs I have listened to, each with its cover or picture and a link. Playlists appear too if any are added. Every list is filled by searching in the admin. |
 | **Watching** `/interests/watching` | A poster grid of movies and series with ratings. |
+| **Memes** `/interests/memes` | A masonry grid of memes with a title (and optional caption) each. Add your own with the upload button in the admin. |
 | **Video Games** `/interests/gaming` | Games with platform and notes. |
 | **Learning** `/interests/learning` | What I am learning right now, with tags. |
+
+<p align="center">
+  <img src="docs/screenshots/memes.jpg" alt="The Memes page" width="70%">
+</p>
 
 <p align="center">
   <img src="docs/screenshots/travelling.jpg" alt="The Travelling page with its district map" width="49%">
@@ -124,7 +133,7 @@ A swatch button next to the light/dark switch opens a list of looks. The choice 
 | **Paper** | Editorial. Warm paper tones, serif type (Fraunces and Newsreader), an italic name and generous line spacing, with no decoration. |
 | **Neon** | Midnight violet with one soft glow at the top, a white-to-violet name and gradient accents. |
 | **Forest** | Calm and botanical: soft greens, rounded shapes, Lora and Nunito type. Slender vines grow round every section title (except About Me) and the portrait, and grass grows along the footer, all driven by your scrolling (nothing is there until you scroll, and it recedes if you scroll back). |
-| **Brutalist** | Neo-brutalist: bold yellow (black in dark mode), 2px borders, hard offset shadows and uppercase Archivo type. |
+| **Lava** | Molten glow: charred black (warm cream in light mode), ember-orange accent, orange-fired name gradient and ember-rimmed cards. A soft heat glow in all four corners and a light scatter of embers (small dots and short sparks) drifting up both side margins, drawn on a canvas with no library and off for reduced motion. |
 | **Freeze** | Glacier & midnight-ice palettes, frosted-glass cards/pills (`backdrop-filter`), soft corner frost blooms, and realistic falling snow (`react-snowfall`) masked to the side margins so text stays crisp. |
 | **Windows 95** | Retro 95 desktop: classic navy-to-blue title bars on section pills, silver/teal surfaces, `0px` corners and 3D beveled borders. |
 
@@ -138,7 +147,7 @@ A swatch button next to the light/dark switch opens a list of looks. The choice 
 </p>
 <p align="center">
   <img src="docs/screenshots/themes-forest.png" alt="Forest theme" width="49%">
-  <img src="docs/screenshots/themes-brutalist.png" alt="Brutalist theme" width="49%">
+  <img src="docs/screenshots/themes-lava.jpg" alt="Lava theme" width="49%">
 </p>
 <p align="center">
   <img src="docs/screenshots/themes-freeze.png" alt="Freeze theme" width="49%">
@@ -162,9 +171,11 @@ Nothing in a look blocks clicks or obscures text: Terminal's rain, Freeze's snow
 
 Open `/admin` and sign in. Visitors can only read; every change needs a signed session token.
 
+The admin is a full-screen dashboard with a side navigation (an icon and colour for every list, collapsible to an icon rail) and a rounded content panel. It follows the site theme (it has its own theme picker and light/dark switch), is responsive down to phones, and each list is paginated. A **Preview** button shows the matching part of the public site next to the editor, reloads after every save, and can be resized or closed. Every image field has an **Upload** button: the browser shrinks the picture, the server stores it with your content and the field gets its address.
+
 | Collection | Edits |
 | --- | --- |
-| Profile, About me | Name, role, bio, links, photo, interests, hobbies |
+| Profile | Name, headline, summary, email and social links (with logos), plus the About me photo and story, hobbies and professional interests, in four labelled sections |
 | Experience, Education | Roles and schools, logos, dates, bullet points; for schools also a photo, exact address, map coordinates and the popup bio |
 | Projects | Cards, summaries, stacks, highlights, screenshots |
 | Skills | Groups and items |
@@ -174,6 +185,7 @@ Open `/admin` and sign in. Visitors can only read; every change needs a signed s
 | Music | One entry with six tabs: artists, genres, favourite songs, favourite albums, currently listening and songs listened to. Search [Deezer](https://developers.deezer.com/api) as you type and press Add. |
 | Photography | Photos with title, type, place, date, camera and a short reflection |
 | Writing | Pieces and blog posts: title, type, date, summary, text, optional outside link |
+| Memes | Meme images (upload or address) with a title and caption |
 | Video games, Learning | Lists with notes and tags |
 | My Setup | PC parts, laptop, phones and peripherals with names, details and photos |
 
@@ -247,6 +259,8 @@ Copy `.env.example` to `.env` (or set these in your host's environment).
 | `GET /api/search?type=&q=` | Token | Movie or series search. |
 | `GET /api/music?type=&q=` | Token | Artist, song, album or genre search (`type` is `artist`, `track`, `album` or `genre`), through Deezer. |
 | `GET /api/letterboxd?user=` | Token | Imports a Letterboxd diary from its public RSS feed. |
+| `POST /api/upload` | Token | Stores an uploaded image (`{data}`, a JPEG, PNG or WebP data URL) and returns its address. |
+| `GET /api/img/:id` | Public | Serves an uploaded image, cached for a year. |
 
 ## Deploying
 
@@ -260,12 +274,12 @@ The admin needs a server, so the site cannot be hosted as static files alone.
 ```
 src/
   App.tsx, main.tsx          routes, theme, layout, on-demand page loading
-  pages/                     Home, ProjectPage, Interests (travel, music, watching, games, learning), Photography, Writing, Setup, shell
-  admin/                     the /admin screen (generic form editor, movie search, music search)
+  pages/                     Home, ProjectPage, Interests (travel, music, watching, games, learning, memes), Photography, Writing, Setup, shell
+  admin/                     the /admin screen (side navigation, generic form editor, Profile form, image upload, movie, music and game search, live preview)
   content.ts                 built-in content        remote.ts   loads saved edits on top
   palette.ts, theme.ts       Classic's page colours and the Astryx theme builder
   themes.ts, vibes.css       all eight looks: palettes, fonts, shapes and per-look rules
-  ThemePicker.tsx            horizontal theme slider       BinaryRain.tsx / SnowFall.tsx
+  ThemePicker.tsx            horizontal theme slider (also shown in the admin through theme-controls.ts)       BinaryRain.tsx / SnowFall.tsx
   ForestFlora.tsx            Forest's scroll-grown vines and grass
   hobby-icons.ts             icons and colours for the Outside of Work chips
   motion.ts                  Lenis + GSAP setup, direct centered anchor jumps, section-header effects

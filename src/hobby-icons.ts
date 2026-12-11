@@ -1,6 +1,6 @@
 import type {ComponentType, SVGProps} from 'react';
 import {
-  GlobeAsiaAustraliaIcon, MusicalNoteIcon, PuzzlePieceIcon, LightBulbIcon, FilmIcon, CameraIcon, SparklesIcon, PencilSquareIcon,
+  GlobeAsiaAustraliaIcon, MusicalNoteIcon, PuzzlePieceIcon, LightBulbIcon, FilmIcon, CameraIcon, SparklesIcon, PencilSquareIcon, FaceSmileIcon,
 } from '@heroicons/react/24/outline';
 
 type IconType = ComponentType<SVGProps<SVGSVGElement>>;
@@ -10,6 +10,7 @@ export const HOBBY_ICONS: Record<string, IconType> = {
   travel: GlobeAsiaAustraliaIcon,
   photography: CameraIcon,
   writing: PencilSquareIcon,
+  memes: FaceSmileIcon,
   music: MusicalNoteIcon,
   gaming: PuzzlePieceIcon,
   learning: LightBulbIcon,
@@ -24,6 +25,7 @@ export const HOBBY_COLORS: Record<string, 'teal' | 'purple' | 'pink' | 'orange' 
   travel: 'teal',
   photography: 'purple',
   writing: 'cyan',
+  memes: 'yellow',
   music: 'pink',
   gaming: 'orange',
   learning: 'yellow',

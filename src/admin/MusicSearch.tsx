@@ -100,7 +100,7 @@ export default function MusicSearch({name, items, onAdd}: {name: string; items: 
     if (tab !== 'search') return;
     const term = q.trim();
     const id = ++reqId.current;
-    if (kind !== 'genre' && term.length < 2) { setFound(null); setErr(''); setSearching(false); return; }
+    if (term.length < (kind === 'genre' ? 1 : 2)) { setFound(null); setErr(''); setSearching(false); return; }
     setSearching(true);
     const t = setTimeout(async () => {
       try {
@@ -176,7 +176,7 @@ export default function MusicSearch({name, items, onAdd}: {name: string; items: 
           <div className="adm-searchbar">
             <input className="adm-input" value={q} onChange={(e) => setQ(e.target.value)} placeholder={kind === 'genre' ? hint : `Search for ${noun === 'song' ? 'a song' : noun === 'album' ? 'an album' : 'an artist'}, ${hint}`} aria-label={`Search ${noun}s`} autoFocus />
           </div>
-          <p className="adm-help" aria-live="polite">{searching ? 'Searching…' : kind === 'genre' ? 'Pick from the genres below, or add your own manually.' : 'Results appear as you type, from Deezer.'}</p>
+          <p className="adm-help" aria-live="polite">{searching ? 'Searching…' : kind === 'genre' ? 'Type to filter the genres, or add your own manually.' : 'Results appear as you type, from Deezer.'}</p>
         </>
       ) : (
         <>

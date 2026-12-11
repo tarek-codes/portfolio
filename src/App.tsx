@@ -13,6 +13,7 @@ import {setFloodColors} from './theme-rain/engine';
 import ThemePicker from './ThemePicker';
 import BinaryRain from './BinaryRain';
 import SnowFall from './SnowFall';
+import LavaEmbers from './LavaEmbers';
 import './vibes.css';
 import {getLenis, useMotion} from './motion';
 import Home from './pages/Home';
@@ -20,15 +21,16 @@ import ProjectPage from './pages/ProjectPage';
 import Footer from './Footer';
 import {PageReady} from './pages/shell';
 // the interest pages (and the 190KB Bangladesh map) load only when one of them is opened
-const lazyPage = (name: 'TravelPage' | 'MusicPage' | 'WatchingPage' | 'GamingPage' | 'LearningPage') =>
+const lazyPage = (name: 'TravelPage' | 'MusicPage' | 'WatchingPage' | 'GamingPage' | 'LearningPage' | 'MemesPage') =>
   lazy(() => import('./pages/Interests').then((m) => ({default: m[name]})));
 const TravelPage = lazyPage('TravelPage'), MusicPage = lazyPage('MusicPage'), WatchingPage = lazyPage('WatchingPage'),
-  GamingPage = lazyPage('GamingPage'), LearningPage = lazyPage('LearningPage');
+  GamingPage = lazyPage('GamingPage'), LearningPage = lazyPage('LearningPage'), MemesPage = lazyPage('MemesPage');
 import SetupPage from './pages/Setup';
 const PhotographyPage = lazy(() => import('./pages/Photography'));
 const WritingPage = lazy(() => import('./pages/Writing'));
 const WritingPostPage = lazy(() => import('./pages/Writing').then((m) => ({default: m.WritingPostPage})));
 import ThemeToggle from './ThemeToggle';
+import {ThemeControls} from './theme-controls';
 import SectionRail from './SectionRail';
 import {toneStyle} from './ui';
 import {useContentVersion} from './remote';
@@ -127,6 +129,7 @@ function Shell() {
                   </HStack>
                 </div>
               )}
+              <ThemeControls.Provider value={<><ThemePicker vibe={vibe.id} mode={mode} onPick={pickVibe} /><ThemeToggle mode={mode} onChange={setMode} /></>}>
               <PageReady.Provider value={markReady}>
               <Suspense fallback={null}>
               <Routes>
@@ -140,18 +143,21 @@ function Shell() {
                 <Route path="/interests/watching" element={<WatchingPage />} />
                 <Route path="/interests/gaming" element={<GamingPage />} />
                 <Route path="/interests/learning" element={<LearningPage />} />
+                <Route path="/interests/memes" element={<MemesPage />} />
                 <Route path="/setup" element={<SetupPage />} />
                 <Route path="/admin" element={<AdminPage />} />
                 <Route path="*" element={<Home />} />
               </Routes>
               </Suspense>
               </PageReady.Provider>
+              </ThemeControls.Provider>
             </VStack>
           </LayoutContent>
         }
       />
       {vibe.id === 'terminal' && <BinaryRain mode={mode} />}
       {vibe.id === 'freeze' && <SnowFall mode={mode} />}
+      {vibe.id === 'lava' && <LavaEmbers mode={mode} />}
       <SectionRail pathname={pathname} />
       {isHome && <Footer />}
     </Theme>

@@ -1,0 +1,131 @@
+import type {ComponentType, ReactNode, SVGProps} from 'react';
+import {
+  IdentificationIcon, EnvelopeIcon, LinkIcon, UserCircleIcon, SparklesIcon, BriefcaseIcon, DocumentTextIcon, PlusIcon, TrashIcon, ArrowUpIcon, ArrowDownIcon,
+  ArrowTopRightOnSquareIcon,
+} from '@heroicons/react/24/outline';
+import {brandIcons} from '../icons';
+import {hobbyIcon} from '../hobby-icons';
+import {ImageField} from './Form';
+
+type Obj = Record<string, unknown>;
+type Ico = ComponentType<SVGProps<SVGSVGElement>>;
+
+const HOBBY_KEYS = ['travel', 'music', 'gaming', 'learning', 'watching', 'photography', 'writing', 'memes', 'other'];
+const str = (v: unknown) => String(v ?? '');
+const list = (v: unknown) => (Array.isArray(v) ? (v as Obj[]) : []);
+
+/** A titled card: a small icon, a heading and a line of help, then the fields. */
+function Card({icon: I, color, title, hint, children}: {icon: Ico; color: string; title: string; hint: string; children: ReactNode}) {
+  return (
+    <section className="adm-sec" style={{['--c' as string]: color}}>
+      <header className="adm-sec-head">
+        <span className="adm-sec-ico" aria-hidden="true"><I /></span>
+        <div><h3>{title}</h3><p className="adm-muted">{hint}</p></div>
+      </header>
+      <div className="adm-sec-body">{children}</div>
+    </section>
+  );
+}
+
+/** A text input with an icon inside it. */
+function IconInput({icon: I, label, value, onChange, placeholder, type = 'text'}: {icon: Ico; label: string; value: string; onChange: (v: string) => void; placeholder?: string; type?: string}) {
+  return (
+    <label className="adm-field">
+      <span className="adm-label">{label}</span>
+      <span className="adm-ico-input">
+        <I aria-hidden="true" />
+        <input className="adm-input" type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+      </span>
+    </label>
+  );
+}
+
+/** Rows for a list of small items, each with an icon, its fields, and move / remove buttons. */
+function Rows({items, onChange, blank, icon, children, addLabel}: {
+  items: Obj[]; onChange: (v: Obj[]) => void; blank: Obj; addLabel: string;
+  icon: (it: Obj) => ReactNode; children: (it: Obj, set: (k: string, v: string) => void) => ReactNode;
+}) {
+  const move = (i: number, d: number) => { const n = [...items]; [n[i], n[i + d]] = [n[i + d], n[i]]; onChange(n); };
+  return (
+    <div className="adm-rows">
+      {items.map((it, i) => (
+        <div className="adm-row" key={i}>
+          <span className="adm-row-ico">{icon(it)}</span>
+          <div className="adm-row-fields">{children(it, (k, v) => onChange(items.map((x, j) => (j === i ? {...x, [k]: v} : x))))}</div>
+          <span className="adm-row-btns">
+            <button type="button" className="adm-mini" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpIcon aria-hidden="true" /></button>
+            <button type="button" className="adm-mini" aria-label="Move down" disabled={i === items.length - 1} onClick={() => move(i, 1)}><ArrowDownIcon aria-hidden="true" /></button>
+            <button type="button" className="adm-mini adm-danger" aria-label="Remove" onClick={() => onChange(items.filter((_, j) => j !== i))}><TrashIcon aria-hidden="true" /></button>
+          </span>
+        </div>
+      ))}
+      <button type="button" className="adm-btn adm-secondary adm-add" onClick={() => onChange([...items, {...blank}])}><PlusIcon aria-hidden="true" />{addLabel}</button>
+    </div>
+  );
+}
+
+const linkIcon = (label: string): Ico => (brandIcons as Record<string, Ico>)[label] ?? LinkIcon;
+
+export default function ProfileForm({profile, setProfile, about, setAbout}: {profile: Obj; setProfile: (v: Obj) => void; about: Obj; setAbout: (v: Obj) => void}) {
+  const p = (k: string, v: unknown) => setProfile({...profile, [k]: v});
+  const a = (k: string, v: unknown) => setAbout({...about, [k]: v});
+  return (
+    <>
+      <Card icon={IdentificationIcon} color="#3b82f6" title="Identity" hint="Your name, headline and the summary at the top of the home page.">
+        <div className="adm-two">
+          <IconInput icon={UserCircleIcon} label="Name *" value={str(profile.name)} onChange={(v) => p('name', v)} />
+          <IconInput icon={BriefcaseIcon} label="Headline" value={str(profile.role)} onChange={(v) => p('role', v)} />
+        </div>
+        <label className="adm-field">
+          <span className="adm-label">Summary</span>
+          <textarea className="adm-input" rows={4} value={str(profile.summary)} onChange={(e) => p('summary', e.target.value)} />
+        </label>
+      </Card>
+
+      <Card icon={EnvelopeIcon} color="#10b981" title="Contact and links" hint="Your email and the buttons under your name. GitHub, LinkedIn, LeetCode and X get their own logo.">
+        <IconInput icon={EnvelopeIcon} label="Email" type="email" value={str(profile.email)} onChange={(v) => p('email', v)} />
+        <span className="adm-label">Social links</span>
+        <Rows items={list(profile.links)} onChange={(v) => p('links', v)} blank={{label: '', href: ''}} addLabel="Add a link"
+          icon={(it) => { const I = linkIcon(str(it.label)); return <I aria-hidden="true" />; }}>
+          {(it, set) => (
+            <>
+              <input className="adm-input adm-w-label" aria-label="Label" placeholder="Label, e.g. GitHub" value={str(it.label)} onChange={(e) => set('label', e.target.value)} />
+              <span className="adm-ico-input adm-grow">
+                <ArrowTopRightOnSquareIcon aria-hidden="true" />
+                <input className="adm-input" aria-label="URL" placeholder="https://" value={str(it.href)} onChange={(e) => set('href', e.target.value)} />
+              </span>
+            </>
+          )}
+        </Rows>
+      </Card>
+
+      <Card icon={DocumentTextIcon} color="#8b5cf6" title="About me" hint="The photo and the story in the About Me section.">
+        <ImageField id="about-photo" label={<span className="adm-label">Photo</span>} value={str(about.photo)} onChange={(v) => a('photo', v)} />
+        <label className="adm-field">
+          <span className="adm-label">Story, one paragraph per line</span>
+          <textarea className="adm-input" rows={8} value={list(about.paragraphs).join('\n')} onChange={(e) => a('paragraphs', e.target.value.split('\n'))} />
+        </label>
+      </Card>
+
+      <Card icon={SparklesIcon} color="#f97316" title="Hobbies and interests" hint="The hobby badges, and the professional interests shown beside your photo.">
+        <span className="adm-label">Hobbies</span>
+        <Rows items={list(about.hobbies)} onChange={(v) => a('hobbies', v)} blank={{label: '', to: '', icon: 'other'}} addLabel="Add a hobby"
+          icon={(it) => { const I = hobbyIcon(str(it.icon)); return <I aria-hidden="true" />; }}>
+          {(it, set) => (
+            <>
+              <input className="adm-input adm-w-label" aria-label="Label" placeholder="Label" value={str(it.label)} onChange={(e) => set('label', e.target.value)} />
+              <input className="adm-input adm-grow" aria-label="Link to page" placeholder="Page, e.g. /interests/music (optional)" value={str(it.to)} onChange={(e) => set('to', e.target.value)} />
+              <select className="adm-input adm-w-icon" aria-label="Icon" value={str(it.icon)} onChange={(e) => set('icon', e.target.value)}>
+                {HOBBY_KEYS.map((k) => <option key={k} value={k}>{k}</option>)}
+              </select>
+            </>
+          )}
+        </Rows>
+        <label className="adm-field">
+          <span className="adm-label">Professional interests, one per line</span>
+          <textarea className="adm-input" rows={6} value={list(about.interests).join('\n')} onChange={(e) => a('interests', e.target.value.split('\n'))} />
+        </label>
+      </Card>
+    </>
+  );
+}

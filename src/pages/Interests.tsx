@@ -10,12 +10,12 @@ import {Link} from '@astryxdesign/core/Link';
 import {Button} from '@astryxdesign/core/Button';
 import {Token} from '@astryxdesign/core/Token';
 import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
-import {travel, playlists, favartists, favgenres, favsongs, listened, nowplaying, favalbums, type Song, watched, games, learning, type Place, type Spot} from '../content';
+import {travel, playlists, favartists, favgenres, favsongs, listened, nowplaying, favalbums, type Song, watched, games, learning, memes, type Place, type Spot} from '../content';
 import {DISTRICTS} from '../bd-map';
 import TravelMap from '../TravelMap';
 import {Section} from '../ui';
 import {InterestShell} from './shell';
-import {SpeakerWaveIcon, RectangleStackIcon, MicrophoneIcon, TagIcon, HeartIcon, ClockIcon, MusicalNoteIcon, FilmIcon, TvIcon, PuzzlePieceIcon, LightBulbIcon} from '@heroicons/react/24/outline';
+import {SpeakerWaveIcon, RectangleStackIcon, MicrophoneIcon, TagIcon, HeartIcon, ClockIcon, MusicalNoteIcon, FilmIcon, TvIcon, PuzzlePieceIcon, LightBulbIcon, FaceSmileIcon} from '@heroicons/react/24/outline';
 
 /* ---------------- Travelling ---------------- */
 
@@ -502,6 +502,39 @@ export function LearningPage() {
           </div>
         )}
       </Section>
+    </InterestShell>
+  );
+}
+
+/* ---------------- Memes ---------------- */
+
+export function MemesPage() {
+  return (
+    <InterestShell
+      title="Memes"
+      icon={FaceSmileIcon}
+      tone="games"
+      intro="The internet's best export. A few that made me laugh, and one or two I have sent to the group chat more than once.">
+      {memes.length === 0 ? (
+        <Text color="secondary">My meme folder is on its way. Check back soon.</Text>
+      ) : (
+        <div data-stagger style={{columnWidth: 260, columnGap: 16}}>
+          {memes.map((m) => (
+            <figure key={m.src} data-item style={{margin: 0, marginBottom: 16, breakInside: 'avoid'}}>
+              <img
+                src={m.src}
+                alt={m.note ? `${m.title}: ${m.note}` : m.title}
+                loading="lazy"
+                style={{width: '100%', height: 'auto', display: 'block', borderRadius: 12, border: `1px solid ${ink(18)}`}}
+              />
+              <figcaption style={{marginTop: 8, display: 'flex', flexDirection: 'column', gap: 2}}>
+                <Text weight="semibold" size="sm">{m.title}</Text>
+                {m.note && <Text color="secondary" size="sm" textWrap="pretty">{m.note}</Text>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
     </InterestShell>
   );
 }
