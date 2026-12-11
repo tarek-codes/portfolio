@@ -22,13 +22,14 @@
    so the first screen still fits. Sizes in the site are rem-based, so this one rule scales them all. */
 @media (min-width: 721px) and (max-height: 800px) { html { font-size: clamp(13px, 2vh, 16px); } }
 .about-photo { height: var(--photo-h); width: auto; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 50%; border-radius: 12px; border: 1px solid var(--edge); display: block; }
-/* Phones: section links scroll sideways in one row, theme and mode switches stay pinned to the right */
+/* Phones: the section links collapse into a hamburger menu; theme and mode switches stay in the bar */
+.topbar-burger { display: none; }
 @media (max-width: 720px) {
-  .topbar { grid-template-columns: minmax(0, 1fr) auto !important; }
-  .topbar-gap { display: none; }
-  .topbar-links { flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto; scrollbar-width: none; min-width: 0; padding-bottom: 2px; }
-  .topbar-links::-webkit-scrollbar { display: none; }
-  .topbar-links > * { flex: none; }
+  .topbar { grid-template-columns: auto 1fr auto !important; }
+  .topbar-burger { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); background: transparent; color: inherit; cursor: pointer; }
+  .topbar-links { display: none !important; grid-column: 1 / -1; grid-row: 2; flex-direction: column; align-items: stretch !important; gap: 2px !important; padding: 8px; border-radius: 14px; border: 1px solid color-mix(in srgb, currentColor 16%, transparent); background: color-mix(in srgb, var(--bg, #111) 94%, currentColor); }
+  .topbar-links.is-open { display: flex !important; }
+  .topbar-links .nav-sec, .topbar-links .nav-sec a, .topbar-links .nav-sec button { width: 100%; justify-content: flex-start; }
 }
 @media (max-width: 720px) {
   .about-photo { height: auto; width: min(100%, 320px); }

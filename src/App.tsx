@@ -1,4 +1,5 @@
 import {Suspense, lazy, useCallback, useEffect, useState} from 'react';
+import {Bars3Icon, XMarkIcon} from '@heroicons/react/24/outline';
 import {flushSync} from 'react-dom';
 import {BrowserRouter, Route, Routes, useLocation} from 'react-router-dom';
 import {Theme} from '@astryxdesign/core/theme';
@@ -41,6 +42,7 @@ const AdminPage = lazy(() => import('./admin/AdminPage')); // loaded only when /
 const page = {maxWidth: 880, marginInline: 'auto', width: '100%'} as const;
 
 function Shell() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [mode, setMode] = useState<'light' | 'dark'>(
     window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
   );
@@ -123,8 +125,12 @@ function Shell() {
               {/* the top bar (section links + theme switch) is for the home page only */}
               {isHome && (
                 <div className="topbar" style={{display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 8}}>
-                  <div className="topbar-gap" />
-                  <HStack className="topbar-links" gap={2} align="center" wrap="wrap" justify="center">
+                  <div className="topbar-gap">
+                    <button type="button" className="topbar-burger" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
+                      {menuOpen ? <XMarkIcon width={22} height={22} /> : <Bars3Icon width={22} height={22} />}
+                    </button>
+                  </div>
+                  <HStack className={`topbar-links${menuOpen ? ' is-open' : ''}`} onClick={() => setMenuOpen(false)} gap={2} align="center" wrap="wrap" justify="center">
                     <span className="nav-sec" style={toneStyle('home')}>
                       <Button label="Home" variant="ghost"
                         onClick={() => { const l = getLenis(); if (l) l.scrollTo(0, {immediate: true}); else window.scrollTo(0, 0); }} />
