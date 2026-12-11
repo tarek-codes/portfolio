@@ -14,6 +14,7 @@ import ThemePicker from './ThemePicker';
 import BinaryRain from './BinaryRain';
 import SnowFall from './SnowFall';
 import LavaEmbers from './LavaEmbers';
+import Win95Taskbar from './Win95Taskbar';
 import './vibes.css';
 import {getLenis, useMotion} from './motion';
 import Home from './pages/Home';
@@ -158,6 +159,7 @@ function Shell() {
       {vibe.id === 'terminal' && <BinaryRain mode={mode} />}
       {vibe.id === 'freeze' && <SnowFall mode={mode} />}
       {vibe.id === 'lava' && <LavaEmbers mode={mode} />}
+      {vibe.id === 'win95' && <Win95Taskbar />}
       <SectionRail pathname={pathname} />
       {isHome && <Footer />}
     </Theme>

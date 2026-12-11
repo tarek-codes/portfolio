@@ -8,7 +8,7 @@ import {Link} from '@astryxdesign/core/Link';
 import {Token} from '@astryxdesign/core/Token';
 import {Badge} from '@astryxdesign/core/Badge';
 import {Link as RouterLink, useNavigate} from 'react-router-dom';
-import {useState} from 'react';
+import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
 import {profile, about, experience, education, projects, skills, achievements} from '../content';
 import {Logo, Section, BulletList, SkillPill, toneStyle} from '../ui';
@@ -21,13 +21,43 @@ import {PhotoWreath} from '../ForestFlora';
 /** the company's own colour as a soft tint with readable text in light and dark mode; falls back to the Experience section colours */
 const brandTone = (c?: string) => (c ? {['--bt-solid' as string]: `color-mix(in srgb, ${c} 68%, #000)`, ['--bt-fg' as string]: `light-dark(color-mix(in srgb, ${c} 62%, #000), color-mix(in srgb, ${c} 55%, #fff))`} : toneStyle('experience'));
 
+const PILLS = ['#3b82f6', '#a855f7', '#f97316'];
+
+/** The role line. On load a coloured pill slides over the roles one by one (1s each), changing colour, then vanishes. */
+function Roles({role}: {role: string}) {
+  const parts = role.split(' · ');
+  const box = useRef<HTMLDivElement>(null);
+  const [step, setStep] = useState(-1); // -1 = hidden, 0..n-1 = on that role
+  const timers = useRef<number[]>([]);
+  const [r, setR] = useState({l: 0, t: 0, w: 0, h: 0});
+  const measure = (i: number) => {
+    const w = box.current?.querySelectorAll<HTMLElement>('.hero-word')[i];
+    if (w) setR({l: w.offsetLeft - 7, t: w.offsetTop - 2, w: w.offsetWidth + 14, h: w.offsetHeight + 4});
+  };
+  useLayoutEffect(() => measure(0), []);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ids = timers.current = parts.map((_, i) => window.setTimeout(() => { measure(i); setStep(i); }, 400 + i * 1000));
+    ids.push(window.setTimeout(() => setStep(-1), 400 + parts.length * 1000));
+    return () => timers.current.forEach(clearTimeout);
+  }, []);
+  return (
+    <div ref={box} style={{position: 'relative'}}>
+      <span aria-hidden="true" className="hero-pill" style={{left: r.l, top: r.t, width: r.w, height: r.h, opacity: step < 0 ? 0 : 1, background: PILLS[Math.max(step, 0) % PILLS.length]}} />
+      <Text type="large" color="secondary" textWrap="balance" className="hero-role">
+        {parts.map((p, i) => <span key={i}>{i > 0 && <span className="hero-dot"> · </span>}<span className="hero-word" style={step === i ? {color: '#fff'} : undefined} onMouseEnter={() => { timers.current.forEach(clearTimeout); measure(i); setStep(i); }} onMouseLeave={() => setStep(-1)}>{p}</span></span>)}
+      </Text>
+    </div>
+  );
+}
+
 export default function Home() {
   const navigate = useNavigate();
   const [school, setSchool] = useState<(typeof education)[number] | null>(null); // the institution whose popup is open
   return (
     <>
       <VStack gap={4} style={{paddingBlock: 'var(--hero-pad)'}}>
-        <div data-hero><Heading level={1} type="display-1" textWrap="balance" className="hero-name">
+        <div data-hero onMouseMove={(e) => { const n = e.currentTarget.firstElementChild as HTMLElement; const r = n.getBoundingClientRect(); n.style.setProperty("--mx", (e.clientX - r.left) + "px"); n.style.setProperty("--my", (e.clientY - r.top) + "px"); }}><Heading level={1} type="display-1" textWrap="balance" className="hero-name">
             {/* secret: three quick clicks on the first word open the admin sign-in */}
             <span onClick={(e) => { if (e.detail === 3) navigate('/admin'); }}>{profile.name.split(' ')[0]}</span>{profile.name.slice(profile.name.split(' ')[0].length)}
           </Heading></div>
@@ -55,7 +85,7 @@ export default function Home() {
             </span>
           </HStack>
         </div>
-        <div data-hero><Text type="large" color="secondary" textWrap="balance">{profile.role}</Text></div>
+        <div data-hero><Roles role={profile.role} /></div>
         <div data-hero><Text textWrap="pretty">{profile.summary}</Text></div>
       </VStack>
 

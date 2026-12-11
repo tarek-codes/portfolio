@@ -90,12 +90,12 @@ export const VIBES: Vibe[] = [
   {
     id: 'win95',
     name: 'Windows 95',
-    blurb: 'Retro 95 desktop: beveled 3D borders, classic navy & silver.',
-    light: {bg: '#d4d0c8', surface: '#c0c0c0', muted: '#dfdfdf', border: '#808080', ink: '#000000', ink2: '#222222', accent: '#000080', onAccent: '#ffffff'},
-    dark: {bg: '#003838', surface: '#1e2126', muted: '#2a2e35', border: '#6b7280', ink: '#f3f4f6', ink2: '#cbd5e1', accent: '#3b82f6', onAccent: '#ffffff'},
-    fonts: {heading: "'JetBrains Mono Variable', Tahoma, system-ui, sans-serif", body: "'Inter Variable', Tahoma, system-ui, sans-serif"},
+    blurb: 'A Windows 95 desktop: teal wallpaper, a silver window, a taskbar and 3D bevels.',
+    // the page colour is the desktop; the window and its bevels are drawn in vibes.css
+    light: {bg: '#008080', surface: '#c0c0c0', muted: '#dfdfdf', border: '#808080', ink: '#000000', ink2: '#1a1a1a', accent: '#000080', onAccent: '#ffffff'},
+    dark: {bg: '#002b2b', surface: '#3b3b3b', muted: '#2c2c2c', border: '#8a8a8a', ink: '#f2f2f2', ink2: '#d4d4d4', accent: '#1084d0', onAccent: '#ffffff'},
+    fonts: {heading: "Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif", body: "Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif"},
     radius: {element: '0px', container: '0px', inner: '0px'},
-    loadFonts: () => Promise.all([import('@fontsource-variable/jetbrains-mono'), import('@fontsource-variable/inter')]),
   },
 ];
 

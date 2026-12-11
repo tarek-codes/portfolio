@@ -108,3 +108,23 @@ html[data-theme="light"] .skill { border-color: color-mix(in srgb, var(--cc) 78%
 
 /* the name at the top can't be selected or copied (it also carries the secret admin shortcut) */
 .hero-name { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* Hero text: ambient motion after load (no entrance), plus hover effects */
+@keyframes hero-flow { to { background-position: 0 0, -200% 0; } }
+html:is([data-vibe="classic"],[data-vibe="paper"],[data-vibe="forest"]) .hero-name {
+  background-image: radial-gradient(circle 110px at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, currentColor calc(var(--g, 0) * 100%), transparent), transparent), linear-gradient(90deg, currentColor 0%, color-mix(in srgb, currentColor 35%, transparent) 25%, currentColor 50%, color-mix(in srgb, currentColor 55%, transparent) 75%, currentColor 100%);
+  background-size: 100% 100%, 200% 100%;
+  background-repeat: no-repeat, repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hero-flow 7s linear infinite;
+}
+html:is([data-vibe="classic"],[data-vibe="paper"],[data-vibe="forest"]) .hero-name:hover { --g: 1; animation-play-state: paused; }
+.hero-pill { position: absolute; z-index: 0; border-radius: 999px; pointer-events: none; transition: left 0.45s cubic-bezier(0.4, 0, 0.2, 1), width 0.45s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.45s, opacity 0.35s; }
+.hero-word { position: relative; z-index: 1; display: inline-block; transition: color 0.3s; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .hero-name { animation: none !important; transition: none; } .hero-word { transition: none; } }
+.hero-dot { margin-inline: 0.45em; }
+@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
+[data-hero]:has(> .hero-name) { animation: hero-fade 1s ease-out both; }
+@media (prefers-reduced-motion: reduce) { [data-hero]:has(> .hero-name) { animation: none; } }

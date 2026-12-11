@@ -327,6 +327,7 @@ export const projects: Project[] = [
       'Google OAuth via Laravel Socialite, reducing login and sign-up time by ~60% over manual entry.',
     ],
     stack: ['Next.js', 'Laravel', 'PostgreSQL', 'Tailwind'],
+    hero: '/shots/vibespot-cover.webp',
     code: 'https://github.com/betopia-btrp/VibeSpot-Hangout-Platform',
   },
   {
@@ -345,6 +346,7 @@ export const projects: Project[] = [
       'One-to-one messaging over WebSockets (Socket.IO).',
     ],
     stack: ['Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Tailwind'],
+    hero: '/shots/petsphere-cover.webp',
     code: 'https://github.com/2ManyFaces/PetSphere_CSE471_Section06_Group07',
   },
   {
@@ -362,6 +364,7 @@ export const projects: Project[] = [
       'Best result: BiLSTM with Skip-gram embeddings at 0.725 accuracy.',
     ],
     stack: ['Python', 'BiLSTM', 'scikit-learn', 'GloVe'],
+    hero: '/shots/word2sense-cover.webp',
     code: 'https://github.com/tarek-codes/Word2Sense_Multi-Class-Text-Classification',
   },
   {
