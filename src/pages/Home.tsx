@@ -157,7 +157,7 @@ export default function Home() {
         <div data-reveal>
           {/* photo and text sit together, vertically centred; they stack on narrow screens */}
           <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 56}}>
-            <div style={{flex: '0 0 auto', maxWidth: '100%', position: 'relative'}}>
+            <div className="photo-wrap" style={{flex: '0 0 auto', maxWidth: '100%', position: 'relative'}}>
               <PhotoStack />
               <PhotoWreath />
             </div>
