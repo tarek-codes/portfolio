@@ -57,7 +57,7 @@ Software Engineer · AI-Native Full-Stack Developer · Generalist · Dhaka, Bang
 | **Light and dark** | A white light mode and a near-black dark mode, both strictly monochrome apart from per-section accent colours, with a droplet animation when you switch. |
 | **Eight more looks** | A 3×3 theme grid beside the light/dark switch restyles the whole site: Terminal, Paper, Neon, Forest, **Lava**, **Freeze**, **Windows 95** and **Glass**, each with its own palette, fonts, shapes and atmosphere. See [Themes](#themes). |
 | **Light on the wire** | Interest pages and the admin load on demand, images are WebP at display size, and the main script is about 231 KB gzipped. |
-| **Private visitor count** | A unique-visitor counter that counts each different IP address once and stores only a salted hash of it, never the address. No cookies, no personal data. |
+| **Private visitor count** | A unique-visitor counter that counts each different IP address once and stores only a keyed hash (HMAC) of it, never the address; without the secret it counts nothing. No cookies, no personal data. |
 
 ## Tour of the site
 

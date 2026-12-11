@@ -534,7 +534,11 @@ export async function handle({method, url, headers = {}, body, ip = 'unknown'}) 
       if (!/^[A-Za-z0-9-]{16,64}$/.test(id)) throw new HttpError(400, 'Bad visitor id.');
       visitBrake(ip);
       // unique means a different IP address; only a salted hash of it is stored, never the address itself
-      return json(200, {count: await getStore().addVisitor(hashVisitor(`ip:${ip}`))});
+      const key = process.env.ADMIN_SESSION_SECRET || '';
+      // fail closed: without a strong secret an IP hash could be reversed (there are only ~4 billion IPv4 addresses), so don't store one
+      if (key.length < 16) return json(200, {count: await getStore().countVisitors()});
+      const h = crypto.createHmac('sha256', key).update(`ip:${ip}`).digest('hex').slice(0, 32);
+      return json(200, {count: await getStore().addVisitor(h)});
     }
 
     if (method === 'POST' && p === '/api/login') {
