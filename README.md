@@ -171,7 +171,7 @@ Nothing in a look blocks clicks or obscures text: Terminal's rain, Freeze's snow
 
 Open `/admin` and sign in. Visitors can only read; every change needs a signed session token.
 
-The admin is a full-screen dashboard with a side navigation (an icon and colour for every list, collapsible to an icon rail) and a rounded content panel. It follows the site theme (it has its own theme picker and light/dark switch), is responsive down to phones, and each list is paginated. A **Preview** button shows the matching part of the public site next to the editor, reloads after every save, and can be resized or closed. Every image field has an **Upload** button: the browser shrinks the picture, the server stores it with your content and the field gets its address.
+The admin is a full-screen dashboard with a side navigation (an icon and colour for every list, collapsible to an icon rail) and a rounded content panel. It follows the site theme (it has its own theme picker and light/dark switch), is responsive down to phones, and each list shows 5 items per page. A **Preview** button shows the matching part of the public site next to the editor, reloads after every save, and can be resized or closed. Every image field has an **Upload** button: the browser shrinks the picture, the server stores it with your content and the field gets its address.
 
 <p align="center">
   <img src="docs/screenshots/admin-login.jpg" alt="The admin sign-in page" width="49%">

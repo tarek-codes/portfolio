@@ -131,7 +131,7 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
   const [dragging, setDragging] = useState(false);
   const themeControls = useContext(ThemeControls);
   const [page, setPage] = useState(0);
-  const PAGE = 10;
+  const PAGE = 5;
   const setWidth = (w: number) => { const v = Math.round(Math.min(Math.max(w, 320), window.innerWidth * 0.7)); setPw(v); localStorage.setItem('pf-admin-pw', String(v)); };
   const togglePreview = () => setPreview((p) => { localStorage.setItem('pf-admin-preview', p ? '0' : '1'); return !p; });
   const [name, setName] = useState('watched');
