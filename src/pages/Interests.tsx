@@ -424,6 +424,52 @@ export function WatchingPage() {
 
 /* ---------------- Video games ---------------- */
 
+/** Upgrades Steam's tiny 231×87 thumbnail URLs to sharper 616×353 / 460×215 artwork when available. */
+function gameCoverCandidates(url: string): string[] {
+  const m = url.match(/(https?:\/\/[^/]*steamstatic\.com\/store_item_assets\/steam\/apps\/(\d+)\/)(?:[a-f0-9]+\/)?capsule_231x87\.jpg/i);
+  if (m) {
+    const base = m[1];
+    const list = [
+      `${base}capsule_616x353.jpg`,
+      `${base}header.jpg`,
+      url.replace(/capsule_231x87\.jpg/i, 'capsule_616x353.jpg'),
+      url.replace(/capsule_231x87\.jpg/i, 'header.jpg'),
+      url,
+    ];
+    return [...new Set(list)];
+  }
+  return [url];
+}
+
+function GameCover({src, title}: {src: string; title: string}) {
+  const candidates = gameCoverCandidates(src);
+  const [idx, setIdx] = useState(0);
+  const current = candidates[idx];
+  const isLogo = /\.svg|logo/i.test(current);
+  return (
+    <div style={{position: 'relative', width: '100%', aspectRatio: '4 / 3', borderRadius: 10, border: `1px solid ${ink(18)}`, background: ink(8), overflow: 'hidden', display: 'grid', placeItems: 'center'}}>
+      {!isLogo && (
+        <img
+          src={current}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(18px) brightness(0.65)', transform: 'scale(1.15)', pointerEvents: 'none'}}
+        />
+      )}
+      <img
+        src={current}
+        alt={`${title} cover`}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => { if (idx < candidates.length - 1) setIdx(idx + 1); }}
+        style={{position: 'relative', width: '100%', height: '100%', objectFit: 'contain', padding: isLogo ? 18 : 0, boxSizing: 'border-box', display: 'block'}}
+      />
+    </div>
+  );
+}
+
 export function GamingPage() {
   return (
     <InterestShell
@@ -440,18 +486,12 @@ export function GamingPage() {
               <div key={g.title} data-item>
                 <VStack gap={2}>
                   {g.cover ? (
-                    <img
-                      src={g.cover}
-                      alt={`${g.title} cover`}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      style={{width: '100%', aspectRatio: '231 / 87', objectFit: 'cover', borderRadius: 10, border: `1px solid ${ink(18)}`, display: 'block'}}
-                    />
+                    <GameCover src={g.cover} title={g.title} />
                   ) : (
                     <div
                       aria-hidden="true"
                       style={{
-                        width: '100%', aspectRatio: '231 / 87', borderRadius: 10, background: ink(6), border: `1px solid ${ink(18)}`,
+                        width: '100%', aspectRatio: '4 / 3', borderRadius: 10, background: ink(6), border: `1px solid ${ink(18)}`,
                         display: 'grid', placeItems: 'center', padding: 12, textAlign: 'center', fontWeight: 600, fontSize: 15,
                       }}>
                       {g.title}

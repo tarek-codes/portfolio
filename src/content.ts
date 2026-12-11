@@ -35,6 +35,7 @@ export const about = {
   interests: [
     'Full-Stack Development',
     'Backend & APIs',
+    'Agentic Engineering',
     'Machine Learning',
     'NLP',
     'Data Engineering',

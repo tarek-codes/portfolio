@@ -492,7 +492,9 @@ async function gamesSearch(q) {
     return {
       title: it.name || '',
       platform: plats.join(' · ') || 'PC',
-      cover: it.tiny_image || (it.id ? `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${it.id}/header.jpg` : ''),
+      cover: it.id
+        ? `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${it.id}/capsule_616x353.jpg`
+        : (it.tiny_image ? it.tiny_image.replace('capsule_231x87', 'capsule_616x353') : ''),
     };
   }).filter((r) => r.title);
 
