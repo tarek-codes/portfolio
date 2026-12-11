@@ -98,12 +98,27 @@ Every project has its own page at `/projects/<slug>` with an overview, problem s
 | **Learning** `/interests/learning` | What I am learning right now, with tags. |
 
 <p align="center">
-  <img src="docs/screenshots/memes.jpg" alt="The Memes page" width="70%">
+  <img src="docs/screenshots/interest-travelling.jpg" alt="The Travelling page" width="49%">
+  <img src="docs/screenshots/interest-photography.jpg" alt="The Photography page" width="49%">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/travelling.jpg" alt="The Travelling page with its district map" width="49%">
-  <img src="docs/screenshots/travelling-popup.jpg" alt="A spot popup with a hero photo and a fact" width="49%">
+  <img src="docs/screenshots/interest-writing.jpg" alt="The Writing page" width="49%">
+  <img src="docs/screenshots/interest-music.jpg" alt="The Music page" width="49%">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/interest-memes.jpg" alt="The Memes page" width="49%">
+  <img src="docs/screenshots/interest-watching.jpg" alt="The Watching page" width="49%">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/interest-gaming.jpg" alt="The Video Games page" width="49%">
+  <img src="docs/screenshots/interest-learning.jpg" alt="The Learning page" width="49%">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/travelling-popup.jpg" alt="A Travelling map spot popup with a hero photo and a fact" width="49%">
 </p>
 
 ### My Setup
