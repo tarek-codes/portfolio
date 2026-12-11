@@ -15,6 +15,8 @@ import BinaryRain from './BinaryRain';
 import SnowFall from './SnowFall';
 import LavaEmbers from './LavaEmbers';
 import Win95Taskbar from './Win95Taskbar';
+import {ErrorBoundary, NotFound} from './pages/ErrorPage';
+import SectionRail from './SectionRail';
 import './vibes.css';
 import {getLenis, useMotion} from './motion';
 import Home from './pages/Home';
@@ -32,7 +34,6 @@ const WritingPage = lazy(() => import('./pages/Writing'));
 const WritingPostPage = lazy(() => import('./pages/Writing').then((m) => ({default: m.WritingPostPage})));
 import ThemeToggle from './ThemeToggle';
 import {ThemeControls} from './theme-controls';
-import SectionRail from './SectionRail';
 import {toneStyle} from './ui';
 import {useContentVersion} from './remote';
 const AdminPage = lazy(() => import('./admin/AdminPage')); // loaded only when /admin is opened
@@ -60,6 +61,17 @@ function Shell() {
     for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
     setFloodColors(vibe.light.bg, vibe.dark.bg);
   }, [mode, vibe]);
+  // Glass: the highlight inside whatever glass the pointer is over
+  useEffect(() => {
+    if (vibe.id !== 'glass') return;
+    const GLASS = '.astryx-card, .orbit-card-shell, .nav-sec a, .nav-sec button, .skill, .astryx-badge, .astryx-token, .sec-pill';
+    const move = (e: PointerEvent) => {
+      const el = (e.target as Element | null)?.closest?.<HTMLElement>(GLASS);
+      if (el) { const r = el.getBoundingClientRect(); el.style.setProperty('--lx', e.clientX - r.left + 'px'); el.style.setProperty('--ly', e.clientY - r.top + 'px'); }
+    };
+    window.addEventListener('pointermove', move, {passive: true});
+    return () => window.removeEventListener('pointermove', move);
+  }, [vibe.id]);
   useEffect(() => { void vibe.loadFonts?.(); }, [vibe]); // a saved theme brings its fonts in when the page opens
 
   /** Picks a look: waits for its fonts, then swaps the whole page with a quick cross-fade. */
@@ -133,7 +145,7 @@ function Shell() {
               <ThemeControls.Provider value={<><ThemePicker vibe={vibe.id} mode={mode} onPick={pickVibe} /><ThemeToggle mode={mode} onChange={setMode} /></>}>
               <PageReady.Provider value={markReady}>
               <Suspense fallback={null}>
-              <Routes>
+              <ErrorBoundary key={pathname}><Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/projects/:slug" element={<ProjectPage />} />
                 <Route path="/interests/travelling" element={<TravelPage />} />
@@ -147,8 +159,8 @@ function Shell() {
                 <Route path="/interests/memes" element={<MemesPage />} />
                 <Route path="/setup" element={<SetupPage />} />
                 <Route path="/admin" element={<AdminPage />} />
-                <Route path="*" element={<Home />} />
-              </Routes>
+                <Route path="*" element={<NotFound />} />
+              </Routes></ErrorBoundary>
               </Suspense>
               </PageReady.Provider>
               </ThemeControls.Provider>
@@ -159,7 +171,7 @@ function Shell() {
       {vibe.id === 'terminal' && <BinaryRain mode={mode} />}
       {vibe.id === 'freeze' && <SnowFall mode={mode} />}
       {vibe.id === 'lava' && <LavaEmbers mode={mode} />}
-      {vibe.id === 'win95' && <Win95Taskbar />}
+      {vibe.id === 'win95' && <Win95Taskbar vibe={vibe.id} mode={mode} onPick={pickVibe} onMode={setMode} />}
       <SectionRail pathname={pathname} />
       {isHome && <Footer />}
     </Theme>

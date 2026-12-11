@@ -14,7 +14,10 @@ import {profile, about, experience, education, projects, skills, achievements} f
 import {Logo, Section, BulletList, SkillPill, toneStyle} from '../ui';
 import {Icon} from '@astryxdesign/core/Icon';
 import {brandIcons, skillIcons} from '../icons';
-import {CalendarDaysIcon, XMarkIcon, MapPinIcon, ComputerDesktopIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon} from '@heroicons/react/24/outline';
+import {CalendarDaysIcon, XMarkIcon, MapPinIcon, ComputerDesktopIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon, CodeBracketIcon, ServerStackIcon, CpuChipIcon, LanguageIcon, CircleStackIcon, Squares2X2Icon, SparklesIcon, CursorArrowRaysIcon} from '@heroicons/react/24/outline';
+
+/** an icon for each professional interest, picked by keyword so new interests added in the admin still get one */
+const INTEREST_ICONS: [RegExp, typeof CodeBracketIcon][] = [[/full|web|front/i, CodeBracketIcon], [/backend|api/i, ServerStackIcon], [/machine|learning|ai\b/i, CpuChipIcon], [/nlp|language/i, LanguageIcon], [/data/i, CircleStackIcon], [/system|design|architect/i, Squares2X2Icon], [/hack/i, TrophyIcon]];
 import FloatingProjects from '../FloatingProjects';
 import {PhotoWreath} from '../ForestFlora';
 
@@ -47,6 +50,39 @@ function Roles({role}: {role: string}) {
       <Text type="large" color="secondary" textWrap="balance" className="hero-role">
         {parts.map((p, i) => <span key={i}>{i > 0 && <span className="hero-dot"> · </span>}<span className="hero-word" style={step === i ? {color: '#fff'} : undefined} onMouseEnter={() => { timers.current.forEach(clearTimeout); measure(i); setStep(i); }} onMouseLeave={() => setStep(-1)}>{p}</span></span>)}
       </Text>
+    </div>
+  );
+}
+
+/** The portrait with more photos in a deck. A double-click slides the top one off to the bottom of the deck and brings up the next, so every photo comes round again. */
+function PhotoStack() {
+  const photos = [about.photo, ...(about.morePhotos ?? []).filter(Boolean)];
+  const [n, setN] = useState(0);
+  const [leaving, setLeaving] = useState<string | null>(null);
+  const many = photos.length > 1;
+  // a hint on the portrait on page load until the first change
+  const [hint, setHint] = useState(many);
+  useEffect(() => {
+    if (many) setHint(true);
+  }, [many]);
+  const next = () => {
+    if (!many) return;
+    setHint(false);
+    setLeaving(photos[n % photos.length]);
+    setN((n + 1) % photos.length);
+    setTimeout(() => setLeaving(null), 650);
+  };
+  return (
+    <div
+      className="photo-stack"
+      onDoubleClick={next}
+      onKeyDown={(e) => { if (e.key === 'Enter') next(); }}
+      tabIndex={many ? 0 : undefined}
+      title={many ? 'Double-click for the next photo' : undefined}
+    >
+      <img key={photos[n]} className={`about-photo about-main${n ? ' is-new' : ''}`} src={photos[n]} alt={n ? '' : `Portrait of ${profile.name}`} draggable={false} />
+      {hint && <span className="photo-hint" aria-hidden="true"><CursorArrowRaysIcon width={18} height={18} />Double-click or double-tap</span>}
+      {leaving && <img className="about-photo about-leave" src={leaving} alt="" draggable={false} />}
     </div>
   );
 }
@@ -94,7 +130,7 @@ export default function Home() {
           {/* photo and text sit together, vertically centred; they stack on narrow screens */}
           <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 56}}>
             <div style={{flex: '0 0 auto', maxWidth: '100%', position: 'relative'}}>
-              <img className="about-photo" src={about.photo} alt={`Portrait of ${profile.name}`} />
+              <PhotoStack />
               <PhotoWreath />
             </div>
             <VStack gap={5} style={{flex: '1 1 340px', minWidth: 0, gap: 'var(--text-gap)'}}>
@@ -102,11 +138,12 @@ export default function Home() {
               <VStack gap={1.5}>
                 <Text color="secondary" size="sm">Professional Interests</Text>
                 <HStack gap={1.5} wrap="wrap">
-                  {about.interests.map((i) => <Token key={i} label={i} />)}
+                  {about.interests.map((i) => <Token key={i} label={i} icon={<Icon icon={INTEREST_ICONS.find(([re]) => re.test(i))?.[1] ?? SparklesIcon} size="xsm" color="inherit" />} />)}
                 </HStack>
               </VStack>
               <VStack gap={1.5}>
                 <Text color="secondary" size="sm">Outside of Work</Text>
+                <div className="outside-work-row">
                 <HStack gap={1} wrap="wrap" className="outside-work-pills">
                   {about.hobbies.map((h) => {
                     const icon = <Icon icon={hobbyIcon(h.icon)} size="xsm" color="inherit" />;
@@ -124,6 +161,8 @@ export default function Home() {
                     ));
                   })}
                 </HStack>
+                <span className="explore-hint" aria-hidden="true"><i>←</i> Click to explore</span>
+                </div>
               </VStack>
             </VStack>
           </div>

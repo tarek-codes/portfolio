@@ -235,7 +235,7 @@ Everything has defaults in `src/content.ts`. Edits are stored on the server and 
 **Privacy and security.**
 
 - The admin password is never stored: only a salted `scrypt` hash and a session-signing secret live in `.env` or the host's environment.
-- Login attempts are rate-limited per IP, sessions expire after 12 hours, and every write is validated against the schema on the server.
+- Login attempts are rate-limited per IP, sessions expire after 4 hours (rotate `ADMIN_SESSION_SECRET` to end all of them at once), the page is served with a Content-Security-Policy, and every write is validated against the schema on the server.
 - The visitor counter stores a salted SHA-256 hash of a random browser ID, never the ID itself, and allows each IP only a few new IDs an hour. The `/admin` page is not counted.
 
 ## Getting started

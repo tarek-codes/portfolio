@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react';
+import {useState} from 'react';
 import {Popover} from '@astryxdesign/core/Popover';
 import {Button} from '@astryxdesign/core/Button';
 import {Icon} from '@astryxdesign/core/Icon';
@@ -8,31 +8,17 @@ import {SwatchIcon, CheckIcon} from '@heroicons/react/24/outline';
 import {VIBES, type VibeId} from './themes';
 import './theme-picker.css';
 
-/** A button next to the light/dark switch that opens a horizontal slider of looks for the whole portfolio. */
+/** A button next to the light/dark switch that opens a 3 x 3 grid of looks for the whole portfolio. */
 export default function ThemePicker({vibe, mode, onPick}: {vibe: VibeId; mode: 'light' | 'dark'; onPick: (id: VibeId) => void}) {
   const [open, setOpen] = useState(false);
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (open && trackRef.current) {
-      trackRef.current.scrollLeft = 0; // always start at theme 1
-    }
-  }, [open]);
-
-  const slide = (dir: -1 | 1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({left: dir * 230, behavior: 'smooth'});
-  };
-
   return (
     <Popover
       label="Choose a theme"
       isOpen={open}
       onOpenChange={setOpen}
       placement="below"
-      alignment="end"
-      width={360}
+      alignment="center"
+      width={540}
       padding={3}
       closeButtonLabel="Close theme list"
       content={
@@ -40,7 +26,7 @@ export default function ThemePicker({vibe, mode, onPick}: {vibe: VibeId; mode: '
           <Text weight="semibold">Theme</Text>
           <Text color="secondary" size="sm">Changes the colours, fonts and feel of the whole portfolio.</Text>
           <div className="vp-slider-wrap">
-            <div ref={trackRef} className="vp-list" role="radiogroup" aria-label="Theme">
+            <div className="vp-list" role="radiogroup" aria-label="Theme">
               {VIBES.map((v, idx) => {
                 const p = mode === 'dark' ? v.dark : v.light;
                 const on = v.id === vibe;
@@ -68,13 +54,6 @@ export default function ThemePicker({vibe, mode, onPick}: {vibe: VibeId; mode: '
                   </button>
                 );
               })}
-            </div>
-            <div className="vp-nav">
-              <Text color="secondary" size="sm">{VIBES.length} themes</Text>
-              <div className="vp-arrows">
-                <button type="button" className="vp-arrow" onClick={() => slide(-1)} aria-label="Scroll themes left">←</button>
-                <button type="button" className="vp-arrow" onClick={() => slide(1)} aria-label="Scroll themes right">→</button>
-              </div>
             </div>
           </div>
         </VStack>

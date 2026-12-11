@@ -19,7 +19,8 @@ const safeParse = (s) => { try { return s ? JSON.parse(s) : undefined; } catch {
 
 export async function nodeHandler(req, res) {
   try {
-    const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+    // X-Forwarded-For is only trustworthy behind Vercel; elsewhere a client could rotate it to dodge the login rate limit
+    const ip = String((process.env.VERCEL && req.headers['x-forwarded-for']) || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
     const body = await readBody(req);
     const out = await handle({method: req.method, url: req.originalUrl || req.url, headers: req.headers, body, ip});
     res.statusCode = out.status;

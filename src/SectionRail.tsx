@@ -23,6 +23,7 @@ export default function SectionRail({pathname}: {pathname: string}) {
       const els = [...document.querySelectorAll<HTMLElement>('[role=main] section[id], main section[id]')];
       const list = els.map((e) => ({id: e.id, label: SHORT[e.id] ?? e.querySelector('h2')?.textContent ?? e.id}));
       if (pathname === '/') list.unshift({id: 'top', label: 'Home'});
+      if (document.getElementById('the-end')) list.push({id: 'the-end', label: 'The End'}); // the footer, on the home page
       setItems(list);
     };
     const t = setTimeout(find, 400);

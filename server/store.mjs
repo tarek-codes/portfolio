@@ -97,6 +97,12 @@ function upstashStore(url, token) {
       d.updatedAt = new Date().toISOString();
       await write(d);
     },
+    /** counts one hit on a key, expiring after ttl seconds; shared by every serverless instance */
+    async hit(key, ttl) {
+      const r = await fetch(`${url}/pipeline`, {method: 'POST', headers, body: JSON.stringify([['INCR', `portfolio:hit:${key}`], ['EXPIRE', `portfolio:hit:${key}`, ttl, 'NX']])});
+      if (!r.ok) throw new Error(`Storage write failed (${r.status})`);
+      return Number((await r.json())[0].result) || 1;
+    },
     async putImage(id, dataUrl) {
       const r = await fetch(url, {method: 'POST', headers, body: JSON.stringify(['SET', `portfolio:img:${id}`, dataUrl])});
       if (!r.ok) throw new Error(`Storage write failed (${r.status})`);

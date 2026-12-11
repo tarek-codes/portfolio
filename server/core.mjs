@@ -15,7 +15,7 @@ import schema from '../shared/schema.json' with {type: 'json'};
 import {createStore} from './store.mjs';
 
 const COLLECTIONS = schema.collections;
-const TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
+const TOKEN_TTL_MS = 4 * 60 * 60 * 1000; // a stolen token dies fast; to cut off every session at once, change ADMIN_SESSION_SECRET
 const MAX_JSON_BYTES = 200 * 1024;
 const UA = 'portfolio-admin/1.0 (personal site)';
 
@@ -64,15 +64,22 @@ function checkToken(headers) {
   if (!(exp > Date.now())) throw new HttpError(401, 'Your session expired. Please sign in again.');
 }
 
-/* a small per-IP brake on password guessing */
+/* a per-IP brake on password guessing: 10 tries per 15 minutes. Counted in the shared store when there is one (Vercel runs many
+   instances, so an in-memory count alone could be dodged); otherwise in memory. */
 const attempts = new Map();
-function brake(ip) {
-  const now = Date.now();
-  const rec = attempts.get(ip);
-  if (!rec || rec.reset < now) { attempts.set(ip, {count: 0, reset: now + 15 * 60 * 1000}); return; }
-  if (rec.count >= 8) throw new HttpError(429, 'Too many attempts. Try again in a few minutes.');
+async function brake(ip) {
+  const s = getStore();
+  let n;
+  if (s.hit) n = await s.hit(`login:${ip}`, 900);
+  else {
+    const now = Date.now();
+    if (attempts.size > 5000) attempts.clear();
+    let rec = attempts.get(ip);
+    if (!rec || rec.reset < now) attempts.set(ip, (rec = {count: 0, reset: now + 15 * 60 * 1000}));
+    n = ++rec.count;
+  }
+  if (n > 10) throw new HttpError(429, 'Too many attempts. Try again in a few minutes.');
 }
-const fail = (ip) => { const r = attempts.get(ip); if (r) r.count++; };
 
 /* ---------------- unique visitors ---------------- */
 
@@ -528,14 +535,12 @@ export async function handle({method, url, headers = {}, body, ip = 'unknown'}) 
     }
 
     if (method === 'POST' && p === '/api/login') {
-      brake(ip);
+      await brake(ip);
       const pw = body && typeof body.password === 'string' ? body.password : '';
       if (!pw || pw.length > 200 || !verifyPassword(pw)) {
-        fail(ip);
         await new Promise((r) => setTimeout(r, 800)); // slows guessing down
         throw new HttpError(401, 'Wrong password.');
       }
-      attempts.delete(ip);
       return json(200, {token: signToken(), expiresInHours: TOKEN_TTL_MS / 3600000, storage: getStore().kind, tmdb: Boolean(process.env.TMDB_API_KEY)});
     }
 

@@ -30,7 +30,9 @@ export function applyCollection(name: string, value: unknown, notify = true) {
   if (Array.isArray(t)) t.splice(0, t.length, ...(value as unknown[]));
   else {
     const v = value as Record<string, unknown>;
-    for (const f of COLLECTIONS[name].fields) t[f.key] = v[f.key] ?? (f.type === 'strings' || f.type === 'list' ? [] : '');
+    // a field the saved copy never had (added to the site after the last save) keeps its built-in default
+    const d = defaults[name] as Record<string, unknown>;
+    for (const f of COLLECTIONS[name].fields) t[f.key] = v[f.key] ?? d[f.key] ?? (f.type === 'strings' || f.type === 'list' ? [] : '');
   }
   if (notify) bump();
 }

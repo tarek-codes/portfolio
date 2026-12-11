@@ -1,4 +1,5 @@
-import {Link as RouterLink, Navigate, useNavigate, useParams} from 'react-router-dom';
+import {Link as RouterLink, useNavigate, useParams} from 'react-router-dom';
+import {NotFound} from './ErrorPage';
 import {VStack} from '@astryxdesign/core/VStack';
 import {HStack} from '@astryxdesign/core/HStack';
 import {Text} from '@astryxdesign/core/Text';
@@ -16,7 +17,7 @@ export default function ProjectPage() {
   const {slug} = useParams();
   const navigate = useNavigate();
   const i = projects.findIndex((p) => p.slug === slug);
-  if (i < 0) return <Navigate to="/" replace />;
+  if (i < 0) return <NotFound />;
   const p = projects[i];
   const prev = projects[(i - 1 + projects.length) % projects.length];
   const next = projects[(i + 1) % projects.length];

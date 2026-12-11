@@ -3,7 +3,7 @@ import {DARK, LIGHT} from './palette';
 /** The colours of one theme in one mode. */
 export type Palette = {bg: string; surface: string; muted: string; border: string; ink: string; ink2: string; accent: string; onAccent: string};
 
-export type VibeId = 'classic' | 'terminal' | 'paper' | 'synthwave' | 'forest' | 'lava' | 'freeze' | 'win95';
+export type VibeId = 'classic' | 'terminal' | 'paper' | 'synthwave' | 'forest' | 'lava' | 'freeze' | 'win95' | 'glass';
 
 export type Vibe = {
   id: VibeId;
@@ -96,6 +96,16 @@ export const VIBES: Vibe[] = [
     dark: {bg: '#002b2b', surface: '#3b3b3b', muted: '#2c2c2c', border: '#8a8a8a', ink: '#f2f2f2', ink2: '#d4d4d4', accent: '#1084d0', onAccent: '#ffffff'},
     fonts: {heading: "Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif", body: "Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif"},
     radius: {element: '0px', container: '0px', inner: '0px'},
+  },
+  {
+    id: 'glass',
+    name: 'Glass',
+    blurb: 'Apple-style liquid glass: frosted translucent panels over a soft colour glow.',
+    light: {bg: '#e8edfa', surface: '#ffffff', muted: '#eef2fc', border: '#cfd8ee', ink: '#0b1020', ink2: '#4a5578', accent: '#0a84ff', onAccent: '#ffffff'},
+    dark: {bg: '#080a16', surface: '#171a2e', muted: '#1e2240', border: '#363c66', ink: '#f5f6ff', ink2: '#a8aed3', accent: '#64a8ff', onAccent: '#06122b'},
+    fonts: {heading: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', system-ui, sans-serif", body: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', system-ui, sans-serif"},
+    radius: {element: '14px', container: '26px', inner: '14px'},
+    loadFonts: () => import('@fontsource-variable/inter'),
   },
 ];
 

@@ -11,6 +11,7 @@ import {writing, profile, type Post} from '../content';
 import {Section} from '../ui';
 import {InterestShell, PageReady} from './shell';
 import {useContext} from 'react';
+import {ErrorPage} from './ErrorPage';
 
 /* ---------------- helpers ---------------- */
 
@@ -132,15 +133,7 @@ export function WritingPostPage() {
     return () => { document.title = before; };
   }, [found]);
 
-  if (!found) {
-    return (
-      <VStack gap={4} paddingBlock={4}>
-        <RouterLink to="/interests/writing" style={{color: 'inherit'}}><Text color="secondary">← Writing</Text></RouterLink>
-        <Heading level={1} type="display-3">That piece is not here</Heading>
-        <Text color="secondary">It may have moved or been taken down.</Text>
-      </VStack>
-    );
-  }
+  if (!found) return <ErrorPage code="404" title="That piece is not here" message="It may have moved or been taken down." />;
   const {post} = found;
   return (
     <article style={{maxWidth: 700, marginInline: 'auto', width: '100%'}}>

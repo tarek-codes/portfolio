@@ -54,6 +54,7 @@ export const TONES: Record<string, [string, string, string, string]> = {
   games: ['#d9f99d', '#365314', '#365314', '#d9f99d'],
   learning: ['#f5d0fe', '#701a75', '#701a75', '#f5d0fe'],
   devices: ['#e9d5ff', '#581c87', '#581c87', '#e9d5ff'],
+  'the-end': ['#fde68a', '#78350f', '#78350f', '#fde68a'],
 };
 export const FALLBACK: [string, string, string, string] = ['#e5e7eb', '#111827', '#374151', '#f3f4f6'];
 

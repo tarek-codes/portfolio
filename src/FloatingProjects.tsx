@@ -110,7 +110,6 @@ function OrbitToGrid({projects}: {projects: Project[]}) {
   const isDesktop = useMediaQuery('(min-width: 901px)');
 
   const [page, setPage] = useState(0);
-  const [inGridMode, setInGridMode] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   // Mutable animation state (no 60fps React re-renders)
@@ -123,6 +122,18 @@ function OrbitToGrid({projects}: {projects: Project[]}) {
   const inGridRef = useRef(false);
 
   pageRef.current = page;
+
+  // Cards on other pages are inert once the grid has formed. Done on the DOM, not React state, so crossing the threshold never re-renders (and hitches) mid-morph.
+  const applyGridState = () => {
+    const pStart = pageRef.current * PAGE_SIZE;
+    cardRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const hidden = inGridRef.current && !(i >= pStart && i < pStart + PAGE_SIZE);
+      el.style.pointerEvents = hidden ? 'none' : 'auto';
+      if (hidden) { el.setAttribute('aria-hidden', 'true'); el.setAttribute('inert', ''); } else { el.removeAttribute('aria-hidden'); el.removeAttribute('inert'); }
+    });
+  };
+  useEffect(applyGridState, [page]);
 
   useEffect(() => {
     const updateScroll = () => {
@@ -169,7 +180,7 @@ function OrbitToGrid({projects}: {projects: Project[]}) {
     const gridFlag = currentTRef.current > 0.65;
     if (gridFlag !== inGridRef.current) {
       inGridRef.current = gridFlag;
-      setInGridMode(gridFlag);
+      applyGridState();
     }
 
     // Advance orbit angle only when visible, in view, not hovered, and not settled in grid
@@ -231,6 +242,7 @@ function OrbitToGrid({projects}: {projects: Project[]}) {
 
       cardEl.style.zIndex = String(zIndex);
       cardEl.style.opacity = pageOpacity.toFixed(3);
+      cardEl.style.visibility = pageOpacity < 0.01 ? 'hidden' : 'visible';
       cardEl.style.filter = 'none';
       cardEl.style.transform = `perspective(1000px) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0px) rotateX(${tiltX.toFixed(1)}deg) rotateY(${tiltY.toFixed(1)}deg) rotateZ(${tiltZ.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
     }
@@ -330,20 +342,15 @@ function OrbitToGrid({projects}: {projects: Project[]}) {
 
           <div style={{position: 'absolute', inset: 0}}>
             {projects.map((p, i) => {
-              const onCurrentPage = i >= pageStart && i < pageEnd;
-              const hiddenInGrid = !onCurrentPage && inGridMode;
               return (
                 <div
                   key={p.slug}
                   ref={(el) => { cardRefs.current[i] = el; }}
                   className="orbit-card-wrap"
-                  aria-hidden={hiddenInGrid || undefined}
-                  {...(hiddenInGrid ? ({inert: true} as object) : {})}
-                  style={{pointerEvents: hiddenInGrid ? 'none' : 'auto'}}
-                  onMouseEnter={canHover && !hiddenInGrid ? () => { hoveredRef.current = i; setHoveredIdx(i); } : undefined}
+                  onMouseEnter={canHover ? () => { hoveredRef.current = i; setHoveredIdx(i); } : undefined}
                   onMouseLeave={canHover ? () => { if (hoveredRef.current === i) { hoveredRef.current = null; setHoveredIdx(null); } } : undefined}
                   onFocusCapture={(e) => {
-                    if (!hiddenInGrid && (e.target as HTMLElement).matches(':focus-visible')) {
+                    if ((e.target as HTMLElement).matches(':focus-visible')) {
                       hoveredRef.current = i;
                       setHoveredIdx(i);
                     }

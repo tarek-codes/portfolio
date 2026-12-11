@@ -14,7 +14,7 @@ export default function Footer() {
   const [visitors, setVisitors] = useState<number | null>(null);
   useEffect(() => { void visitorCount().then(setVisitors); }, []);
   return (
-    <footer className="tfoot" data-footer>
+    <footer id="the-end" className="tfoot" data-footer>
       <FooterGrowth />
       <div className="tf-wrap">
         <div className="tf-cta" data-foot-in>

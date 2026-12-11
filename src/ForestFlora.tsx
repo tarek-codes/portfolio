@@ -124,15 +124,11 @@ function stadium(w: number, h: number, pad: number, startFrac: number, sweep: nu
   return pts;
 }
 
-/** a vine wrapped all the way round a section title's pill, close against its edge, with a short sprig reaching out to the right */
+/** a vine wrapped all the way round a section title's pill, close against its edge */
 function titleScene(w: number, h: number, seed: number): Scene {
   const rnd = mulberry(seed), s: Scene = {stems: [], leaves: [], blades: []};
   const away = (x: number, y: number) => Math.atan2(y - h / 2, x - clamp(x, h / 2, w - h / 2)) * DEG; // straight out from the pill
   vine(s, rnd, stadium(w, h, 1.5, 0.62, 1.04, (i) => 1.4 * Math.sin(i * 0.5)), 0, 0.6, {every: 5, size: 15, tendrils: true, w: 1.8, out: away});
-  const sprig: Pt[] = [];
-  for (let i = 0; i <= 18; i++) { const t = i / 18; sprig.push([w + 3 + t * 64, h / 2 - 1 - t * 9 + Math.sin(t * 6) * 5]); }
-  vine(s, rnd, sprig, 0.45, 0.22, {every: 5, size: 13, out: () => -75});
-  s.stems.push({d: pathOf(curl(sprig[18][0], sprig[18][1], -8, 11, -1)), at: 0.66, span: 0.08, w: 1.1, thin: true});
   return s;
 }
 

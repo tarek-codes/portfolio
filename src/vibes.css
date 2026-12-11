@@ -27,12 +27,13 @@ html[data-vibe]:not([data-vibe="classic"]) .nav-sec a:hover, html[data-vibe]:not
 html[data-vibe]:not([data-vibe="classic"]) .nav-sec button:hover, html[data-vibe]:not([data-vibe="classic"]) .nav-sec button:focus-visible {
   background: color-mix(in srgb, var(--accent) 13%, transparent) !important; color: var(--fg) !important;
 }
+/* the section rail on the right edge follows the theme's accent instead of the per-section pastels */
+html[data-vibe]:not([data-vibe="classic"]) .rail a { --pill-bg: var(--accent) !important; --pill-fg: var(--on-accent) !important; }
+html[data-vibe="terminal"] .rail-label { font-family: var(--font-family-code); font-size: 0.78rem; letter-spacing: 0; }
 html[data-vibe]:not([data-vibe="classic"]) .skill { --cc: var(--accent); color: var(--fg); }
 html[data-vibe]:not([data-vibe="classic"]) .about-photo, html[data-vibe]:not([data-vibe="classic"]) .inst-thumb { border-color: var(--line); }
 html[data-vibe]:not([data-vibe="classic"]) a { text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent); text-underline-offset: 3px; }
 
-/* the section rail on the right edge follows the theme's accent instead of the per-section pastels */
-html[data-vibe]:not([data-vibe="classic"]) .rail a { --pill-bg: var(--accent) !important; --pill-fg: var(--on-accent) !important; }
 
 /* cards sit one step above the page: a lighter surface, a hairline border and a soft shadow */
 html[data-vibe]:not([data-vibe="classic"]) .astryx-card {
@@ -53,7 +54,6 @@ html[data-vibe="terminal"] .hero-name { font-weight: 600; letter-spacing: -0.03e
 html[data-vibe="terminal"] .astryx-heading { letter-spacing: -0.025em; }
 /* labels, dates, tags and the top bar read as code */
 html[data-vibe="terminal"] .astryx-badge, html[data-vibe="terminal"] .skill, html[data-vibe="terminal"] .nav-sec a, html[data-vibe="terminal"] .nav-sec button,
-html[data-vibe="terminal"] .rail-label { font-family: var(--font-family-code); font-size: 0.78rem; letter-spacing: 0; }
 html[data-vibe="terminal"] .astryx-badge { filter: grayscale(1) contrast(1.05); border: 1px solid var(--line); }
 html[data-vibe="terminal"] .brand { filter: saturate(0.75); }
 html[data-vibe="terminal"] .about-photo { border-radius: 10px; }
@@ -64,7 +64,7 @@ html[data-vibe="terminal"] .skill { border-radius: 6px; }
 /* =====================================================================================
    PAPER: an editorial look. Serif type, warm paper, ink-coloured links, no decoration.
    ===================================================================================== */
-html[data-vibe="paper"] .hero-name { font-style: italic; font-weight: 380; letter-spacing: -0.03em; font-optical-sizing: auto; }
+html[data-vibe="paper"] .hero-name { font-style: normal; font-weight: 380; letter-spacing: -0.03em; font-optical-sizing: auto; }
 html[data-vibe="paper"] .astryx-heading { font-weight: 500; font-optical-sizing: auto; }
 html[data-vibe="paper"] .sec-pill h2 { font-weight: 500; letter-spacing: -0.01em; }
 html[data-vibe="paper"] .astryx-text { line-height: 1.7; font-feature-settings: 'kern', 'liga', 'onum'; }
@@ -352,51 +352,72 @@ html[data-vibe="win95"][data-theme="dark"] {
   --w-ink: #f2f2f2;
 }
 
-/* ---- the window: title bar, frame, and room for the taskbar below ---- */
+/* ---- one window on the teal desktop: the desktop shows round it, the title bar stays fixed at the top, the taskbar sits below ---- */
+html[data-vibe="win95"] { --w-mx: 0px; --w-top: -3px; --w-page: #008080; --w-pink: #fff; }
 html[data-vibe="win95"] [role="main"] {
-  padding-bottom: 64px !important;
+  min-height: 100vh;
+  margin-inline: var(--w-mx);
+  padding: calc(var(--w-top) + 61px) 0 24px !important;
+  background: var(--w-page);
+  color: var(--w-pink, #fff);
 }
 html[data-vibe="win95"] [role="main"] > .astryx-stack {
-  position: relative;
-  box-sizing: content-box;
-  width: calc(100% - 56px) !important;
-  padding: 44px 28px 32px;
-  background: var(--w-face);
-  color: var(--w-ink);
-  border: 0;
-  box-shadow: inset -1px -1px var(--w-lo), inset 1px 1px var(--w-hi), inset -2px -2px var(--w-mid), inset 2px 2px var(--w-hi2), 4px 4px 0 rgba(0, 0, 0, 0.35);
-}
-html[data-vibe="win95"] [role="main"] > .astryx-stack::before {
-  content: "Tarek Alam Bhuiyan - Portfolio";
-  position: absolute;
-  left: 3px;
-  right: 3px;
-  top: 3px;
-  height: 20px;
-  padding-left: 8px;
   box-sizing: border-box;
+  width: 100% !important;
+  padding-inline: 28px;
+}
+/* the window frame, drawn over the edges of the screen */
+html[data-vibe="win95"]::before {
+  content: "";
+  position: fixed;
+  inset: var(--w-top) var(--w-mx) 36px var(--w-mx);
+  z-index: 55;
+  pointer-events: none;
+  box-shadow: inset -1px -1px var(--w-lo), inset 1px 1px var(--w-hi), inset -2px -2px var(--w-mid), inset 2px 2px var(--w-hi2);
+}
+.w95-top { display: none; }
+html[data-vibe="win95"] .w95-top {
+  display: block;
+  position: fixed;
+  top: calc(var(--w-top) + 3px);
+  left: calc(var(--w-mx) + 3px);
+  right: calc(var(--w-mx) + 3px);
+  z-index: 56;
+  user-select: none;
+}
+html[data-vibe="win95"] .w95-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  padding: 0 4px 0 8px;
   background: var(--w-title);
   color: #ffffff;
-  font: bold 13px/20px Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif;
-  letter-spacing: 0.2px;
-  pointer-events: none;
+  font: bold 15px/30px Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif;
 }
-html[data-vibe="win95"] [role="main"] > .astryx-stack::after {
-  content: "_  \25A1  \D7";
-  position: absolute;
-  right: 6px;
-  top: 5px;
-  width: 52px;
-  height: 16px;
-  box-sizing: border-box;
+html[data-vibe="win95"] .w95-title-ico { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; background: #008080; box-shadow: inset 1px 1px #fff, inset -1px -1px #004040; }
+html[data-vibe="win95"] .w95-btns { display: flex; gap: 2px; }
+html[data-vibe="win95"] .w95-btns b {
+  width: 24px;
+  height: 22px;
   background: var(--w-face);
   color: var(--w-ink);
-  box-shadow: inset -1px -1px var(--w-lo), inset 1px 1px var(--w-hi), inset -2px -2px var(--w-mid), inset 2px 2px var(--w-hi2);
-  font: bold 11px/16px Tahoma, Verdana, sans-serif;
+  font: bold 14px/22px Tahoma, Verdana, sans-serif;
   text-align: center;
-  white-space: pre;
-  pointer-events: none;
+  box-shadow: inset -1px -1px var(--w-lo), inset 1px 1px var(--w-hi), inset -2px -2px var(--w-mid), inset 2px 2px var(--w-hi2);
 }
+html[data-vibe="win95"] .w95-menu {
+  display: flex;
+  gap: 2px;
+  height: 22px;
+  padding: 0 2px;
+  background: var(--w-face);
+  box-shadow: inset 0 -1px var(--w-mid), 0 1px var(--w-hi);
+  color: var(--w-ink);
+  font: 13px/22px Tahoma, 'MS Sans Serif', Verdana, Geneva, sans-serif;
+}
+html[data-vibe="win95"] .w95-menu span { padding: 0 8px; }
+html[data-vibe="win95"] .w95-menu u { text-decoration: underline; }
 
 /* text and headings: plain system look, no gradients */
 html[data-vibe="win95"] [role="main"] h1,
@@ -572,19 +593,19 @@ html[data-vibe="win95"] .w95-tray {
   box-shadow: inset 1px 1px var(--w-mid), inset -1px -1px var(--w-hi);
 }
 
-/* narrow screens: a slimmer window frame */
+/* narrow screens: tighter side padding */
 @media (max-width: 700px) {
-  html[data-vibe="win95"] [role="main"] > .astryx-stack { width: calc(100% - 20px) !important; padding: 40px 12px 24px; }
+  html[data-vibe="win95"] [role="main"] > .astryx-stack { padding-inline: 12px; }
 }
 
 /* Windows 95: nothing is round, and the footer sits on the desktop as plain white text with raised buttons */
 html[data-vibe="win95"] [role="main"] img,
 html[data-vibe="win95"] [role="main"] [style*="border-radius"] { border-radius: 0 !important; }
 html[data-vibe="win95"] .tf-word { display: none; }
-html[data-vibe="win95"] .tfoot,
+html[data-vibe="win95"] .tfoot { margin: 0 var(--w-mx); background: var(--w-page); color: #fff; padding-bottom: 52px; }
 html[data-vibe="win95"] .tfoot h2,
 html[data-vibe="win95"] .tfoot p,
-html[data-vibe="win95"] .tfoot .tf-hl { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; background: none !important; text-shadow: 1px 1px 0 #000; }
+html[data-vibe="win95"] .tfoot .tf-hl { color: var(--w-ink) !important; -webkit-text-fill-color: var(--w-ink) !important; background: none !important; }
 html[data-vibe="win95"] .tf-go,
 html[data-vibe="win95"] .tf-ghost {
   border: 0 !important;
@@ -594,3 +615,273 @@ html[data-vibe="win95"] .tf-ghost {
   text-shadow: none;
   box-shadow: inset -1px -1px var(--w-lo), inset 1px 1px var(--w-hi), inset -2px -2px var(--w-mid), inset 2px 2px var(--w-hi2) !important;
 }
+
+/* =====================================================================================
+   GLASS: Apple-style liquid glass. A soft drifting colour glow sits behind frosted,
+   translucent panels with a bright rim, big radii and capsule buttons.
+   ===================================================================================== */
+html[data-vibe="glass"] {
+  --gl-fill: rgba(255, 255, 255, 0.5);
+  --gl-fill2: rgba(255, 255, 255, 0.32);
+  --gl-rim: rgba(255, 255, 255, 0.75);
+  --gl-edge: rgba(255, 255, 255, 0.35);
+  --gl-shadow: 0 10px 40px rgba(40, 60, 120, 0.16), 0 2px 8px rgba(40, 60, 120, 0.08);
+  background: #e6eaf1;
+}
+html[data-vibe="glass"][data-theme="dark"] {
+  --gl-fill: rgba(255, 255, 255, 0.075);
+  --gl-fill2: rgba(255, 255, 255, 0.05);
+  --gl-rim: rgba(255, 255, 255, 0.28);
+  --gl-edge: rgba(255, 255, 255, 0.08);
+  --gl-shadow: 0 14px 50px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.3);
+  background: #0d0f15;
+}
+/* the backdrop is a plain, calm pane: no gradient, no texture */
+/* frosted panels */
+html[data-vibe="glass"] .astryx-card,
+html[data-vibe="glass"] .orbit-card-shell,
+html[data-vibe="glass"] .astryx-dialog,
+html[data-vibe="glass"] .inst-hero {
+  background: var(--gl-fill) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.8);
+  backdrop-filter: blur(26px) saturate(1.8);
+  border: 1px solid var(--gl-edge) !important;
+  border-top-color: var(--gl-rim) !important;
+  border-left-color: var(--gl-rim) !important;
+  box-shadow: var(--gl-shadow), inset 0 1px 0 var(--gl-rim) !important;
+}
+
+/* capsule controls: nav, chips, buttons */
+html[data-vibe="glass"] .nav-sec a,
+html[data-vibe="glass"] .nav-sec button,
+html[data-vibe="glass"] .brand a,
+html[data-vibe="glass"] .brand button,
+html[data-vibe="glass"] .skill,
+html[data-vibe="glass"] .astryx-badge,
+html[data-vibe="glass"] .astryx-token {
+  border-radius: 999px !important;
+  background-color: var(--gl-fill2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.7);
+  backdrop-filter: blur(18px) saturate(1.7);
+  border: 1px solid var(--gl-edge);
+  border-top-color: var(--gl-rim);
+  box-shadow: inset 0 1px 0 var(--gl-rim), 0 4px 14px rgba(40, 60, 120, 0.1);
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.25s, box-shadow 0.25s;
+}
+html[data-vibe="glass"] .nav-sec a:hover,
+html[data-vibe="glass"] .nav-sec button:hover,
+html[data-vibe="glass"] .skill:hover { background-color: var(--gl-fill); }
+html[data-vibe="glass"] .astryx-button { border-radius: 999px !important; }
+html[data-vibe="glass"] .astryx-button:active { transform: scale(0.97); }
+
+/* section headings: a glass capsule */
+html[data-vibe="glass"] .sec-pill {
+  padding: 6px 16px 6px 12px;
+  border-radius: 999px !important;
+  background: var(--gl-fill) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.7);
+  backdrop-filter: blur(20px) saturate(1.7);
+  border: 1px solid var(--gl-edge);
+  border-top-color: var(--gl-rim);
+  box-shadow: inset 0 1px 0 var(--gl-rim), 0 6px 20px rgba(40, 60, 120, 0.12);
+}
+
+html[data-vibe="glass"] .hero-name { font-weight: 700; letter-spacing: -0.035em; }
+html[data-vibe="glass"] .astryx-divider { background: var(--gl-edge) !important; }
+html[data-vibe="glass"] .about-photo,
+html[data-vibe="glass"] .inst-thumb { border-radius: 22px !important; box-shadow: var(--gl-shadow); }
+html[data-vibe="glass"] .tf-go,
+html[data-vibe="glass"] .tf-ghost { border-radius: 999px !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+html[data-vibe="glass"] ::selection { background: rgba(10, 132, 255, 0.35); }
+
+/* ---- liquid: crisp glass edges and a smooth specular highlight that follows the pointer ---- */
+html[data-vibe="glass"] .astryx-card,
+html[data-vibe="glass"] .orbit-card-shell,
+html[data-vibe="glass"] .nav-sec a,
+html[data-vibe="glass"] .nav-sec button,
+html[data-vibe="glass"] .skill,
+html[data-vibe="glass"] .astryx-badge,
+html[data-vibe="glass"] .astryx-token,
+html[data-vibe="glass"] .sec-pill {
+  position: relative;
+  box-shadow: var(--gl-shadow), inset 0 1px 0 var(--gl-rim), inset 0 -1px 0 var(--gl-edge) !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s, box-shadow 0.35s;
+}
+/* the highlight is its own layer: a soft sheen under the pointer plus a thin bright edge-light that fades in */
+html[data-vibe="glass"] .astryx-card::after,
+html[data-vibe="glass"] .orbit-card-shell::after,
+html[data-vibe="glass"] .nav-sec a::after,
+html[data-vibe="glass"] .nav-sec button::after,
+html[data-vibe="glass"] .skill::after,
+html[data-vibe="glass"] .astryx-badge::after,
+html[data-vibe="glass"] .astryx-token::after,
+html[data-vibe="glass"] .sec-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(circle 120px at var(--lx, 50%) var(--ly, 50%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.1) 55%, transparent 72%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+html[data-vibe="glass"][data-theme="dark"] .astryx-card::after,
+html[data-vibe="glass"][data-theme="dark"] .orbit-card-shell::after,
+html[data-vibe="glass"][data-theme="dark"] .nav-sec a::after,
+html[data-vibe="glass"][data-theme="dark"] .nav-sec button::after,
+html[data-vibe="glass"][data-theme="dark"] .skill::after,
+html[data-vibe="glass"][data-theme="dark"] .astryx-badge::after,
+html[data-vibe="glass"][data-theme="dark"] .astryx-token::after,
+html[data-vibe="glass"][data-theme="dark"] .sec-pill::after {
+  background: radial-gradient(circle 120px at var(--lx, 50%) var(--ly, 50%), rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.04) 55%, transparent 72%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+html[data-vibe="glass"] .astryx-card:hover::after,
+html[data-vibe="glass"] .orbit-card-shell:hover::after,
+html[data-vibe="glass"] .nav-sec a:hover::after,
+html[data-vibe="glass"] .nav-sec button:hover::after,
+html[data-vibe="glass"] .skill:hover::after,
+html[data-vibe="glass"] .astryx-badge:hover::after,
+html[data-vibe="glass"] .astryx-token:hover::after,
+html[data-vibe="glass"] .sec-pill:hover::after { opacity: 1; }
+html[data-vibe="glass"] .nav-sec a:hover,
+html[data-vibe="glass"] .nav-sec button:hover,
+html[data-vibe="glass"] .skill:hover,
+html[data-vibe="glass"] .astryx-badge:hover,
+html[data-vibe="glass"] .astryx-token:hover,
+html[data-vibe="glass"] .sec-pill:hover { transform: scale(1.04); }
+html[data-vibe="glass"] .astryx-card:hover { transform: scale(1.008); }
+
+/* Freeze: on hover, frost creeps in from the edges of the card or chip and the glass turns icy and cloudier */
+html[data-vibe="freeze"] .astryx-card,
+html[data-vibe="freeze"] .orbit-card-shell,
+html[data-vibe="freeze"] .skill,
+html[data-vibe="freeze"] .astryx-badge,
+html[data-vibe="freeze"] .nav-sec a,
+html[data-vibe="freeze"] .nav-sec button {
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.6s ease, border-color 0.6s ease, backdrop-filter 0.6s ease, -webkit-backdrop-filter 0.6s ease;
+}
+html[data-vibe="freeze"] .astryx-card::after,
+html[data-vibe="freeze"] .orbit-card-shell::after,
+html[data-vibe="freeze"] .skill::after,
+html[data-vibe="freeze"] .astryx-badge::after,
+html[data-vibe="freeze"] .nav-sec a::after,
+html[data-vibe="freeze"] .nav-sec button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  background:
+    radial-gradient(120% 120% at 50% 50%, transparent 52%, rgba(255, 255, 255, 0.85) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .86  0 0 0 0 .95  0 0 0 0 1  0 0 0 1.6 -.55'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  -webkit-mask-image: radial-gradient(110% 110% at 50% 50%, transparent 38%, #000 100%);
+  mask-image: radial-gradient(110% 110% at 50% 50%, transparent 38%, #000 100%);
+}
+html[data-vibe="freeze"] .astryx-card:hover::after,
+html[data-vibe="freeze"] .orbit-card-shell:hover::after,
+html[data-vibe="freeze"] .orbit-card-wrap.is-hovered .orbit-card-shell::after,
+html[data-vibe="freeze"] .skill:hover::after,
+html[data-vibe="freeze"] .astryx-badge:hover::after,
+html[data-vibe="freeze"] .nav-sec a:hover::after,
+html[data-vibe="freeze"] .nav-sec button:hover::after { opacity: 1; transform: scale(1); }
+html[data-vibe="freeze"] .astryx-card:hover,
+html[data-vibe="freeze"] .orbit-card-shell:hover,
+html[data-vibe="freeze"] .skill:hover,
+html[data-vibe="freeze"] .nav-sec a:hover,
+html[data-vibe="freeze"] .nav-sec button:hover {
+  backdrop-filter: blur(22px) saturate(170%) brightness(1.06);
+  -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(1.06);
+  border-color: color-mix(in srgb, #ffffff 70%, var(--accent)) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.55) inset,
+    0 0 34px rgba(190, 232, 255, 0.45) inset,
+    0 14px 40px color-mix(in srgb, var(--accent) 28%, transparent) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-vibe="freeze"] .astryx-card::after, html[data-vibe="freeze"] .orbit-card-shell::after, html[data-vibe="freeze"] .skill::after,
+  html[data-vibe="freeze"] .astryx-badge::after, html[data-vibe="freeze"] .nav-sec a::after, html[data-vibe="freeze"] .nav-sec button::after { transition: opacity 0.2s; transform: none; }
+}
+
+/* ---- Windows 95 as an OS: desktop icons, Start menu, dialogs, shut down screen, minimised window ---- */
+html[data-vibe="win95"] body, html[data-vibe="win95"] { cursor: default; }
+html.w95-min[data-vibe="win95"] [role="main"],
+html.w95-min[data-vibe="win95"] .tfoot,
+html.w95-min[data-vibe="win95"] .w95-top,
+html.w95-min[data-vibe="win95"] .rail,
+html.w95-min[data-vibe="win95"]::before,
+html.w95-min[data-vibe="win95"] { overflow: hidden; }
+.w95-desktop, .w95-dim, .w95-sm, .w95-off { display: none; }
+html[data-vibe="win95"] .w95-desktop { display: none; }
+html.w95-min[data-vibe="win95"] .w95-desktop {
+  display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 14px;
+  position: fixed; inset: 0 0 36px 0; padding: 14px; z-index: 40;
+}
+html[data-vibe="win95"] .w95-icon {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; width: 84px; padding: 4px 2px; border: 0; background: none; color: #fff; font: 12px Tahoma, Verdana, sans-serif; text-align: center; cursor: default;
+}
+html[data-vibe="win95"] .w95-icon span { padding: 1px 3px; text-shadow: 1px 1px 0 #000; }
+html[data-vibe="win95"] .w95-icon.is-sel span { background: #000080; outline: 1px dotted #fff; text-shadow: none; }
+html[data-vibe="win95"] .w95-icon.is-sel svg { filter: brightness(0.6) sepia(1) hue-rotate(190deg) saturate(4); }
+html[data-vibe="win95"] .w95-btns b { cursor: default; }
+html[data-vibe="win95"] .w95-btns b:active { box-shadow: inset 1px 1px var(--w-lo), inset -1px -1px var(--w-hi), inset 2px 2px var(--w-mid); }
+html[data-vibe="win95"] .w95-top { pointer-events: auto; }
+html[data-vibe="win95"] .w95-top .w95-menu { pointer-events: none; }
+
+/* Start button pressed, taskbar window button pressed */
+html[data-vibe="win95"] .w95-start.is-down, html[data-vibe="win95"] .w95-task.is-down { box-shadow: inset 1px 1px var(--w-lo), inset -1px -1px var(--w-hi), inset 2px 2px var(--w-mid); font-weight: 700; }
+html[data-vibe="win95"] button.w95-task { border: 0; background: var(--w-face); color: var(--w-ink); box-shadow: inset -1px -1px var(--w-lo), inset 1px 1px var(--w-hi), inset -2px -2px var(--w-mid), inset 2px 2px var(--w-hi2); cursor: default; }
+html[data-vibe="win95"] button.w95-task.is-down { background: conic-gradient(var(--w-face) 25%, var(--w-hi2) 0 50%, var(--w-face) 0 75%, var(--w-hi2) 0) 0 0 / 2px 2px; }
+html[data-vibe="win95"] .w95-tray { gap: 8px; }
+
+/* Start menu */
+html[data-vibe="win95"] .w95-sm {
+  display: flex; position: fixed; left: 2px; bottom: 36px; z-index: 70; min-width: 220px;
+  background: var(--w-face); color: var(--w-ink); font: 14px Tahoma, 'MS Sans Serif', Verdana, sans-serif;
+  box-shadow: inset -1px -1px var(--w-lo), inset 1px 1px var(--w-hi), inset -2px -2px var(--w-mid), inset 2px 2px var(--w-hi2), 3px 3px 0 rgba(0,0,0,.35);
+  padding: 3px;
+}
+html[data-vibe="win95"] .w95-sm-side { width: 26px; background: linear-gradient(0deg, #000080, #1084d0); position: relative; flex: none; }
+html[data-vibe="win95"] .w95-sm-side span { position: absolute; left: 3px; bottom: 8px; writing-mode: vertical-rl; transform: rotate(180deg); color: #fff; font: 20px Tahoma, Verdana, sans-serif; letter-spacing: 1px; white-space: nowrap; }
+html[data-vibe="win95"] .w95-sm-side b { font-weight: 700; margin-left: 4px; }
+html[data-vibe="win95"] .w95-sm ul { list-style: none; margin: 0; padding: 0; flex: 1; }
+html[data-vibe="win95"] .w95-sm li { position: relative; }
+html[data-vibe="win95"] .w95-sm li > button, html[data-vibe="win95"] .w95-sm li > span {
+  display: block; width: 100%; text-align: left; padding: 8px 28px 8px 14px; border: 0; background: none; color: inherit; font: inherit; cursor: default; box-shadow: none !important; border-radius: 0 !important;
+}
+html[data-vibe="win95"] .w95-sm li:hover > button, html[data-vibe="win95"] .w95-sm li:hover > span, html[data-vibe="win95"] .w95-sm li > button:focus-visible { background: #000080; color: #fff; }
+html[data-vibe="win95"] .w95-sm li.has-sub > span::after { content: "\25B6"; float: right; font-size: 9px; margin-top: 3px; }
+html[data-vibe="win95"] .w95-hr { height: 2px; margin: 3px 2px; box-shadow: inset 0 1px var(--w-mid), inset 0 -1px var(--w-hi); }
+html[data-vibe="win95"] .w95-sub {
+  display: none; position: absolute; left: 100%; bottom: -3px; min-width: 190px; background: var(--w-face); padding: 3px;
+  box-shadow: inset -1px -1px var(--w-lo), inset 1px 1px var(--w-hi), inset -2px -2px var(--w-mid), inset 2px 2px var(--w-hi2), 3px 3px 0 rgba(0,0,0,.35);
+}
+html[data-vibe="win95"] .w95-sm li.has-sub:hover > .w95-sub, html[data-vibe="win95"] .w95-sm li.has-sub:focus-within > .w95-sub { display: block; }
+
+/* dialog + shut down screen */
+html[data-vibe="win95"] .w95-dim { display: flex; position: fixed; inset: 0 0 36px 0; z-index: 80; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.25); }
+html[data-vibe="win95"] .w95-dialog {
+  width: min(92vw, 380px); background: var(--w-face); color: var(--w-ink); padding: 3px; font: 13px Tahoma, Verdana, sans-serif;
+  box-shadow: inset -1px -1px var(--w-lo), inset 1px 1px var(--w-hi), inset -2px -2px var(--w-mid), inset 2px 2px var(--w-hi2), 4px 4px 0 rgba(0,0,0,.4);
+}
+html[data-vibe="win95"] .w95-dbody { display: flex; gap: 14px; padding: 18px 14px 14px; align-items: flex-start; }
+html[data-vibe="win95"] .w95-dbody p { margin: 4px 0 16px; }
+html[data-vibe="win95"] .w95-dbtns { display: flex; gap: 8px; justify-content: center; }
+html[data-vibe="win95"] .w95-dbtns button {
+  min-width: 76px; height: 26px; border: 0; background: var(--w-face); color: var(--w-ink); font: inherit; cursor: default;
+  box-shadow: inset -1px -1px var(--w-lo), inset 1px 1px var(--w-hi), inset -2px -2px var(--w-mid), inset 2px 2px var(--w-hi2);
+}
+html[data-vibe="win95"] .w95-dbtns button:active { box-shadow: inset 1px 1px var(--w-lo), inset -1px -1px var(--w-hi), inset 2px 2px var(--w-mid); }
+html[data-vibe="win95"] .w95-off { display: flex; position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; background: #000; color: #ff9d2e; font: 22px/1.5 'Courier New', monospace; text-align: center; cursor: pointer; }
+html[data-vibe="win95"] .w95-off small { margin-top: 28px; font-size: 13px; opacity: .6; }
+html[data-vibe="win95"] .w95-off p { margin: 0; color: #ff9d2e; }
+html[data-vibe="win95"] .w95-sub button.is-on::before { content: "\2022"; position: absolute; left: 6px; }
+html[data-vibe="win95"] .w95-dbody a { color: #0000ee; }
+html[data-vibe="win95"][data-theme="dark"] { --w-page: #003d3d; }
+html[data-vibe="win95"] [role="main"] { padding-top: 20px !important; }
+html[data-vibe="win95"] .w95-top { display: none; }
