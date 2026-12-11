@@ -84,6 +84,11 @@ The single page has a top bar (a **Home** pill, a link to every section, the 3×
 
 The **CV** pill in the hero opens a CV maker (`src/CvModal.tsx`) built from the same content as the site. Pick a role (Default, Full-Stack, Backend, Frontend, AI / ML, Software Engineer) to re-order skills and projects, and one of seven **single-column, ATS-friendly** formats: Classic (ATS), LaTeX, Modern, Executive, Developer, Minimal and Compact. **Edit** (top right of the preview) lets you change the text before **Download** or **Print / PDF** (both open the print dialog; choose *Save as PDF*). The print step fits the CV on one A4 page.
 
+<p align="center">
+  <img src="docs/screenshots/cv-modern.jpg" alt="The CV maker with the Modern format" width="49%">
+  <img src="docs/screenshots/cv-executive.jpg" alt="The CV maker with the Executive format" width="49%">
+</p>
+
 ### Project pages
 
 Every project has its own page at `/projects/<slug>` with an overview, problem statement, highlights, tech stack, downloadable **Documents** (such as the `XEB-FuseNet` thesis PDF, `CSE461` solar irrigation poster PDF, and `CSE421` network topology/VLSM docs), and a carousel of live-page screenshots where the project is online. A `← Projects` link returns directly to the `#projects` section, and each page ends with **Previous Project**, **Next Project** and **Main Page** buttons.
@@ -171,7 +176,10 @@ A swatch button next to the light/dark switch opens a list of looks. The choice 
 </p>
 <p align="center">
   <img src="docs/screenshots/themes-freeze.png" alt="Freeze theme" width="49%">
-  <img src="docs/screenshots/themes-win95.png" alt="Windows 95 theme" width="49%">
+  <img src="docs/screenshots/themes-win95.jpg" alt="Windows 95 theme: a teal page with a taskbar and Start button" width="49%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/themes-glass.jpg" alt="Glass theme" width="49%">
 </p>
 
 Nothing in a look blocks clicks or obscures text: Terminal's rain, Freeze's snow and Forest's scroll-grown plants sit *behind* the content, pause or hide when off-screen or tabbed away, and respect `prefers-reduced-motion`. Palettes and fonts live in `src/themes.ts`, the Astryx themes in `src/theme.ts` and the per-look rules in `src/vibes.css`.
