@@ -165,12 +165,14 @@ html:is([data-vibe="classic"],[data-vibe="paper"],[data-vibe="forest"]) .hero-na
 @media (prefers-reduced-motion: reduce) { .photo-hint { animation: hint-in 0.01s both; } .photo-hint svg { animation: none; } }
 
 /* CV popup modal & 4 standard software-engineer resume formats */
-.cv-modal { display: flex; flex-direction: column; height: 92vh; max-height: 94vh; background: var(--surface, var(--bg)); color: var(--fg); border-radius: 16px; overflow: hidden; }
+.cv-modal { display: flex; flex-direction: column; height: 92vh; height: 92dvh; max-height: 94dvh; background: var(--surface, var(--bg)); color: var(--fg); border-radius: 16px; overflow: hidden; }
 .cv-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--edge); }
 .cv-toolbar-left { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0; flex: 1; }
 .cv-role-select { padding: 6px 26px 6px 11px; border-radius: 999px; border: 1px solid var(--edge); background: var(--bg); color: var(--fg); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; flex: none; }
 .cv-role-select:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-.cv-switcher { display: flex; flex-wrap: nowrap; gap: 4px; }
+.cv-switcher { display: flex; flex-wrap: nowrap; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.cv-switcher::-webkit-scrollbar { display: none; }
+.cv-tab { flex: none; }
 .cv-tab { padding: 6px 10px; white-space: nowrap; border-radius: 999px; border: 1px solid var(--edge); background: transparent; color: var(--fg); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; white-space: nowrap; }
 .cv-tab:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); }
 .cv-tab.is-on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
@@ -223,8 +225,17 @@ html:is([data-vibe="classic"],[data-vibe="paper"],[data-vibe="forest"]) .hero-na
 
 /* per-format layouts live in CvModal.tsx (FORMAT_CSS), shared with the printed page */
 
+@media (max-width: 900px) {
+  .cv-actions .cv-btn span { display: none; }
+}
 @media (max-width: 680px) {
-  .cv-toolbar-left, .cv-switcher { flex-wrap: wrap; }
+  .cv-toolbar-left { flex-direction: column; align-items: stretch; }
+  .cv-switcher { flex-wrap: nowrap; }
+  .cv-modal .cv-proj-grid { grid-template-columns: 1fr; }
+  .cv-modal.cv-fmt-compact .cv-doc-head { grid-template-columns: 1fr; }
+  .cv-modal.cv-fmt-compact .cv-contact { grid-column: 1; grid-row: auto; justify-content: flex-start; margin-top: 4px; }
+  .cv-edit-tools { position: static; justify-content: flex-end; margin-bottom: 8px; }
+  .cv-doc-head h2 { font-size: 1.6rem; }
   .cv-toolbar { padding: 12px 14px; flex-wrap: wrap; }
   .cv-row { flex-direction: column; gap: 2px; }
   .cv-meta { text-align: left; }

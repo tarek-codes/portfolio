@@ -837,7 +837,8 @@ html[data-vibe="win95"] .w95-top .w95-menu { pointer-events: none; }
 html[data-vibe="win95"] .w95-start.is-down, html[data-vibe="win95"] .w95-task.is-down { box-shadow: inset 1px 1px var(--w-lo), inset -1px -1px var(--w-hi), inset 2px 2px var(--w-mid); font-weight: 700; }
 html[data-vibe="win95"] button.w95-task { border: 0; background: var(--w-face); color: var(--w-ink); box-shadow: inset -1px -1px var(--w-lo), inset 1px 1px var(--w-hi), inset -2px -2px var(--w-mid), inset 2px 2px var(--w-hi2); cursor: default; }
 html[data-vibe="win95"] button.w95-task.is-down { background: conic-gradient(var(--w-face) 25%, var(--w-hi2) 0 50%, var(--w-face) 0 75%, var(--w-hi2) 0) 0 0 / 2px 2px; }
-html[data-vibe="win95"] .w95-tray { gap: 8px; }
+html[data-vibe="win95"] .w95-tray { gap: 8px; white-space: nowrap; flex: none; }
+@media (max-width: 420px) { html[data-vibe="win95"] .w95-tray { padding: 0 6px; } html[data-vibe="win95"] .w95-task { min-width: 0; overflow: hidden; text-overflow: ellipsis; } }
 
 /* Start menu */
 html[data-vibe="win95"] .w95-sm {
