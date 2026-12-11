@@ -16,7 +16,16 @@ Software Engineer · AI-Native Full-Stack Developer · Generalist · Dhaka, Bang
   <img alt="Responsive" src="https://img.shields.io/badge/Responsive-phone%20%C2%B7%20tablet%20%C2%B7%20desktop-10b981">
 </p>
 
-<img src="docs/screenshots/landing-light.jpg" alt="The landing screen in light mode" width="49%"> <img src="docs/screenshots/landing-dark.jpg" alt="The landing screen in dark mode" width="49%">
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Landing: Light mode</b><br>
+      <img src="docs/screenshots/landing-light.jpg" alt="The landing screen in light mode" width="100%">
+    </td>
+    <td align="center" width="50%"><b>Landing: Dark mode</b><br>
+      <img src="docs/screenshots/landing-dark.jpg" alt="The landing screen in dark mode" width="100%">
+    </td>
+  </tr>
+</table>
 
 </div>
 
@@ -67,18 +76,32 @@ The single page has a top bar (a **Home** pill, a link to every section, the 3×
 | **Achievements & Certificates** | A card grid split into **Hackathons**, **Certifications** and **Training**, each card with its certificate or poster image. |
 | **Footer** | Call to action with icon-labeled **Email me** and LinkedIn-blue **Connect on LinkedIn** pills, the unique-visitor count and a giant wordmark whose letters rise in and lift on hover. |
 
-<p align="center">
-  <img src="docs/screenshots/experience.jpg" alt="The Experience section, with a colour-coded pill for each company" width="70%">
-</p>
+<table width="70%">
+  <tr>
+    <td align="center" width="100%"><b>Experience</b><br>
+      <img src="docs/screenshots/experience.jpg" alt="The Experience section, with a colour-coded pill for each company" width="100%">
+    </td>
+  </tr>
+</table>
 
-<p align="center">
-  <img src="docs/screenshots/projects-orbit.png" alt="Circular 3D floating project cards" width="49%">
-  <img src="docs/screenshots/projects-grid.png" alt="Projects sorted into a 3x3 paginated grid with vertical Projects title" width="49%">
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Projects: Orbit</b><br>
+      <img src="docs/screenshots/projects-orbit.png" alt="Circular 3D floating project cards" width="100%">
+    </td>
+    <td align="center" width="50%"><b>Projects: Grid</b><br>
+      <img src="docs/screenshots/projects-grid.png" alt="Projects sorted into a 3x3 paginated grid with vertical Projects title" width="100%">
+    </td>
+  </tr>
+</table>
 
-<p align="center">
-  <img src="docs/screenshots/achievements.jpg" alt="Achievements grouped into hackathons, certifications and training" width="70%">
-</p>
+<table width="70%">
+  <tr>
+    <td align="center" width="100%"><b>Achievements</b><br>
+      <img src="docs/screenshots/achievements.jpg" alt="Achievements grouped into hackathons, certifications and training" width="100%">
+    </td>
+  </tr>
+</table>
 
 ### CV
 
@@ -156,25 +179,29 @@ Every project has its own page at `/projects/<slug>` with an overview, problem s
   </tr>
 </table>
 
-<p align="center">
-  <img src="docs/screenshots/travelling-popup.jpg" alt="A Travelling map spot popup with a hero photo and a fact" width="49%">
-</p>
-
 ### My Setup
 
 `/setup` shows the gear I use, with **tabs** to switch between the **PC** (case, CPU, GPU, motherboard, RAM, storage, cooler and OS), the **laptop**, the **phones** and the **peripherals** (Dareu FLEX75 keyboard, VXE R1 SE+ mouse) in the same place. Each part is a card with an icon, its exact model and a product photo.
 
-<p align="center">
-  <img src="docs/screenshots/setup.jpg" alt="The My Setup page" width="70%">
-</p>
+<table width="70%">
+  <tr>
+    <td align="center" width="100%"><b>My Setup</b><br>
+      <img src="docs/screenshots/setup.jpg" alt="The My Setup page" width="100%">
+    </td>
+  </tr>
+</table>
 
-### Phones
+### Mobile View
 
 The whole site is responsive. On phones the top bar wraps, the project slider uses the full width (swipe, with the pager to jump), spacing tightens, and the About Me photo stacks above the text.
 
-<p align="center">
-  <img src="docs/screenshots/mobile.jpg" alt="The home page on a phone: hero, projects and achievements" width="90%">
-</p>
+<table width="90%">
+  <tr>
+    <td align="center" width="100%"><b>Mobile View</b><br>
+      <img src="docs/screenshots/mobile.jpg" alt="The home page on a phone: hero, projects and achievements" width="100%">
+    </td>
+  </tr>
+</table>
 
 ## Themes
 
@@ -259,14 +286,26 @@ Open `/admin` and sign in. Visitors can only read; every change needs a signed s
 
 The admin is a full-screen dashboard with a side navigation (an icon and colour for every list, collapsible to an icon rail) and a rounded content panel. It follows the site theme (it has its own theme picker and light/dark switch), is responsive down to phones, and each list shows 5 items per page. A **Preview** button shows the matching part of the public site next to the editor, reloads after every save, and can be resized or closed. Every image field has an **Upload** button: the browser shrinks the picture, the server stores it with your content and the field gets its address.
 
-<p align="center">
-  <img src="docs/screenshots/admin-login.jpg" alt="The admin sign-in page" width="49%">
-  <img src="docs/screenshots/admin-dashboard.jpg" alt="The admin dashboard: side navigation and a paginated list" width="49%">
-</p>
-<p align="center">
-  <img src="docs/screenshots/admin-preview.jpg" alt="The Memes list with the live preview of the site beside it" width="49%">
-  <img src="docs/screenshots/admin-profile.jpg" alt="The Profile editor with social links and the About me section" width="49%">
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Admin: Sign-in</b><br>
+      <img src="docs/screenshots/admin-login.jpg" alt="The admin sign-in page" width="100%">
+    </td>
+    <td align="center" width="50%"><b>Admin: Dashboard</b><br>
+      <img src="docs/screenshots/admin-dashboard.jpg" alt="The admin dashboard: side navigation and a paginated list" width="100%">
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Admin: Live preview</b><br>
+      <img src="docs/screenshots/admin-preview.jpg" alt="The Memes list with the live preview of the site beside it" width="100%">
+    </td>
+    <td align="center" width="50%"><b>Admin: Profile editor</b><br>
+      <img src="docs/screenshots/admin-profile.jpg" alt="The Profile editor with social links and the About me section" width="100%">
+    </td>
+  </tr>
+</table>
 
 | Collection | Edits |
 | --- | --- |
