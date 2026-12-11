@@ -84,10 +84,16 @@ The single page has a top bar (a **Home** pill, a link to every section, the 3×
 
 The **CV** pill in the hero opens a CV maker (`src/CvModal.tsx`) built from the same content as the site. Pick a role (Default, Full-Stack, Backend, Frontend, AI / ML, Software Engineer) to re-order skills and projects, and one of seven **single-column, ATS-friendly** formats: Classic (ATS), LaTeX, Modern, Executive, Developer, Minimal and Compact. **Edit** (top right of the preview) lets you change the text before **Download** or **Print / PDF** (both open the print dialog; choose *Save as PDF*). The print step fits the CV on one A4 page.
 
-<p align="center">
-  <img src="docs/screenshots/cv-modern.jpg" alt="The CV maker with the Modern format" width="49%">
-  <img src="docs/screenshots/cv-executive.jpg" alt="The CV maker with the Executive format" width="49%">
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>CV: Modern</b><br>
+      <img src="docs/screenshots/cv-modern.jpg" alt="The CV maker with the Modern format" width="100%">
+    </td>
+    <td align="center" width="50%"><b>CV: Executive</b><br>
+      <img src="docs/screenshots/cv-executive.jpg" alt="The CV maker with the Executive format" width="100%">
+    </td>
+  </tr>
+</table>
 
 ### Project pages
 
@@ -106,25 +112,49 @@ Every project has its own page at `/projects/<slug>` with an overview, problem s
 | **Video Games** `/interests/gaming` | Games with platform and notes. |
 | **Learning** `/interests/learning` | What I am learning right now, with tags. |
 
-<p align="center">
-  <img src="docs/screenshots/interest-travelling.jpg" alt="The Travelling page" width="49%">
-  <img src="docs/screenshots/interest-photography.jpg" alt="The Photography page" width="49%">
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Travelling</b><br>
+      <img src="docs/screenshots/interest-travelling.jpg" alt="The Travelling page" width="100%">
+    </td>
+    <td align="center" width="50%"><b>Photography</b><br>
+      <img src="docs/screenshots/interest-photography.jpg" alt="The Photography page" width="100%">
+    </td>
+  </tr>
+</table>
 
-<p align="center">
-  <img src="docs/screenshots/interest-writing.jpg" alt="The Writing page" width="49%">
-  <img src="docs/screenshots/interest-music.jpg" alt="The Music page" width="49%">
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Writing</b><br>
+      <img src="docs/screenshots/interest-writing.jpg" alt="The Writing page" width="100%">
+    </td>
+    <td align="center" width="50%"><b>Music</b><br>
+      <img src="docs/screenshots/interest-music.jpg" alt="The Music page" width="100%">
+    </td>
+  </tr>
+</table>
 
-<p align="center">
-  <img src="docs/screenshots/interest-memes.jpg" alt="The Memes page" width="49%">
-  <img src="docs/screenshots/interest-watching.jpg" alt="The Watching page" width="49%">
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Memes</b><br>
+      <img src="docs/screenshots/interest-memes.jpg" alt="The Memes page" width="100%">
+    </td>
+    <td align="center" width="50%"><b>TV Series & Movies</b><br>
+      <img src="docs/screenshots/interest-watching.jpg" alt="The Watching page" width="100%">
+    </td>
+  </tr>
+</table>
 
-<p align="center">
-  <img src="docs/screenshots/interest-gaming.jpg" alt="The Video Games page" width="49%">
-  <img src="docs/screenshots/interest-learning.jpg" alt="The Learning page" width="49%">
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Video Games</b><br>
+      <img src="docs/screenshots/interest-gaming.jpg" alt="The Video Games page" width="100%">
+    </td>
+    <td align="center" width="50%"><b>Learning</b><br>
+      <img src="docs/screenshots/interest-learning.jpg" alt="The Learning page" width="100%">
+    </td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="docs/screenshots/travelling-popup.jpg" alt="A Travelling map spot popup with a hero photo and a fact" width="49%">
@@ -162,25 +192,53 @@ A swatch button next to the light/dark switch opens a list of looks. The choice 
 | **Windows 95** | A retro 95 desktop that fills the whole window: teal page (a deeper teal in dark mode), silver beveled controls, `0px` corners, and a taskbar with a working **Start** menu (Programs, Settings to change theme, Documents, Help, Show Desktop, Shut Down), a clock, desktop icons and a shutdown screen. |
 | **Glass** | Apple-style liquid glass: a plain neutral page with frosted translucent panes, capsule controls and a soft highlight that follows the pointer over cards and buttons. |
 
-<p align="center">
-  <img src="docs/screenshots/themes-classic.png" alt="Classic theme" width="49%">
-  <img src="docs/screenshots/themes-terminal.png" alt="Terminal theme" width="49%">
-</p>
-<p align="center">
-  <img src="docs/screenshots/themes-paper.png" alt="Paper theme" width="49%">
-  <img src="docs/screenshots/themes-neon.png" alt="Neon theme" width="49%">
-</p>
-<p align="center">
-  <img src="docs/screenshots/themes-forest.png" alt="Forest theme" width="49%">
-  <img src="docs/screenshots/themes-lava.jpg" alt="Lava theme" width="49%">
-</p>
-<p align="center">
-  <img src="docs/screenshots/themes-freeze.png" alt="Freeze theme" width="49%">
-  <img src="docs/screenshots/themes-win95.jpg" alt="Windows 95 theme: a teal page with a taskbar and Start button" width="49%">
-</p>
-<p align="center">
-  <img src="docs/screenshots/themes-glass.jpg" alt="Glass theme" width="49%">
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Classic</b><br>
+      <img src="docs/screenshots/themes-classic.png" alt="Classic theme" width="100%">
+    </td>
+    <td align="center" width="50%"><b>Terminal</b><br>
+      <img src="docs/screenshots/themes-terminal.png" alt="Terminal theme" width="100%">
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Paper</b><br>
+      <img src="docs/screenshots/themes-paper.png" alt="Paper theme" width="100%">
+    </td>
+    <td align="center" width="50%"><b>Neon</b><br>
+      <img src="docs/screenshots/themes-neon.png" alt="Neon theme" width="100%">
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Forest</b><br>
+      <img src="docs/screenshots/themes-forest.png" alt="Forest theme" width="100%">
+    </td>
+    <td align="center" width="50%"><b>Lava</b><br>
+      <img src="docs/screenshots/themes-lava.jpg" alt="Lava theme" width="100%">
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Freeze</b><br>
+      <img src="docs/screenshots/themes-freeze.png" alt="Freeze theme" width="100%">
+    </td>
+    <td align="center" width="50%"><b>Windows 95</b><br>
+      <img src="docs/screenshots/themes-win95.jpg" alt="Windows 95 theme: a teal page with a taskbar and Start button" width="100%">
+    </td>
+  </tr>
+</table>
+<table width="50%">
+  <tr>
+    <td align="center" width="100%"><b>Glass</b><br>
+      <img src="docs/screenshots/themes-glass.jpg" alt="Glass theme" width="100%">
+    </td>
+  </tr>
+</table>
 
 Nothing in a look blocks clicks or obscures text: Terminal's rain, Freeze's snow and Forest's scroll-grown plants sit *behind* the content, pause or hide when off-screen or tabbed away, and respect `prefers-reduced-motion`. Palettes and fonts live in `src/themes.ts`, the Astryx themes in `src/theme.ts` and the per-look rules in `src/vibes.css`.
 
