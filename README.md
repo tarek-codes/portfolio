@@ -400,7 +400,7 @@ Copy `.env.example` to `.env` (or set these in your host's environment).
 
 The admin needs a server, so the site cannot be hosted as static files alone.
 
-- **Vercel.** Import the repo, set `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET`, and add an Upstash Redis (or Vercel KV) store so edits and the visitor count persist. `api/[...path].js` serves the API and `vercel.json` rewrites everything else to the app.
+- **Vercel.** Import the repo, set `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET`, and add an Upstash Redis (or Vercel KV) store so edits and the visitor count persist. `api/index.js` serves the API and `vercel.json` rewrites everything else to the app.
 - **Any Node host with a persistent disk.** `npm run build && npm start`.
 
 ## Project structure

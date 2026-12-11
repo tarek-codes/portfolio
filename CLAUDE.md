@@ -30,5 +30,5 @@ Key routing rules:
 - **The password is never stored or committed.** Only an scrypt hash + a session-signing secret live in `.env` / the host's environment (`npm run admin:setup`). Do not put the password in code, docs, commits or logs.
 - `shared/schema.json` is the single description of editable content (used by both the admin forms and server-side validation). To make a new field editable, add it there AND use it in the site.
 - Built-in defaults stay in `src/content.ts`; edits are loaded on top at startup (`src/remote.ts`). "Reset to default" in the admin removes the edit.
-- Server: `server/core.mjs` (API), `server/store.mjs` (file or Upstash/Vercel KV), `api/[...path].js` (Vercel), `server/start.mjs` (`npm start`: site + API). Dev/preview mount the same API via a Vite plugin.
+- Server: `server/core.mjs` (API), `server/store.mjs` (file or Upstash/Vercel KV), `api/index.js` (Vercel), `server/start.mjs` (`npm start`: site + API). Dev/preview mount the same API via a Vite plugin.
 - Movie/series search: TMDB if `TMDB_API_KEY` is set, otherwise TVmaze (series) and Wikipedia (movies). Letterboxd diary import uses the public RSS feed.
