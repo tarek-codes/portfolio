@@ -122,9 +122,9 @@ function Shell() {
             <VStack gap={10} style={{...page, maxWidth: isHome ? page.maxWidth : 1120, gap: 'var(--block-gap)'}}>
               {/* the top bar (section links + theme switch) is for the home page only */}
               {isHome && (
-                <div style={{display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 8}}>
-                  <div />
-                  <HStack gap={2} align="center" wrap="wrap" justify="center">
+                <div className="topbar" style={{display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 8}}>
+                  <div className="topbar-gap" />
+                  <HStack className="topbar-links" gap={2} align="center" wrap="wrap" justify="center">
                     <span className="nav-sec" style={toneStyle('home')}>
                       <Button label="Home" variant="ghost"
                         onClick={() => { const l = getLenis(); if (l) l.scrollTo(0, {immediate: true}); else window.scrollTo(0, 0); }} />
@@ -136,7 +136,7 @@ function Shell() {
                     <span className="nav-sec" style={toneStyle('skills')}><Button label="Skills" variant="ghost" href="#skills" /></span>
                     <span className="nav-sec" style={toneStyle('achievements')}><Button label="Achievements" variant="ghost" href="#achievements" /></span>
                   </HStack>
-                  <HStack justify="end" align="center" gap={2}>
+                  <HStack className="topbar-ctl" justify="end" align="center" gap={2}>
                     <ThemePicker vibe={vibe.id} mode={mode} onPick={pickVibe} />
                     <ThemeToggle mode={mode} onChange={setMode} />
                   </HStack>

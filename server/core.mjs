@@ -31,7 +31,7 @@ class HttpError extends Error {
 const b64u = (buf) => Buffer.from(buf).toString('base64url');
 
 function verifyPassword(password) {
-  const stored = process.env.ADMIN_PASSWORD_HASH || '';
+  const stored = (process.env.ADMIN_PASSWORD_HASH || '').trim().replace(/^["']|["']$/g, ''); // tolerate quotes pasted into the host's env form
   const [scheme, saltB64, hashB64] = stored.split(':');
   if (scheme !== 'scrypt' || !saltB64 || !hashB64) throw new HttpError(503, 'Admin is not set up on this server.');
   const expected = Buffer.from(hashB64, 'base64');
@@ -40,7 +40,7 @@ function verifyPassword(password) {
 }
 
 function secret() {
-  const s = process.env.ADMIN_SESSION_SECRET;
+  const s = (process.env.ADMIN_SESSION_SECRET || '').trim().replace(/^["']|["']$/g, '');
   if (!s || s.length < 16) throw new HttpError(503, 'Admin is not set up on this server.');
   return s;
 }
