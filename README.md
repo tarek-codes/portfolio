@@ -46,7 +46,7 @@ Software Engineer · AI-Native Full-Stack Developer · Generalist · Dhaka, Bang
 | **Fits the first screen** | The name, bio and About Me are sized from the window height, so the landing view fits one screen on any laptop or desktop. Phones scroll normally. |
 | **Motion with restraint** | Lenis smooth scrolling and GSAP reveals. Section icons draw themselves and titles type out as you reach them. All of it switches off under `prefers-reduced-motion`. |
 | **Light and dark** | A white light mode and a near-black dark mode, both strictly monochrome apart from per-section accent colours, with a droplet animation when you switch. |
-| **Seven more looks** | A horizontal theme slider beside the light/dark switch restyles the whole site: Terminal, Paper, Neon, Forest, **Lava**, **Freeze** and **Windows 95**, each with its own palette, fonts, shapes and atmosphere. See [Themes](#themes). |
+| **Eight more looks** | A 3×3 theme grid beside the light/dark switch restyles the whole site: Terminal, Paper, Neon, Forest, **Lava**, **Freeze**, **Windows 95** and **Glass**, each with its own palette, fonts, shapes and atmosphere. See [Themes](#themes). |
 | **Light on the wire** | Interest pages and the admin load on demand, images are WebP at display size, and the main script is about 231 KB gzipped. |
 | **Private visitor count** | A unique-visitor counter that stores only salted hashes of random IDs. No cookies, no personal data. |
 
@@ -54,12 +54,12 @@ Software Engineer · AI-Native Full-Stack Developer · Generalist · Dhaka, Bang
 
 ### Home page
 
-The single page has a top bar (a **Home** pill, a link to every section, the horizontal theme slider and the light/dark switch) and a timeline on the right edge (including **Home**) that jumps directly to any section centered in the viewport.
+The single page has a top bar (a **Home** pill, a link to every section, the 3×3 theme grid and the light/dark switch) and a timeline on the right edge (including **Home**) that jumps directly to any section centered in the viewport.
 
 | Section | What is in it |
 | --- | --- |
-| **Hero** | Name, role, short bio, and pills for GitHub, LinkedIn, LeetCode, X and **My Setup**. |
-| **About Me** | Portrait, bio, professional-interest chips, and coloured "Outside of Work" chips with icons (Travelling, Photography, Writing, Music, Memes, Games, Learning, Watching) that open the interest pages. |
+| **Hero** | Name, role, short bio, and pills for GitHub, LinkedIn, LeetCode, X, **CV** and **My Setup**. |
+| **About Me** | A portrait that is also a small photo deck: double-click (double-tap on a phone) to send the top photo to the bottom and bring up the next, with a one-off hint on first load. The photos are editable in the admin. Then the bio, professional-interest chips, and coloured "Outside of Work" chips with icons (Travelling, Photography, Writing, Music, Memes, Games, Learning, TV Series & Movies) that open the interest pages, with a "Click to explore" hint beside them. |
 | **Experience** | Work and research roles with company logos, bullet points and dates. Each company name is a pill in the company's own colour, and its date range matches. |
 | **Education** | Degree, school and notes, with school logos and a small photo of each institution. Click a name or its photo for a popup with a larger photo, the exact location, a short bio and a Google Maps link. |
 | **Projects** | All 12 project cards float in a **circular 3D orbital ring** (`FloatingProjects.tsx` with Motion & Animate UI), highlighting the hovered project in the center space. As you scroll down, the cards smoothly sort into a **3×3 paginated grid** (`01`–`02`) with a vertical rotated **Projects** pill on the left. Each card shows a hero preview and a concise tagline. |
@@ -79,6 +79,10 @@ The single page has a top bar (a **Home** pill, a link to every section, the hor
 <p align="center">
   <img src="docs/screenshots/achievements.jpg" alt="Achievements grouped into hackathons, certifications and training" width="70%">
 </p>
+
+### CV
+
+The **CV** pill in the hero opens a CV maker (`src/CvModal.tsx`) built from the same content as the site. Pick a role (Default, Full-Stack, Backend, Frontend, AI / ML, Software Engineer) to re-order skills and projects, and one of seven **single-column, ATS-friendly** formats: Classic (ATS), LaTeX, Modern, Executive, Developer, Minimal and Compact. **Edit** (top right of the preview) lets you change the text before **Download** or **Print / PDF** (both open the print dialog; choose *Save as PDF*). The print step fits the CV on one A4 page.
 
 ### Project pages
 
@@ -150,7 +154,8 @@ A swatch button next to the light/dark switch opens a list of looks. The choice 
 | **Forest** | Calm and botanical: soft greens, rounded shapes, Lora and Nunito type. Slender vines grow round every section title (except About Me) and the portrait, and grass grows along the footer, all driven by your scrolling (nothing is there until you scroll, and it recedes if you scroll back). |
 | **Lava** | Molten glow: charred black (warm cream in light mode), ember-orange accent, orange-fired name gradient and ember-rimmed cards. A soft heat glow in all four corners and a light scatter of embers (small dots and short sparks) drifting up both side margins, drawn on a canvas with no library and off for reduced motion. |
 | **Freeze** | Glacier & midnight-ice palettes, frosted-glass cards/pills (`backdrop-filter`), soft corner frost blooms, and realistic falling snow (`react-snowfall`) masked to the side margins so text stays crisp. |
-| **Windows 95** | Retro 95 desktop: classic navy-to-blue title bars on section pills, silver/teal surfaces, `0px` corners and 3D beveled borders. |
+| **Windows 95** | A retro 95 desktop that fills the whole window: teal page (a deeper teal in dark mode), silver beveled controls, `0px` corners, and a taskbar with a working **Start** menu (Programs, Settings to change theme, Documents, Help, Show Desktop, Shut Down), a clock, desktop icons and a shutdown screen. |
+| **Glass** | Apple-style liquid glass: a plain neutral page with frosted translucent panes, capsule controls and a soft highlight that follows the pointer over cards and buttons. |
 
 <p align="center">
   <img src="docs/screenshots/themes-classic.png" alt="Classic theme" width="49%">
@@ -298,12 +303,14 @@ The admin needs a server, so the site cannot be hosted as static files alone.
 ```
 src/
   App.tsx, main.tsx          routes, theme, layout, on-demand page loading
-  pages/                     Home, ProjectPage, Interests (travel, music, watching, games, learning, memes), Photography, Writing, Setup, shell
+  pages/                     ErrorPage (404, 500 and offline pages), Home, ProjectPage, Interests (travel, music, watching, games, learning, memes), Photography, Writing, Setup, shell
   admin/                     the /admin screen (side navigation, generic form editor, Profile form, image upload, movie, music and game search, live preview)
   content.ts                 built-in content        remote.ts   loads saved edits on top
   palette.ts, theme.ts       Classic's page colours and the Astryx theme builder
   themes.ts, vibes.css       all eight looks: palettes, fonts, shapes and per-look rules
-  ThemePicker.tsx            horizontal theme slider (also shown in the admin through theme-controls.ts)       BinaryRain.tsx / SnowFall.tsx
+  ThemePicker.tsx            3×3 theme grid (also shown in the admin through theme-controls.ts)
+  CvModal.tsx                the CV maker: roles, seven formats, edit, print to one A4 page
+  Win95Taskbar.tsx           the Windows 95 taskbar, Start menu, desktop icons and shutdown       BinaryRain.tsx / SnowFall.tsx
   ForestFlora.tsx            Forest's scroll-grown vines and grass
   hobby-icons.ts             icons and colours for the Outside of Work chips
   motion.ts                  Lenis + GSAP setup, direct centered anchor jumps, section-header effects

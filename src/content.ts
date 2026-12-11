@@ -9,7 +9,6 @@ export const profile = {
     {label: 'GitHub', href: 'https://github.com/tarek-codes'},
     {label: 'LinkedIn', href: 'https://www.linkedin.com/in/tarekalambhuiyan'},
     {label: 'LeetCode', href: 'https://leetcode.com/u/2ManyFaces/'},
-    {label: 'X', href: 'https://x.com/Tarek11X'},
   ],
 };
 
@@ -40,7 +39,6 @@ export const about = {
     'NLP',
     'Data Engineering',
     'System Design',
-    'Hackathons',
   ],
 };
 
@@ -257,7 +255,7 @@ export const projects: Project[] = [
     slug: 'school-result-engine',
     name: 'School Result & GPA Engine',
     kind: 'Hackathon · Full-Stack · Live',
-    tagline: 'School Result & GPA Processing',
+    tagline: 'Exact GPA & Result Tabulation for Schools',
     summary: 'Deterministic result processing and GPA calculation for secondary schools, with a formal sign-off before publishing.',
     overview:
       'Built in the 4-hour Lofistack Hackathon 2026 as part of Team VibeStack, the 1st Runner-Up. A tabulation suite for head examiners, teachers and school administrators that processes marks into grade points, GPA and printable transcripts.',
@@ -270,7 +268,7 @@ export const projects: Project[] = [
       'CSV and JSON ingestion with row-level error diagnostics, plus cohort failure analytics.',
       'Formal pre-publication sign-off and official single-page transcripts.',
     ],
-    stack: [],
+    stack: ['Next.js', 'React'],
     hero: '/shots/result-gpa-home.jpg',
     live: 'https://lsh26-t069-p08.vercel.app/',
     shots: [

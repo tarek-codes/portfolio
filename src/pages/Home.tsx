@@ -14,7 +14,8 @@ import {profile, about, experience, education, projects, skills, achievements} f
 import {Logo, Section, BulletList, SkillPill, toneStyle} from '../ui';
 import {Icon} from '@astryxdesign/core/Icon';
 import {brandIcons, skillIcons} from '../icons';
-import {CalendarDaysIcon, XMarkIcon, MapPinIcon, ComputerDesktopIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon, CodeBracketIcon, ServerStackIcon, CpuChipIcon, LanguageIcon, CircleStackIcon, Squares2X2Icon, SparklesIcon, CursorArrowRaysIcon} from '@heroicons/react/24/outline';
+import {CalendarDaysIcon, XMarkIcon, MapPinIcon, ComputerDesktopIcon, DocumentTextIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon, CodeBracketIcon, ServerStackIcon, CpuChipIcon, LanguageIcon, CircleStackIcon, Squares2X2Icon, SparklesIcon, CursorArrowRaysIcon} from '@heroicons/react/24/outline';
+import CvModal from '../CvModal';
 
 /** an icon for each professional interest, picked by keyword so new interests added in the admin still get one */
 const INTEREST_ICONS: [RegExp, typeof CodeBracketIcon][] = [[/full|web|front/i, CodeBracketIcon], [/backend|api/i, ServerStackIcon], [/machine|learning|ai\b/i, CpuChipIcon], [/nlp|language/i, LanguageIcon], [/data/i, CircleStackIcon], [/system|design|architect/i, Squares2X2Icon], [/hack/i, TrophyIcon]];
@@ -74,7 +75,7 @@ function PhotoStack() {
       title={many ? 'Double-click for the next photo' : undefined}
     >
       <img key={photos[n]} className={`about-photo about-main${n ? ' is-new' : ''}`} src={photos[n]} alt={n ? '' : `Portrait of ${profile.name}`} draggable={false} />
-      {hint && <span className="photo-hint" aria-hidden="true"><CursorArrowRaysIcon width={18} height={18} />Double-click or double-tap</span>}
+      {hint && <span className="photo-hint" aria-hidden="true"><CursorArrowRaysIcon width={18} height={18} />{window.matchMedia('(pointer: coarse)').matches ? 'Double-tap' : 'Double-click'} to see next</span>}
       {leaving && <img className="about-photo about-leave" src={leaving} alt="" draggable={false} />}
     </div>
   );
@@ -83,6 +84,7 @@ function PhotoStack() {
 export default function Home() {
   const navigate = useNavigate();
   const [school, setSchool] = useState<(typeof education)[number] | null>(null); // the institution whose popup is open
+  const [cvOpen, setCvOpen] = useState(false);
   return (
     <>
       <VStack gap={4} style={{paddingBlock: 'var(--hero-pad)'}}>
@@ -104,6 +106,14 @@ export default function Home() {
               />
               </span>
             ))}
+            <span className="brand brand-cv">
+              <Button
+                label="CV"
+                variant="secondary"
+                onClick={() => setCvOpen(true)}
+                icon={<Icon icon={DocumentTextIcon} size="sm" color="inherit" />}
+              />
+            </span>
             <span className="brand brand-setup">
               <Button
                 label="My Setup"
@@ -114,6 +124,7 @@ export default function Home() {
             </span>
           </HStack>
         </div>
+        <CvModal isOpen={cvOpen} onClose={() => setCvOpen(false)} />
         <div data-hero><Roles role={profile.role} /></div>
         <div data-hero><Text textWrap="pretty">{profile.summary}</Text></div>
       </VStack>

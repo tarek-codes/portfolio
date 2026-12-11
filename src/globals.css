@@ -158,7 +158,83 @@ html:is([data-vibe="classic"],[data-vibe="paper"],[data-vibe="forest"]) .hero-na
 @media (prefers-reduced-motion: reduce) { .about-leave, .about-main.is-new { animation: none; } .about-leave { display: none; } }
 /* a one-off hint at the top left of the portrait, until the first change */
 .photo-hint { position: absolute; top: 12px; left: 12px; z-index: 6; pointer-events: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.6); animation: hint-in 0.5s ease both, hint-pulse 2.4s ease-in-out 0.5s infinite; }
-.photo-hint svg { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85)); }
+.photo-hint svg { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85)); transform-origin: 30% 30%; animation: hint-tap 1.6s ease-in-out infinite; }
+@keyframes hint-tap { 0%, 55%, 100% { transform: scale(1); } 10% { transform: scale(0.78) translate(1px, 1px); } 20% { transform: scale(1); } 30% { transform: scale(0.78) translate(1px, 1px); } 40% { transform: scale(1); } }
 @keyframes hint-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @keyframes hint-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
-@media (prefers-reduced-motion: reduce) { .photo-hint { animation: hint-in 0.01s both; } }
+@media (prefers-reduced-motion: reduce) { .photo-hint { animation: hint-in 0.01s both; } .photo-hint svg { animation: none; } }
+
+/* CV popup modal & 4 standard software-engineer resume formats */
+.cv-modal { display: flex; flex-direction: column; height: 92vh; max-height: 94vh; background: var(--surface, var(--bg)); color: var(--fg); border-radius: 16px; overflow: hidden; }
+.cv-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--edge); }
+.cv-toolbar-left { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0; flex: 1; }
+.cv-role-select { padding: 6px 26px 6px 11px; border-radius: 999px; border: 1px solid var(--edge); background: var(--bg); color: var(--fg); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; flex: none; }
+.cv-role-select:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.cv-switcher { display: flex; flex-wrap: nowrap; gap: 4px; }
+.cv-tab { padding: 6px 10px; white-space: nowrap; border-radius: 999px; border: 1px solid var(--edge); background: transparent; color: var(--fg); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; white-space: nowrap; }
+.cv-tab:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.cv-tab.is-on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.cv-actions { flex: none; margin-left: auto; }
+.cv-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--edge); background: transparent; color: var(--fg); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.cv-sheet-wrap { position: relative; max-width: 840px; margin: 0 auto; }
+.cv-edit-tools { position: absolute; top: 24px; right: 22px; z-index: 3; display: flex; gap: 6px; }
+.cv-edit-tools .cv-btn { background: #fff; color: #141518; border-color: #d4d8de; padding: 4px 10px; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+.cv-edit-tools .cv-btn.is-editing { background: #2563eb; border-color: #2563eb; color: #fff; }
+.cv-btn:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.cv-btn.is-editing { background: #2563eb; border-color: #2563eb; color: #fff; }
+.cv-btn.is-editing:hover { background: #1d4ed8; border-color: #1d4ed8; }
+.cv-sheet.is-editing { outline: 2px dashed rgba(37, 99, 235, 0.45); outline-offset: 6px; cursor: text; }
+.cv-sheet.is-editing:focus { outline-color: #2563eb; }
+.cv-close { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--edge); background: transparent; color: var(--fg); display: grid; place-items: center; cursor: pointer; }
+.cv-close:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); }
+.cv-close svg { width: 17px; height: 17px; }
+.cv-body { flex: 1; overflow-y: auto; padding: 20px; background: color-mix(in srgb, var(--fg) 4%, var(--bg)); }
+.cv-sheet { --fg: #141518; --ink2: #23272e; --edge: #d4d8de; --color-text-primary: #141518; --color-text-secondary: #23272e; max-width: 840px; margin: 0 auto; background: #ffffff; color: #141518; border: 1px solid #e2e5ea; border-radius: 10px; padding: 34px 40px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1); font-family: var(--font-family-body, 'Inter Variable', system-ui, sans-serif); font-size: 14.5px; line-height: 1.44; }
+.cv-sheet h2, .cv-sheet strong { color: #141518; }
+.cv-sheet p, .cv-sheet li, .cv-sheet span { color: inherit; }
+.cv-doc-head { display: flex; flex-direction: column; gap: 5px; padding-bottom: 4px; }
+.cv-doc-head h2 { margin: 0; font-size: 2.05rem; line-height: 1.12; letter-spacing: -0.025em; }
+.cv-role { margin: 0; font-size: 1rem; color: var(--ink2, var(--fg)); }
+.cv-contact { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; font-size: 13.5px; color: var(--ink2, var(--fg)); }
+.cv-contact a { display: inline-flex; align-items: center; gap: 5px; color: inherit; text-decoration: none; }
+.cv-contact a svg { width: 14px; height: 14px; flex: none; }
+.cv-org-line { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; flex: 1; min-width: 0; }
+.cv-logo { width: 17px; height: 17px; object-fit: contain; border-radius: 4px; padding: 2px; background: #141518; flex: none; }
+.cv-proj-title { display: inline-flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.cv-inline-link { font-size: 12px; font-weight: 500; color: #2563eb; text-decoration: none; }
+.cv-inline-link:hover { text-decoration: underline; }
+.cv-contact a:hover { text-decoration: underline; color: var(--fg); }
+.cv-sec { display: flex; flex-direction: column; gap: 8px; }
+.cv-sec h3 { margin: 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink2, var(--fg)); border-bottom: none; padding-bottom: 0; }
+.cv-para { margin: 0; font-size: 14.5px; line-height: 1.5; }
+.cv-item { display: flex; flex-direction: column; gap: 3px; font-size: 14.5px; min-width: 0; }
+.cv-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.cv-meta { font-size: 12.75px; color: var(--ink2, var(--fg)); white-space: nowrap; flex: none; text-align: right; padding-top: 1px; }
+.cv-sub { font-size: 13.5px; color: var(--ink2, var(--fg)); }
+.cv-note { font-size: 13px; color: var(--ink2, var(--fg)); }
+.cv-list { margin: 3px 0 0; padding-left: 19px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.44; }
+.cv-ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+.cv-exp-list, .cv-edu-list { display: flex; flex-direction: column; gap: 12px; }
+.cv-skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 26px; }
+.cv-proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+.cv-proj-card { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cv-sep { color: #9ca3af; }
+.cv-skill-row { font-size: 13.75px; line-height: 1.44; min-width: 0; }
+
+/* per-format layouts live in CvModal.tsx (FORMAT_CSS), shared with the printed page */
+
+@media (max-width: 680px) {
+  .cv-toolbar-left, .cv-switcher { flex-wrap: wrap; }
+  .cv-toolbar { padding: 12px 14px; flex-wrap: wrap; }
+  .cv-row { flex-direction: column; gap: 2px; }
+  .cv-meta { text-align: left; }
+  .cv-body { padding: 12px; }
+  .cv-sheet { padding: 20px; }
+  .cv-ach-grid, .cv-skills-grid, .cv-proj-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .cv-toolbar, .cv-actions { display: none !important; }
+  .cv-modal { max-height: none; overflow: visible; border-radius: 0; }
+  .cv-body { overflow: visible; padding: 0; background: #fff; }
+  .cv-sheet { border: none; border-radius: 0; padding: 0; }
+}
