@@ -93,8 +93,6 @@ function visitBrake(ip) {
   if (!rec || rec.reset < now) { visitsByIp.set(ip, {count: 1, reset: now + 60 * 60 * 1000}); return; }
   if (++rec.count > 10) throw new HttpError(429, 'Too many visits from this address.');
 }
-const hashVisitor = (id) =>
-  crypto.createHash('sha256').update(`${process.env.ADMIN_SESSION_SECRET || 'portfolio'}:${id}`).digest('hex').slice(0, 32);
 
 /* ---------------- validation: only known fields, sane types ---------------- */
 
