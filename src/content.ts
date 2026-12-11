@@ -18,7 +18,7 @@ export const about = {
   morePhotos: ['/about/blue-gown.webp', '/about/baby.webp', '/about/riverside-bw.webp'] as string[],
   paragraphs: [
     'Hello, I’m Tarek. I’m a software engineer from Dhaka who’s happiest when a messy idea turns into something that actually works, and who would rather ship it than just talk about it.',
-    'Away from the keyboard you’ll find me exploring Bangladesh, lost in a playlist, or halfway through another series. And somewhere in the group chat, I’m usually the one making everyone laugh.',
+    'Away from the keyboard you’ll find me exploring Bangladesh, lost in a playlist, or halfway through another series. Add a camera, a game or two and a steady stream of memes, and that’s most of my off-hours.',
   ],
   // Personal interests, shown as highlighted pills.
   hobbies: [

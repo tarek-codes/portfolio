@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="tf-cta" data-foot-in>
           <div>
             <h2>Got an idea? <span className="tf-hl">Let&rsquo;s build it.</span></h2>
-            <p>Open to software engineering and AI/ML roles, and always up for a good laugh.</p>
+            <p>Open to software engineering and AI/ML roles, and always keen to talk about an idea worth building.</p>
           </div>
           <div className="tf-btns">
             <a className="tf-go" href={`mailto:${profile.email}`}>
