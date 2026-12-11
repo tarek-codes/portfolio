@@ -4,12 +4,12 @@
  * and the theme-change flood (src/theme-rain/engine.ts), which must match the page exactly or it would flash.
  */
 export const LIGHT = {
-  bg: '#fbfbfc', // the page (matches pdfarhad.com light)
-  surface: '#f5f5f5', // cards, raised surfaces
-  muted: '#ebebeb', // chips, subtle fills
-  border: '#d4d4d4',
-  ink: '#000000', // main text (21:1 on the page)
-  ink2: '#3d3d3d', // secondary text (11.2:1 on the page)
+  bg: '#f5f5f7', // soft off-white page to reduce glare and separate cards
+  surface: '#ffffff', // crisp white cards and raised surfaces
+  muted: '#eceef1', // chips, subtle fills
+  border: '#cbd0d6',
+  ink: '#141518', // deep charcoal main text (~16.8:1 on page, avoids harsh pure-black halation)
+  ink2: '#4a4f57', // clear secondary text (~7.6:1 on page, strong hierarchy)
 };
 export const DARK = {
   bg: '#121212',

@@ -14,13 +14,22 @@ const HOBBY_KEYS = ['travel', 'music', 'gaming', 'learning', 'watching', 'photog
 const str = (v: unknown) => String(v ?? '');
 const list = (v: unknown) => (Array.isArray(v) ? (v as Obj[]) : []);
 
-/** A titled card: a small icon, a heading and a line of help, then the fields. */
-function Card({icon: I, color, title, hint, children}: {icon: Ico; color: string; title: string; hint: string; children: ReactNode}) {
+/** A titled card: a small icon, a heading and a line of help, optional Save button in the top right, then the fields. */
+function Card({icon: I, color, title, hint, onSave, saveLabel, busy, children}: {
+  icon: Ico; color: string; title: string; hint: string;
+  onSave?: () => void; saveLabel?: string; busy?: boolean;
+  children: ReactNode;
+}) {
   return (
     <section className="adm-sec" style={{['--c' as string]: color}}>
       <header className="adm-sec-head">
         <span className="adm-sec-ico" aria-hidden="true"><I /></span>
-        <div><h3>{title}</h3><p className="adm-muted">{hint}</p></div>
+        <div className="adm-sec-title"><h3>{title}</h3><p className="adm-muted">{hint}</p></div>
+        {onSave && (
+          <button type="button" className="adm-btn adm-sec-save" disabled={busy} onClick={onSave}>
+            {busy ? 'Saving…' : saveLabel ?? 'Save'}
+          </button>
+        )}
       </header>
       <div className="adm-sec-body">{children}</div>
     </section>
@@ -66,12 +75,20 @@ function Rows({items, onChange, blank, icon, children, addLabel}: {
 
 const linkIcon = (label: string): Ico => (brandIcons as Record<string, Ico>)[label] ?? LinkIcon;
 
-export default function ProfileForm({profile, setProfile, about, setAbout}: {profile: Obj; setProfile: (v: Obj) => void; about: Obj; setAbout: (v: Obj) => void}) {
+export default function ProfileForm({
+  profile, setProfile, about, setAbout, busy, onSaveProfile, onSaveAbout,
+}: {
+  profile: Obj; setProfile: (v: Obj) => void;
+  about: Obj; setAbout: (v: Obj) => void;
+  busy?: boolean;
+  onSaveProfile: (label: string) => void;
+  onSaveAbout: (label: string) => void;
+}) {
   const p = (k: string, v: unknown) => setProfile({...profile, [k]: v});
   const a = (k: string, v: unknown) => setAbout({...about, [k]: v});
   return (
     <>
-      <Card icon={IdentificationIcon} color="#3b82f6" title="Identity" hint="Your name, headline and the summary at the top of the home page.">
+      <Card icon={IdentificationIcon} color="#3b82f6" title="Identity" hint="Your name, headline and the summary at the top of the home page." onSave={() => onSaveProfile('Identity')} saveLabel="Save identity" busy={busy}>
         <div className="adm-two">
           <IconInput icon={UserCircleIcon} label="Name *" value={str(profile.name)} onChange={(v) => p('name', v)} />
           <IconInput icon={BriefcaseIcon} label="Headline" value={str(profile.role)} onChange={(v) => p('role', v)} />
@@ -82,7 +99,7 @@ export default function ProfileForm({profile, setProfile, about, setAbout}: {pro
         </label>
       </Card>
 
-      <Card icon={EnvelopeIcon} color="#10b981" title="Contact and links" hint="Your email and the buttons under your name. GitHub, LinkedIn, LeetCode and X get their own logo.">
+      <Card icon={EnvelopeIcon} color="#10b981" title="Contact and links" hint="Your email and the buttons under your name. GitHub, LinkedIn, LeetCode and X get their own logo." onSave={() => onSaveProfile('Contact and links')} saveLabel="Save contact & links" busy={busy}>
         <IconInput icon={EnvelopeIcon} label="Email" type="email" value={str(profile.email)} onChange={(v) => p('email', v)} />
         <span className="adm-label">Social links</span>
         <Rows items={list(profile.links)} onChange={(v) => p('links', v)} blank={{label: '', href: ''}} addLabel="Add a link"
@@ -99,15 +116,51 @@ export default function ProfileForm({profile, setProfile, about, setAbout}: {pro
         </Rows>
       </Card>
 
-      <Card icon={DocumentTextIcon} color="#8b5cf6" title="About me" hint="The photo and the story in the About Me section.">
-        <ImageField id="about-photo" label={<span className="adm-label">Photo</span>} value={str(about.photo)} onChange={(v) => a('photo', v)} />
+      <Card icon={DocumentTextIcon} color="#8b5cf6" title="About me" hint="The portrait photos (shown as a double-click deck) and the story in the About Me section." onSave={() => onSaveAbout('About me')} saveLabel="Save about me" busy={busy}>
+        <ImageField id="about-photo" label={<span className="adm-label">Main photo</span>} value={str(about.photo)} onChange={(v) => a('photo', v)} defaultAspect="4:5" />
+        <div className="adm-field">
+          <span className="adm-label">More photos in the deck</span>
+          <div className="adm-rows">
+            {(Array.isArray(about.morePhotos) ? (about.morePhotos as string[]) : []).map((url, i, arr) => {
+              const setMore = (next: string[]) => a('morePhotos', next);
+              const move = (d: number) => {
+                const n = [...arr];
+                [n[i], n[i + d]] = [n[i + d], n[i]];
+                setMore(n);
+              };
+              return (
+                <ImageField
+                  key={i}
+                  id={`about-more-photo-${i}`}
+                  value={str(url)}
+                  defaultAspect="4:5"
+                  onChange={(v) => setMore(arr.map((x, j) => (j === i ? str(v) : x)))}
+                  actions={
+                    <span className="adm-row-btns">
+                      <button type="button" className="adm-mini" aria-label="Move up" disabled={i === 0} onClick={() => move(-1)}><ArrowUpIcon aria-hidden="true" /></button>
+                      <button type="button" className="adm-mini" aria-label="Move down" disabled={i === arr.length - 1} onClick={() => move(1)}><ArrowDownIcon aria-hidden="true" /></button>
+                      <button type="button" className="adm-mini adm-danger" aria-label="Remove" onClick={() => setMore(arr.filter((_, j) => j !== i))}><TrashIcon aria-hidden="true" /></button>
+                    </span>
+                  }
+                />
+              );
+            })}
+            <button
+              type="button"
+              className="adm-btn adm-secondary adm-add"
+              onClick={() => a('morePhotos', [...(Array.isArray(about.morePhotos) ? (about.morePhotos as string[]) : []), ''])}
+            >
+              <PlusIcon aria-hidden="true" />Add a photo
+            </button>
+          </div>
+        </div>
         <label className="adm-field">
           <span className="adm-label">Story, one paragraph per line</span>
           <textarea className="adm-input" rows={8} value={list(about.paragraphs).join('\n')} onChange={(e) => a('paragraphs', e.target.value.split('\n'))} />
         </label>
       </Card>
 
-      <Card icon={SparklesIcon} color="#f97316" title="Hobbies and interests" hint="The hobby badges, and the professional interests shown beside your photo.">
+      <Card icon={SparklesIcon} color="#f97316" title="Hobbies and interests" hint="The hobby badges, and the professional interests shown beside your photo." onSave={() => onSaveAbout('Hobbies and interests')} saveLabel="Save hobbies & interests" busy={busy}>
         <span className="adm-label">Hobbies</span>
         <Rows items={list(about.hobbies)} onChange={(v) => a('hobbies', v)} blank={{label: '', to: '', icon: 'other'}} addLabel="Add a hobby"
           icon={(it) => { const I = hobbyIcon(str(it.icon)); return <I aria-hidden="true" />; }}>

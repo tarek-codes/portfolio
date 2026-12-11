@@ -253,11 +253,19 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
           {def.kind === 'object' ? (
             <>
               {name === 'profile' ? (
-                <ProfileForm profile={draft} setProfile={setDraft} about={aboutDraft} setAbout={setAboutDraft} />
+                <ProfileForm
+                  profile={draft}
+                  setProfile={setDraft}
+                  about={aboutDraft}
+                  setAbout={setAboutDraft}
+                  busy={busy}
+                  onSaveProfile={(label) => void save(draft, `${label} saved.`, 'profile')}
+                  onSaveAbout={(label) => void save(aboutDraft, `${label} saved.`, 'about')}
+                />
               ) : (
                 <FieldsForm fields={def.fields} value={draft} onChange={setDraft} />
               )}
-              <div className="adm-actions"><button className="adm-btn" onClick={() => void (async () => { if (await save(draft)) { if (name === 'profile') await save(aboutDraft, 'Saved. The site is updated.', 'about'); } })()} disabled={busy}>{busy ? 'Saving…' : 'Save'}</button></div>
+              <div className="adm-actions"><button className="adm-btn" onClick={() => void (async () => { if (await save(draft)) { if (name === 'profile') await save(aboutDraft, 'Saved. The site is updated.', 'about'); } })()} disabled={busy}>{busy ? 'Saving…' : name === 'profile' ? 'Save all' : 'Save'}</button></div>
             </>
           ) : editing !== null ? (
             <>

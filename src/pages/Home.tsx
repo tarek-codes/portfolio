@@ -26,29 +26,22 @@ const brandTone = (c?: string) => (c ? {['--bt-solid' as string]: `color-mix(in 
 
 const PILLS = ['#3b82f6', '#a855f7', '#f97316'];
 
-/** The role line. On load a coloured pill slides over the roles one by one (1s each), changing colour, then vanishes. */
+/** The role line. Hovering over a role highlights it with a coloured pill. */
 function Roles({role}: {role: string}) {
   const parts = role.split(' · ');
   const box = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(-1); // -1 = hidden, 0..n-1 = on that role
-  const timers = useRef<number[]>([]);
   const [r, setR] = useState({l: 0, t: 0, w: 0, h: 0});
   const measure = (i: number) => {
     const w = box.current?.querySelectorAll<HTMLElement>('.hero-word')[i];
     if (w) setR({l: w.offsetLeft - 7, t: w.offsetTop - 2, w: w.offsetWidth + 14, h: w.offsetHeight + 4});
   };
   useLayoutEffect(() => measure(0), []);
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const ids = timers.current = parts.map((_, i) => window.setTimeout(() => { measure(i); setStep(i); }, 400 + i * 1000));
-    ids.push(window.setTimeout(() => setStep(-1), 400 + parts.length * 1000));
-    return () => timers.current.forEach(clearTimeout);
-  }, []);
   return (
     <div ref={box} style={{position: 'relative'}}>
       <span aria-hidden="true" className="hero-pill" style={{left: r.l, top: r.t, width: r.w, height: r.h, opacity: step < 0 ? 0 : 1, background: PILLS[Math.max(step, 0) % PILLS.length]}} />
       <Text type="large" color="secondary" textWrap="balance" className="hero-role">
-        {parts.map((p, i) => <span key={i}>{i > 0 && <span className="hero-dot"> · </span>}<span className="hero-word" style={step === i ? {color: '#fff'} : undefined} onMouseEnter={() => { timers.current.forEach(clearTimeout); measure(i); setStep(i); }} onMouseLeave={() => setStep(-1)}>{p}</span></span>)}
+        {parts.map((p, i) => <span key={i}>{i > 0 && <span className="hero-dot"> · </span>}<span className="hero-word" style={step === i ? {color: '#fff'} : undefined} onMouseEnter={() => { measure(i); setStep(i); }} onMouseLeave={() => setStep(-1)}>{p}</span></span>)}
       </Text>
     </div>
   );

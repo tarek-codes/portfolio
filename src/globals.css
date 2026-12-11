@@ -102,8 +102,14 @@ a { text-underline-offset: 3px; }
 
 /* Light mode: clearer borders on cards and pills (dark mode keeps its softer ones) */
 html[data-theme="light"] .astryx-card { border-color: var(--edge) !important; }
+html[data-vibe="classic"][data-theme="light"] .astryx-card { box-shadow: 0 1px 2px rgba(20, 21, 24, 0.05); }
 html[data-theme="light"] .astryx-badge, html[data-theme="light"] .astryx-token { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 42%, transparent); }
 html[data-theme="light"] .skill { border-color: color-mix(in srgb, var(--cc) 78%, transparent); }
+html[data-vibe="classic"][data-theme="light"] .hero-name {
+  background-image: radial-gradient(circle 110px at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, currentColor calc(var(--g, 0) * 100%), transparent), transparent), linear-gradient(90deg, currentColor 0%, color-mix(in srgb, currentColor 68%, transparent) 25%, currentColor 50%, color-mix(in srgb, currentColor 82%, transparent) 75%, currentColor 100%);
+}
+html[data-vibe="classic"][data-theme="light"] .explore-hint { animation-name: hint-breathe-light; }
+@keyframes hint-breathe-light { 0%, 100% { color: color-mix(in srgb, var(--fg) 72%, transparent); } 50% { color: var(--fg); } }
 
 /* the name at the top can't be selected or copied (it also carries the secret admin shortcut) */
 .hero-name { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

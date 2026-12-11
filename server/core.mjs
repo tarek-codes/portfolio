@@ -546,17 +546,21 @@ export async function handle({method, url, headers = {}, body, ip = 'unknown'}) 
 
     if (p === '/api/session' && method === 'GET') { checkToken(headers); return json(200, {ok: true}); }
 
-    // images uploaded from the admin: kept in the store, served publicly and cached for good (each upload gets a new id)
+    // images uploaded from the admin: kept in the store, served publicly with a standard .webp path and cached for good
     if (method === 'POST' && p === '/api/upload') {
       checkToken(headers);
       const data = body && typeof body.data === 'string' ? body.data : '';
       const mm = data.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
       if (!mm || data.length > 900 * 1024) throw new HttpError(400, 'Use a JPEG, PNG or WebP image under about 650 KB after resizing.');
-      const id = crypto.randomBytes(12).toString('hex');
+      const rawName = body && typeof body.name === 'string' ? body.name : '';
+      const base = rawName.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'img';
+      const suffix = crypto.randomBytes(4).toString('hex');
+      const ext = mm[1] === 'image/webp' ? 'webp' : mm[1] === 'image/png' ? 'png' : 'jpg';
+      const id = `${base}-${suffix}.${ext}`;
       await getStore().putImage(id, data);
       return json(200, {url: `/api/img/${id}`});
     }
-    const im = p.match(/^\/api\/img\/([a-f0-9]{24})$/);
+    const im = p.match(/^\/api\/img\/([a-f0-9]{24}|[a-z0-9][a-z0-9-]{0,60}\.(?:webp|png|jpg))$/);
     if (method === 'GET' && im) {
       const data = await getStore().getImage(im[1]);
       const mm = data && data.match(/^data:(image\/[a-z]+);base64,(.+)$/);
