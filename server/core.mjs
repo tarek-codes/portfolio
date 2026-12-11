@@ -598,6 +598,8 @@ export async function handle({method, url, headers = {}, body, ip = 'unknown'}) 
   } catch (err) {
     if (err instanceof HttpError) return json(err.status, {error: err.message});
     console.error('[api]', err && err.message);
+    // a read-only disk (Vercel) means no database is connected: say so instead of a vague error
+    if (err && (err.code === 'ENOENT' || err.code === 'EROFS' || err.code === 'EACCES') && /mkdir|open|rename/.test(err.message || '')) return json(503, {error: 'Saving is not available: connect an Upstash Redis or Vercel KV database to this project (Vercel > Storage), then redeploy.'});
     return json(500, {error: 'Something went wrong on the server.'});
   }
 }
