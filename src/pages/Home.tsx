@@ -54,6 +54,7 @@ function PhotoStack() {
   const [n, setN] = useState(0);
   const [leaving, setLeaving] = useState<string | null>(null);
   const many = photos.length > 1;
+  const drag = useRef<{ x: number; y: number } | null>(null);
   // a hint on the portrait on page load until the first change
   const [hint, setHint] = useState(many);
   useEffect(() => {
@@ -70,9 +71,16 @@ function PhotoStack() {
     <div
       className="photo-stack"
       onDoubleClick={next}
+      // press and fling the photo away sideways (or up/down on a mouse) to see the next one
+      onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY }; }}
+      onPointerUp={(e) => {
+        const d = drag.current; drag.current = null;
+        if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 60) next();
+      }}
+      onPointerCancel={() => { drag.current = null; }}
       onKeyDown={(e) => { if (e.key === 'Enter') next(); }}
       tabIndex={many ? 0 : undefined}
-      title={many ? 'Double-click for the next photo' : undefined}
+      title={many ? 'Double-click or drag away for the next photo' : undefined}
     >
       <img key={photos[n]} className={`about-photo about-main${n ? ' is-new' : ''}`} src={photos[n]} alt={n ? '' : `Portrait of ${profile.name}`} draggable={false} />
       {hint && <span className="photo-hint" aria-hidden="true"><CursorArrowRaysIcon width={18} height={18} />{window.matchMedia('(pointer: coarse)').matches ? 'Double-tap' : 'Double-click'} to see next</span>}

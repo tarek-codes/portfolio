@@ -148,7 +148,7 @@ html:is([data-vibe="classic"],[data-vibe="paper"],[data-vibe="forest"]) .hero-na
 @media (prefers-reduced-motion: reduce) { .explore-hint, .explore-hint i { animation: none; } }
 
 /* the portrait with more photos behind it: tucked in a little when closed, fanned out on double-click */
-.photo-stack { position: relative; width: fit-content; max-width: 100%; user-select: none; }
+.photo-stack { position: relative; width: fit-content; max-width: 100%; user-select: none; touch-action: pan-y; }
 .photo-stack[tabindex] { cursor: pointer; }
 .about-main { position: relative; z-index: 3; }
 .about-photo.about-leave { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 5; pointer-events: none; animation: photo-leave 0.65s ease-in-out forwards; }
