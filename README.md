@@ -174,7 +174,12 @@ Open `/admin` and sign in. Visitors can only read; every change needs a signed s
 The admin is a full-screen dashboard with a side navigation (an icon and colour for every list, collapsible to an icon rail) and a rounded content panel. It follows the site theme (it has its own theme picker and light/dark switch), is responsive down to phones, and each list is paginated. A **Preview** button shows the matching part of the public site next to the editor, reloads after every save, and can be resized or closed. Every image field has an **Upload** button: the browser shrinks the picture, the server stores it with your content and the field gets its address.
 
 <p align="center">
-  <img src="docs/screenshots/admin-login.jpg" alt="The admin sign-in page" width="70%">
+  <img src="docs/screenshots/admin-login.jpg" alt="The admin sign-in page" width="49%">
+  <img src="docs/screenshots/admin-dashboard.jpg" alt="The admin dashboard: side navigation and a paginated list" width="49%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/admin-preview.jpg" alt="The Memes list with the live preview of the site beside it" width="49%">
+  <img src="docs/screenshots/admin-profile.jpg" alt="The Profile editor with social links and the About me section" width="49%">
 </p>
 
 | Collection | Edits |

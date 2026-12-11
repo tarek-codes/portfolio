@@ -263,3 +263,5 @@ textarea.adm-input { resize: vertical; line-height: 1.5; }
 .adm-brand-mark { background: var(--fg); color: var(--bg); }
 .adm-login h1 { color: var(--fg); }
 .adm-login-mark { background: var(--fg); color: var(--bg); }
+/* never squeeze a block to fit the panel: the panel scrolls instead (lists and forms were being cut off) */
+.adm-main > * { flex-shrink: 0; }
