@@ -258,3 +258,12 @@ html:is([data-vibe="classic"],[data-vibe="paper"],[data-vibe="forest"]) .hero-na
   .cv-body { overflow: visible; padding: 0; background: #fff; }
   .cv-sheet { border: none; border-radius: 0; padding: 0; }
 }
+
+/* Phones: centre the name, social links and roles */
+@media (max-width: 720px) {
+  .hero-name, .hero-role, .hero-role * { text-align: center !important; }
+  .hero-role { display: block; width: 100%; }
+  .hero-role .hero-dot { display: none; }
+  .hero-role .hero-word { display: block; width: fit-content; margin-inline: auto; }
+  .hero-links { justify-content: center; }
+}

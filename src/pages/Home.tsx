@@ -109,7 +109,7 @@ export default function Home() {
             <span onClick={(e) => { if (e.detail === 3) navigate('/admin'); }}>{profile.name.split(' ')[0]}</span>{profile.name.slice(profile.name.split(' ')[0].length)}
           </Heading></div>
         <div data-hero>
-          <HStack gap={3} wrap="wrap">
+          <HStack gap={3} wrap="wrap" className="hero-links">
             {profile.links.map((l) => (
               <span key={l.label} className={`brand brand-${l.label.toLowerCase()}`}>
               <Button
