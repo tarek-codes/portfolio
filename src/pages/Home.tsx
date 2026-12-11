@@ -63,23 +63,31 @@ function PhotoStack() {
   useEffect(() => {
     if (many) setHint(true);
   }, [many]);
-  const next = () => {
+  // which way the photo slides on touch screens: 'r' = swiped right (next), 'l' = swiped left (previous)
+  const [slide, setSlide] = useState<'l' | 'r' | null>(null);
+  const go = (step: 1 | -1) => {
     if (!many) return;
     setHint(false);
+    setSlide(touchy ? (step === 1 ? 'r' : 'l') : null);
     setLeaving(photos[n % photos.length]);
-    setN((n + 1) % photos.length);
-    setTimeout(() => setLeaving(null), 650);
+    setN((n + step + photos.length) % photos.length);
+    setTimeout(() => setLeaving(null), 450);
   };
+  const next = () => go(1);
   return (
     <div
-      className="photo-stack"
+      className={`photo-stack${slide ? ` is-slide-${slide}` : ''}`}
       onDoubleClick={() => { if (Date.now() + lastTap.current > 700 || lastTap.current >= 0) next(); }}
-      // press and fling the photo away sideways (or up/down on a mouse) to see the next one
+      // mouse: press and fling the photo away; touch: swipe it sideways
       onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY }; }}
       onPointerUp={(e) => {
         const d = drag.current; drag.current = null;
         if (!d) return;
-        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 60) { next(); return; }
+        const dx = e.clientX - d.x, dy = e.clientY - d.y;
+        if (touchy) {
+          // phones: swipe right for the next photo, left for the previous one
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { go(dx > 0 ? 1 : -1); return; }
+        } else if (Math.hypot(dx, dy) > 60) { next(); return; }
         if (e.pointerType === 'touch') {
           const now = Date.now();
           if (now - lastTap.current < 350) { lastTap.current = -Date.now(); next(); } else lastTap.current = now;
@@ -88,7 +96,7 @@ function PhotoStack() {
       onPointerCancel={() => { drag.current = null; }}
       onKeyDown={(e) => { if (e.key === 'Enter') next(); }}
       tabIndex={many ? 0 : undefined}
-      title={many ? 'Double-click or drag away for the next photo' : undefined}
+      title={many ? (touchy ? 'Swipe or double-tap for the next photo' : 'Double-click or drag away for the next photo') : undefined}
     >
       <img key={photos[n]} className={`about-photo about-main${n ? ' is-new' : ''}`} src={photos[n]} alt={n ? '' : `Portrait of ${profile.name}`} draggable={false} />
       {hint && <span className="photo-hint" aria-hidden="true"><CursorArrowRaysIcon width={18} height={18} />{touchy ? 'Double-tap' : 'Double-click'} to see next</span>}

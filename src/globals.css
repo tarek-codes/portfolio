@@ -164,7 +164,17 @@ html:is([data-vibe="classic"],[data-vibe="paper"],[data-vibe="forest"]) .hero-na
 .about-main.is-new { animation: photo-arrive 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes photo-leave { 0% { transform: none; } 45% { transform: translateX(-62%) rotate(-7deg); z-index: 5; } 46% { z-index: 0; } 100% { transform: scale(0.92); z-index: 0; opacity: 0; } }
 @keyframes photo-arrive { from { transform: scale(0.94); opacity: 0.6; } to { transform: none; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .about-leave, .about-main.is-new { animation: none; } .about-leave { display: none; } }
+/* touch screens: the photo slides sideways with the swipe (transform and opacity only, so it stays on the GPU) */
+.is-slide-r .about-photo.about-leave { animation: slide-out-r 0.42s cubic-bezier(0.22, 0.8, 0.3, 1) forwards; }
+.is-slide-l .about-photo.about-leave { animation: slide-out-l 0.42s cubic-bezier(0.22, 0.8, 0.3, 1) forwards; }
+.is-slide-r .about-main.is-new, .is-slide-r .about-main { animation: slide-in-r 0.42s cubic-bezier(0.22, 0.8, 0.3, 1); }
+.is-slide-l .about-main.is-new, .is-slide-l .about-main { animation: slide-in-l 0.42s cubic-bezier(0.22, 0.8, 0.3, 1); }
+@keyframes slide-out-r { to { transform: translate3d(70%, 0, 0) rotate(6deg); opacity: 0; } }
+@keyframes slide-out-l { to { transform: translate3d(-70%, 0, 0) rotate(-6deg); opacity: 0; } }
+@keyframes slide-in-r { from { transform: translate3d(-22%, 0, 0) scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes slide-in-l { from { transform: translate3d(22%, 0, 0) scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
+.about-photo { will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) { .about-leave, .about-main.is-new, .about-main { animation: none !important; } .about-leave { display: none; } }
 /* a one-off hint at the top left of the portrait, until the first change */
 .photo-hint { position: absolute; top: 12px; left: 12px; z-index: 6; pointer-events: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.6); animation: hint-in 0.5s ease both, hint-pulse 2.4s ease-in-out 0.5s infinite; }
 .photo-hint svg { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85)); transform-origin: 30% 30%; animation: hint-tap 1.6s ease-in-out infinite; }
