@@ -198,7 +198,6 @@
 
 .orbit-mobile-grid {
   display: grid;
-  touch-action: pan-y;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
@@ -225,14 +224,21 @@
     width: 100%;
   }
 
+  /* one swipeable row instead of a stack: left/right to move through every project */
   .orbit-mobile-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    padding: 4px 2px 12px;
+    scrollbar-width: none;
   }
+  .orbit-mobile-grid::-webkit-scrollbar { display: none; }
+  .orbit-mobile-grid > .orbit-link { flex: 0 0 44%; scroll-snap-align: start; min-width: 0; }
+  .orbit-mobile-wrap .orbit-pagination { display: none; }
 }
 
 @media (max-width: 560px) {
-  .orbit-mobile-grid {
-    grid-template-columns: 1fr;
-  }
+  .orbit-mobile-grid > .orbit-link { flex-basis: 82%; }
 }
