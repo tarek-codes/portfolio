@@ -1,6 +1,6 @@
 /*
- * Unique visitors. The browser keeps one random id (no personal data) and tells the server once per session; the server
- * counts each id once. Returns the total, or null when there is no backend (static hosting) or the owner is in /admin.
+ * Unique visitors. The browser pings the server once per session; the server counts each IP address (stored only as a salted hash)
+ * Returns the total, or null when there is no backend (static hosting) or the owner is in /admin.
  */
 const KEY = 'portfolio:visitor-id';
 let pending: Promise<number | null> | null = null;

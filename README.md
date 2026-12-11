@@ -57,7 +57,7 @@ Software Engineer · AI-Native Full-Stack Developer · Generalist · Dhaka, Bang
 | **Light and dark** | A white light mode and a near-black dark mode, both strictly monochrome apart from per-section accent colours, with a droplet animation when you switch. |
 | **Eight more looks** | A 3×3 theme grid beside the light/dark switch restyles the whole site: Terminal, Paper, Neon, Forest, **Lava**, **Freeze**, **Windows 95** and **Glass**, each with its own palette, fonts, shapes and atmosphere. See [Themes](#themes). |
 | **Light on the wire** | Interest pages and the admin load on demand, images are WebP at display size, and the main script is about 231 KB gzipped. |
-| **Private visitor count** | A unique-visitor counter that stores only salted hashes of random IDs. No cookies, no personal data. |
+| **Private visitor count** | A unique-visitor counter that counts each different IP address once and stores only a salted hash of it, never the address. No cookies, no personal data. |
 
 ## Tour of the site
 
@@ -346,7 +346,7 @@ Everything has defaults in `src/content.ts`. Edits are stored on the server and 
 
 - The admin password is never stored: only a salted `scrypt` hash and a session-signing secret live in `.env` or the host's environment.
 - Login attempts are rate-limited per IP, sessions expire after 4 hours (rotate `ADMIN_SESSION_SECRET` to end all of them at once), the page is served with a Content-Security-Policy, and every write is validated against the schema on the server.
-- The visitor counter stores a salted SHA-256 hash of a random browser ID, never the ID itself, and allows each IP only a few new IDs an hour. The `/admin` page is not counted.
+- The visitor counter counts each different IP address once and stores only a salted SHA-256 hash of it, never the address itself. The `/admin` page is not counted.
 
 ## Getting started
 
@@ -384,7 +384,7 @@ Copy `.env.example` to `.env` (or set these in your host's environment).
 | Method and path | Access | Purpose |
 | --- | --- | --- |
 | `GET /api/content` | Public | Edited content. |
-| `POST /api/visit` | Public | Counts a unique visitor (`{id}`); returns the total. |
+| `POST /api/visit` | Public | Counts the caller's IP once (body `{id}` is only a sanity check); returns the total. |
 | `GET /api/visitors` | Public | The unique-visitor count. |
 | `POST /api/login` | Public | `{password}` → `{token}`. |
 | `GET /api/session` | Token | Checks a token. |

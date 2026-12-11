@@ -533,7 +533,8 @@ export async function handle({method, url, headers = {}, body, ip = 'unknown'}) 
       const id = body && typeof body.id === 'string' ? body.id : '';
       if (!/^[A-Za-z0-9-]{16,64}$/.test(id)) throw new HttpError(400, 'Bad visitor id.');
       visitBrake(ip);
-      return json(200, {count: await getStore().addVisitor(hashVisitor(id))});
+      // unique means a different IP address; only a salted hash of it is stored, never the address itself
+      return json(200, {count: await getStore().addVisitor(hashVisitor(`ip:${ip}`))});
     }
 
     if (method === 'POST' && p === '/api/login') {
