@@ -72,6 +72,8 @@ const ROLE_PRESETS: RolePreset[] = [
 ];
 
 const DEFAULT_CV = '/docs/Tarek_Alam_Bhuiyan_CV.pdf';
+/** Only a same-site path or an http(s) address may reach href/src; anything else falls back to the built-in CV. */
+const cvUrl = (u: string) => (/^(https?:\/\/|\/(?!\/))/i.test(u) ? u : DEFAULT_CV);
 const FORMATS: {id: CvFormat; label: string}[] = [
   {id: 'ats', label: 'Classic (ATS)'},
   {id: 'latex', label: 'LaTeX'},
@@ -466,7 +468,7 @@ export default function CvModal({isOpen, onClose}: {isOpen: boolean; onClose: ()
           </div>
           <HStack gap={2} align="center" className="cv-actions">
             {original ? (
-              <a className="cv-btn" href={profile.cv || DEFAULT_CV} target="_blank" rel="noreferrer">
+              <a className="cv-btn" href={cvUrl(profile.cv || '')} target="_blank" rel="noreferrer">
                 <Icon icon={ArrowTopRightOnSquareIcon} size="sm" color="inherit" />
                 <span>Open</span>
               </a>
@@ -485,9 +487,9 @@ export default function CvModal({isOpen, onClose}: {isOpen: boolean; onClose: ()
         <div className="cv-body">
           {original ? (
             <div className="cv-original">
-              <iframe title="Original CV" src={`${profile.cv || DEFAULT_CV}#view=FitH`} />
+              <iframe title="Original CV" src={`${cvUrl(profile.cv || '')}#view=FitH`} />
               <p className="cv-original-note">
-                <a className="cv-btn" href={profile.cv || DEFAULT_CV} download><Icon icon={ArrowDownTrayIcon} size="sm" color="inherit" /><span>Download PDF</span></a>
+                <a className="cv-btn" href={cvUrl(profile.cv || '')} download><Icon icon={ArrowDownTrayIcon} size="sm" color="inherit" /><span>Download PDF</span></a>
                 <span>Can't see it above? Open or download the PDF.</span>
               </p>
             </div>

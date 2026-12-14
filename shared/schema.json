@@ -28,7 +28,7 @@
     {
      "key": "cv",
      "label": "Original CV (PDF address)",
-     "type": "text"
+     "type": "url"
     },
     {
      "key": "links",
