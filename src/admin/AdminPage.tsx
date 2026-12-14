@@ -10,6 +10,7 @@ import ProfileForm from './ProfileForm';
 import MediaSearch from './MediaSearch';
 import MusicSearch, {MUSIC, MUSIC_TABS} from './MusicSearch';
 import GameSearch from './GameSearch';
+import BulkUpload from './BulkUpload';
 import {UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon, MapPinIcon, FilmIcon, PuzzlePieceIcon, LightBulbIcon, ComputerDesktopIcon, PhotoIcon, PencilSquareIcon, MusicalNoteIcon, ArrowTopRightOnSquareIcon, ArrowRightOnRectangleIcon, Cog6ToothIcon, ChevronDoubleLeftIcon, ChevronDoubleRightIcon, EyeIcon, EyeSlashIcon, LockClosedIcon, FaceSmileIcon} from '@heroicons/react/24/outline';
 import './admin.css';
 
@@ -28,8 +29,8 @@ const BLURB: Record<string, string> = {
   watched: 'Movies and series you have watched. Search finds posters and details, or import your Letterboxd diary.',
   games: 'Games you play. Search the Steam store to fill in the cover and details.',
   learning: 'What you are learning right now.',
-  photos: 'Your photography gallery. Upload photos and give each a title, category and place.',
-  memes: 'Memes for the Memes page. Upload each image and give it a title and an optional caption.',
+  photos: 'Your photography gallery. Upload one or many photos at once, then give each a title, category and place.',
+  memes: 'Memes for the Memes page. Upload one or many images at once, then add a title and an optional caption.',
   writing: 'Posts shown on the Writing page.',
   setup: 'The gear and tools on the My Setup page.',
   favartists: 'Your favourite artists. Search by name to add one with its picture.',
@@ -198,6 +199,7 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
   };
   const addMusic = async (adds: Obj[]) => { await save([...list, ...adds], `Added ${adds.length} to "${def.label}".`); };
   const addMedia = async (adds: Watched[]) => { await save([...list, ...adds], `Added ${adds.length} to your watched list.`); };
+  const addPictures = async (adds: Obj[]) => { await save([...list, ...adds], `Added ${adds.length} to "${def.label}". Open one to add a caption or details.`); };
   const addGames = async (adds: Game[]) => { await save([...list, ...adds], `Added ${adds.length} to your games list.`); };
 
   return (
@@ -281,6 +283,7 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
             <>
               {name === 'watched' && <MediaSearch items={list as unknown as Watched[]} onAdd={addMedia} />}
               {MUSIC[name] && <MusicSearch key={name} name={name} items={list} onAdd={addMusic} />}
+              {(name === 'photos' || name === 'memes') && <BulkUpload kind={name} onAdd={addPictures} />}
               {name === 'games' && <GameSearch items={list as unknown as Game[]} onAdd={addGames} />}
               <div className="adm-actions">
                 <button className="adm-btn" onClick={() => { setDraft(blankItem(def)); setEditing('new'); }}>+ Add {def.label.toLowerCase()} manually</button>
@@ -291,7 +294,7 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
                   <li key={i} className="adm-item">
                     {name === 'watched' && (it.poster ? <img className="adm-thumb" src={String(it.poster)} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <div className="adm-thumb adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
                     {MUSIC[name] && (it.image ? <img className="adm-thumb adm-sq" src={String(it.image)} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <div className="adm-thumb adm-sq adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
-                    {name === 'photos' && (it.src ? <img className="adm-thumb adm-sq" src={String(it.src)} alt="" loading="lazy" /> : <div className="adm-thumb adm-sq adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
+                    {(name === 'photos' || name === 'memes') && (it.src ? <img className="adm-thumb adm-sq" src={String(it.src)} alt="" loading="lazy" /> : <div className="adm-thumb adm-sq adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
                     {name === 'games' && (it.cover ? <img className="adm-thumb adm-sq" src={String(it.cover)} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <div className="adm-thumb adm-sq adm-noposter" aria-hidden="true">{titleOf(it).slice(0, 1)}</div>)}
                     <div className="adm-item-body">
                       <strong>{titleOf(it)}</strong>

@@ -6,6 +6,7 @@
 //   GET    /api/session              checks a token
 //   PUT    /api/content/:name        {value}  (auth)   save a collection
 //   DELETE /api/content/:name                 (auth)   drop edits, back to the built-in default
+//   GET    /api/geocode?q=           (auth)  place search for the travel form
 //   GET    /api/search?type=&q=      (auth)  movie / series search
 //   GET    /api/music?type=&q=       (auth)  artist / track / album / genre search (Deezer's free public API)
 //   GET    /api/letterboxd?user=     (auth)  a Letterboxd diary (public RSS feed)
@@ -473,6 +474,27 @@ async function spotifyPlaylist(rawUrl) {
 
 /* ---------------- games search (Steam Store public API: free, no key; Wikipedia fallback) ---------------- */
 
+// place search for the travel form (OpenStreetMap Nominatim: free, no key; usage policy asks for a real User-Agent and low volume)
+const geoCache = new Map();
+async function geocode(q) {
+  q = String(q || '').trim();
+  if (q.length < 2 || q.length > 100) throw new HttpError(400, 'Type at least 2 characters.');
+  const key = q.toLowerCase();
+  const hit = geoCache.get(key);
+  if (hit && Date.now() - hit.at < 60 * 60 * 1000) return hit.data;
+  const d = await getJson(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&addressdetails=1&accept-language=en&q=${encodeURIComponent(q)}`);
+  const results = (Array.isArray(d) ? d : []).map((x) => {
+    const a = x.address || {};
+    const name = x.name || (x.display_name || '').split(',')[0].trim();
+    const area = [a.state_district || a.county || a.city || a.state, a.country].filter(Boolean).join(', ');
+    return {name, area, label: x.display_name || name, lat: Math.round(Number(x.lat) * 1e5) / 1e5, lon: Math.round(Number(x.lon) * 1e5) / 1e5};
+  }).filter((r) => r.name && Number.isFinite(r.lat) && Number.isFinite(r.lon));
+  const data = {results};
+  if (geoCache.size > 200) geoCache.clear();
+  geoCache.set(key, {at: Date.now(), data});
+  return data;
+}
+
 const gamesCache = new Map();
 async function gamesSearch(q) {
   q = String(q || '').trim();
@@ -590,6 +612,7 @@ export async function handle({method, url, headers = {}, body, ip = 'unknown'}) 
 
     if (method === 'GET' && p === '/api/search') { checkToken(headers); return json(200, await search(u.searchParams.get('type'), u.searchParams.get('q'))); }
     if (method === 'GET' && p === '/api/music') { checkToken(headers); return json(200, await music(u.searchParams.get('type'), u.searchParams.get('q'))); }
+    if (method === 'GET' && p === '/api/geocode') { checkToken(headers); return json(200, await geocode(u.searchParams.get('q'))); }
     if (method === 'GET' && p === '/api/games') { checkToken(headers); return json(200, await gamesSearch(u.searchParams.get('q'))); }
     if (method === 'GET' && p === '/api/letterboxd') { checkToken(headers); return json(200, await letterboxd(u.searchParams.get('user'))); }
     if (method === 'GET' && p === '/api/spotify/config') { checkToken(headers); return json(200, {configured: Boolean(process.env.SPOTIFY_CLIENT_ID), clientId: process.env.SPOTIFY_CLIENT_ID || ''}); }

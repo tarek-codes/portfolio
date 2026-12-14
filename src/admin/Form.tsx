@@ -2,14 +2,33 @@ import {useState} from 'react';
 import type {Field} from '../schema';
 import {api} from './api';
 import ImageEditor from './ImageEditor';
+import GeoFinder, {nearestDistrict, slug} from './GeoFinder';
 
 type Obj = Record<string, unknown>;
 
 /** A form for one object, built from the schema's field list. Calls onChange with the whole updated object. */
 export function FieldsForm({fields, value, onChange}: {fields: Field[]; value: Obj; onChange: (v: Obj) => void}) {
-  const set = (key: string, v: unknown) => onChange({...value, [key]: v});
+  const keys = new Set(fields.map((f) => f.key));
+  const places = keys.has('lat') && keys.has('lon') && keys.has('name');
+  const set = (key: string, v: unknown) => {
+    const next: Obj = {...value, [key]: v};
+    // the id follows the name until it has been edited by hand
+    if (key === 'name' && keys.has('id') && (!value.id || value.id === slug(String(value.name ?? '')))) next.id = slug(String(v));
+    // a typed coordinate pair picks the district when none is chosen yet
+    if ((key === 'lat' || key === 'lon') && keys.has('district') && !next.district && next.lat !== '' && next.lon !== '' && next.lat != null && next.lon != null) next.district = nearestDistrict(Number(next.lat), Number(next.lon));
+    onChange(next);
+  };
+  const pickPlace = (h: {name: string; area: string; lat: number; lon: number}) => {
+    const next: Obj = {...value, lat: h.lat, lon: h.lon};
+    if (keys.has('district')) next.district = nearestDistrict(h.lat, h.lon);
+    if (!value.name) next.name = h.name;
+    if (keys.has('area') && !value.area) next.area = h.area;
+    if (keys.has('id') && (!value.id || value.id === slug(String(value.name ?? '')))) next.id = slug(String(next.name));
+    onChange(next);
+  };
   return (
     <div className="adm-fields">
+      {places && <GeoFinder onPick={pickPlace} />}
       {fields.map((f) => (
         <FieldInput key={f.key} field={f} value={value[f.key]} onChange={(v) => set(f.key, v)} />
       ))}
