@@ -5,6 +5,8 @@ export const profile = {
   summary:
     'Based in Dhaka, Bangladesh, I build full-stack web applications, backend services and AI systems: REST APIs, authentication, real-time features, RAG pipelines and ML models. BSc in Computer Science & Engineering from BRAC University, with a solid footing in data structures, algorithms and system design.',
   email: 'tarekalambhuiyan@gmail.com',
+  /** The hand-made CV shown first in the CV builder; replace it from the admin (Profile > Original CV). */
+  cv: '/docs/Tarek_Alam_Bhuiyan_CV.pdf',
   links: [
     {label: 'GitHub', href: 'https://github.com/tarek-codes'},
     {label: 'LinkedIn', href: 'https://www.linkedin.com/in/tarekalambhuiyan'},

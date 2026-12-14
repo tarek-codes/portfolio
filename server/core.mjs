@@ -577,22 +577,23 @@ export async function handle({method, url, headers = {}, body, ip = 'unknown'}) 
     if (method === 'POST' && p === '/api/upload') {
       checkToken(headers);
       const data = body && typeof body.data === 'string' ? body.data : '';
-      const mm = data.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
-      if (!mm || data.length > 900 * 1024) throw new HttpError(400, 'Use a JPEG, PNG or WebP image under about 650 KB after resizing.');
+      const mm = data.match(/^data:((?:image\/(?:jpeg|png|webp))|application\/pdf);base64,([A-Za-z0-9+/=]+)$/);
+      const pdf = Boolean(mm) && mm[1] === 'application/pdf';
+      if (!mm || data.length > (pdf ? 960 : 900) * 1024) throw new HttpError(400, pdf ? 'A PDF must be under about 700 KB. Compress it, or paste a link instead.' : 'Use a JPEG, PNG or WebP image under about 650 KB after resizing.');
       const rawName = body && typeof body.name === 'string' ? body.name : '';
       const base = rawName.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'img';
       const suffix = crypto.randomBytes(4).toString('hex');
-      const ext = mm[1] === 'image/webp' ? 'webp' : mm[1] === 'image/png' ? 'png' : 'jpg';
+      const ext = pdf ? 'pdf' : mm[1] === 'image/webp' ? 'webp' : mm[1] === 'image/png' ? 'png' : 'jpg';
       const id = `${base}-${suffix}.${ext}`;
       await getStore().putImage(id, data);
       return json(200, {url: `/api/img/${id}`});
     }
-    const im = p.match(/^\/api\/img\/([a-f0-9]{24}|[a-z0-9][a-z0-9-]{0,60}\.(?:webp|png|jpg))$/);
+    const im = p.match(/^\/api\/img\/([a-f0-9]{24}|[a-z0-9][a-z0-9-]{0,60}\.(?:webp|png|jpg|pdf))$/);
     if (method === 'GET' && im) {
       const data = await getStore().getImage(im[1]);
-      const mm = data && data.match(/^data:(image\/[a-z]+);base64,(.+)$/);
+      const mm = data && data.match(/^data:((?:image\/[a-z]+)|application\/pdf);base64,(.+)$/);
       if (!mm) throw new HttpError(404, 'Not found.');
-      return {status: 200, raw: Buffer.from(mm[2], 'base64'), headers: {'Content-Type': mm[1], 'Cache-Control': 'public, max-age=31536000, immutable'}};
+      return {status: 200, raw: Buffer.from(mm[2], 'base64'), headers: {'Content-Type': mm[1], 'Cache-Control': 'public, max-age=31536000, immutable', ...(mm[1] === 'application/pdf' ? {'Content-Disposition': 'inline'} : {})}};
     }
 
     const m = p.match(/^\/api\/content\/([a-z]+)$/);

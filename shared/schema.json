@@ -26,6 +26,11 @@
      "type": "text"
     },
     {
+     "key": "cv",
+     "label": "Original CV (PDF address)",
+     "type": "text"
+    },
+    {
      "key": "links",
      "label": "Social links",
      "type": "list",

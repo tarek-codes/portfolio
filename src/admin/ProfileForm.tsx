@@ -1,4 +1,5 @@
-import type {ComponentType, ReactNode, SVGProps} from 'react';
+import {useState, type ComponentType, type ReactNode, type SVGProps} from 'react';
+import {api} from './api';
 import {
   IdentificationIcon, EnvelopeIcon, LinkIcon, UserCircleIcon, SparklesIcon, BriefcaseIcon, DocumentTextIcon, PlusIcon, TrashIcon, ArrowUpIcon, ArrowDownIcon,
   ArrowTopRightOnSquareIcon,
@@ -73,6 +74,42 @@ function Rows({items, onChange, blank, icon, children, addLabel}: {
   );
 }
 
+const DEFAULT_CV = '/docs/Tarek_Alam_Bhuiyan_CV.pdf';
+
+/** Your hand-made CV: upload a PDF (as often as you like) or paste a link. It shows first in the CV builder, under "Original". */
+function CvUpload({value, onChange}: {value: string; onChange: (v: string) => void}) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const pick = async (file?: File) => {
+    if (!file) return;
+    setErr('');
+    if (file.type !== 'application/pdf') { setErr('Choose a PDF file.'); return; }
+    if (file.size > 700 * 1024) { setErr('That PDF is over 700 KB. Compress it, or paste a link to it instead.'); return; }
+    setBusy(true);
+    try {
+      const data = await new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(new Error('Could not read the file.')); r.readAsDataURL(file); });
+      const r = await api<{url: string}>('/api/upload', {method: 'POST', body: {data, name: file.name}});
+      onChange(r.url);
+    } catch (e) { setErr((e as Error).message || 'Upload failed.'); } finally { setBusy(false); }
+  };
+  return (
+    <div className="adm-field">
+      <span className="adm-label">CV file (PDF)</span>
+      <div className="adm-img-row">
+        <input className="adm-input" type="text" value={value} onChange={(e) => onChange(e.target.value)} placeholder="Paste a PDF address, or upload" aria-label="CV address" />
+        <label className={'adm-btn adm-secondary adm-upload' + (busy ? ' is-busy' : '')}>
+          {busy ? 'Uploading…' : 'Upload PDF'}
+          <input type="file" accept="application/pdf" hidden disabled={busy} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ''; }} />
+        </label>
+        {value && <a className="adm-btn adm-secondary" href={value} target="_blank" rel="noreferrer">View</a>}
+        {value !== DEFAULT_CV && <button type="button" className="adm-btn adm-secondary" onClick={() => onChange(DEFAULT_CV)}>Use the built-in CV</button>}
+      </div>
+      {err && <span role="alert" className="adm-error">{err}</span>}
+      <span className="adm-help">Then press Save. Upload a new PDF any time to replace it.</span>
+    </div>
+  );
+}
+
 const linkIcon = (label: string): Ico => (brandIcons as Record<string, Ico>)[label] ?? LinkIcon;
 
 export default function ProfileForm({
@@ -97,6 +134,10 @@ export default function ProfileForm({
           <span className="adm-label">Summary</span>
           <textarea className="adm-input" rows={4} value={str(profile.summary)} onChange={(e) => p('summary', e.target.value)} />
         </label>
+      </Card>
+
+      <Card icon={DocumentTextIcon} color="#06b6d4" title="Original CV" hint="The CV you made yourself. Visitors see it first in the CV builder, under the Original pill." onSave={() => onSaveProfile('Original CV')} saveLabel="Save CV" busy={busy}>
+        <CvUpload value={str(profile.cv)} onChange={(v) => p('cv', v)} />
       </Card>
 
       <Card icon={EnvelopeIcon} color="#10b981" title="Contact and links" hint="Your email and the buttons under your name. GitHub, LinkedIn, LeetCode and X get their own logo." onSave={() => onSaveProfile('Contact and links')} saveLabel="Save contact & links" busy={busy}>

@@ -274,3 +274,9 @@ html:is([data-vibe="classic"],[data-vibe="paper"],[data-vibe="forest"]) .hero-na
   .hero-role .hero-word { display: block; width: fit-content; margin-inline: auto; }
   .hero-links { justify-content: center; }
 }
+
+/* CV builder: the hand-made PDF shown under the "Original" pill */
+.cv-original { display: flex; flex-direction: column; gap: 10px; padding: 14px; min-height: 0; flex: 1; }
+.cv-original iframe { width: 100%; height: min(74dvh, 1100px); border: 1px solid var(--edge); border-radius: 8px; background: #fff; }
+.cv-original-note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font-size: 12.5px; opacity: 0.85; }
+a.cv-btn { text-decoration: none; }

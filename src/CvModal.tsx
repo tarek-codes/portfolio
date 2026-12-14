@@ -2,7 +2,7 @@ import {useRef, useState} from 'react';
 import {Dialog} from '@astryxdesign/core/Dialog';
 import {HStack} from '@astryxdesign/core/HStack';
 import {Icon} from '@astryxdesign/core/Icon';
-import {XMarkIcon, PrinterIcon, EnvelopeIcon, PencilSquareIcon, CheckIcon, ArrowDownTrayIcon} from '@heroicons/react/24/outline';
+import {XMarkIcon, PrinterIcon, ArrowTopRightOnSquareIcon, EnvelopeIcon, PencilSquareIcon, CheckIcon, ArrowDownTrayIcon} from '@heroicons/react/24/outline';
 import {profile, experience, education, skills, projects, achievements} from './content';
 import {brandIcons} from './icons';
 import '@fontsource-variable/newsreader';
@@ -71,6 +71,7 @@ const ROLE_PRESETS: RolePreset[] = [
   },
 ];
 
+const DEFAULT_CV = '/docs/Tarek_Alam_Bhuiyan_CV.pdf';
 const FORMATS: {id: CvFormat; label: string}[] = [
   {id: 'ats', label: 'Classic (ATS)'},
   {id: 'latex', label: 'LaTeX'},
@@ -376,7 +377,10 @@ ${FORMAT_CSS}`;
 
 /** Popup CV modal with a role tailorer dropdown, 7 standard software-engineer formats, and strict 1-page A4 PDF printing. */
 export default function CvModal({isOpen, onClose}: {isOpen: boolean; onClose: () => void}) {
-  const [format, setFormat] = useState<CvFormat>('ats');
+  const [view, setView] = useState<CvFormat | 'original'>('original');
+  const original = view === 'original';
+  const format: CvFormat = original ? 'ats' : view;
+  const setFormat = setView;
   const [roleId, setRoleId] = useState<CvRoleId>('default');
   const [editing, setEditing] = useState(false);
   const [resetTick, setResetTick] = useState(0);
@@ -434,7 +438,7 @@ export default function CvModal({isOpen, onClose}: {isOpen: boolean; onClose: ()
         <style>{FORMAT_CSS}</style>
         <div className="cv-toolbar">
           <div className="cv-toolbar-left">
-            <select
+            {!original && <select
               className="cv-role-select"
               aria-label="Tailor CV for role"
               value={roleId}
@@ -443,15 +447,16 @@ export default function CvModal({isOpen, onClose}: {isOpen: boolean; onClose: ()
               {ROLE_PRESETS.map((r) => (
                 <option key={r.id} value={r.id}>{r.label}</option>
               ))}
-            </select>
+            </select>}
             <div className="cv-switcher" role="tablist" aria-label="CV format">
+              <button type="button" role="tab" aria-selected={original} className={'cv-tab' + (original ? ' is-on' : '')} onClick={() => setView('original')}>Original</button>
               {FORMATS.map((f) => (
                 <button
                   key={f.id}
                   type="button"
                   role="tab"
-                  aria-selected={format === f.id}
-                  className={'cv-tab' + (format === f.id ? ' is-on' : '')}
+                  aria-selected={view === f.id}
+                  className={'cv-tab' + (view === f.id ? ' is-on' : '')}
                   onClick={() => setFormat(f.id)}
                 >
                   {f.label}
@@ -460,10 +465,17 @@ export default function CvModal({isOpen, onClose}: {isOpen: boolean; onClose: ()
             </div>
           </div>
           <HStack gap={2} align="center" className="cv-actions">
-            <button type="button" className="cv-btn" onClick={printOnePage}>
-              <Icon icon={PrinterIcon} size="sm" color="inherit" />
-              <span>Print / PDF</span>
-            </button>
+            {original ? (
+              <a className="cv-btn" href={profile.cv || DEFAULT_CV} target="_blank" rel="noreferrer">
+                <Icon icon={ArrowTopRightOnSquareIcon} size="sm" color="inherit" />
+                <span>Open</span>
+              </a>
+            ) : (
+              <button type="button" className="cv-btn" onClick={printOnePage}>
+                <Icon icon={PrinterIcon} size="sm" color="inherit" />
+                <span>Print / PDF</span>
+              </button>
+            )}
             <button type="button" className="cv-close" aria-label="Close CV" onClick={onClose}>
               <XMarkIcon />
             </button>
@@ -471,6 +483,15 @@ export default function CvModal({isOpen, onClose}: {isOpen: boolean; onClose: ()
         </div>
 
         <div className="cv-body">
+          {original ? (
+            <div className="cv-original">
+              <iframe title="Original CV" src={`${profile.cv || DEFAULT_CV}#view=FitH`} />
+              <p className="cv-original-note">
+                <a className="cv-btn" href={profile.cv || DEFAULT_CV} download><Icon icon={ArrowDownTrayIcon} size="sm" color="inherit" /><span>Download PDF</span></a>
+                <span>Can't see it above? Open or download the PDF.</span>
+              </p>
+            </div>
+          ) : (
           <div className="cv-sheet-wrap">
             <div className="cv-edit-tools">
                 {editing && (
@@ -513,6 +534,7 @@ export default function CvModal({isOpen, onClose}: {isOpen: boolean; onClose: ()
             <AchievementsSec />
           </div>
           </div>
+          )}
         </div>
       </div>
     </Dialog>
