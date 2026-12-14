@@ -4,7 +4,7 @@ import {api} from './api';
 type Obj = Record<string, unknown>;
 
 /** Shrinks an image to at most 1600px on its long side and WebP under ~650 KB (what /api/upload accepts). */
-async function shrink(file: File): Promise<{data: string; w: number; h: number}> {
+async function shrink(file: File): Promise<{data: string}> {
   const bmp = await createImageBitmap(file);
   let scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
   for (let q = 0.85; ; q -= 0.1) {
@@ -13,7 +13,7 @@ async function shrink(file: File): Promise<{data: string; w: number; h: number}>
     c.width = w; c.height = h;
     c.getContext('2d')!.drawImage(bmp, 0, 0, w, h);
     const data = c.toDataURL('image/webp', q);
-    if (data.length < 650 * 1024 || Math.max(w, h) < 320) return {data, w, h};
+    if (data.length < 650 * 1024 || Math.max(w, h) < 320) return {data};
     if (q < 0.5) { scale *= 0.8; q = 0.95; }
   }
 }
@@ -35,10 +35,10 @@ export default function BulkUpload({kind, onAdd}: {kind: 'photos' | 'memes'; onA
     try {
       for (let i = 0; i < imgs.length; i++) {
         setStatus(`Uploading ${i + 1} of ${imgs.length}…`);
-        const {data, w, h} = await shrink(imgs[i]);
+        const {data} = await shrink(imgs[i]);
         const r = await api<{url: string}>('/api/upload', {method: 'POST', body: {data, name: imgs[i].name}});
         const title = titleOf(imgs[i].name);
-        items.push(kind === 'photos' ? {src: r.url, title, alt: title, width: w, height: h} : {src: r.url, title});
+        items.push(kind === 'photos' ? {src: r.url, title, alt: title} : {src: r.url, title});
       }
       setStatus('Saving…');
       await onAdd(items);

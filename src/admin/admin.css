@@ -289,3 +289,11 @@ textarea.adm-input { resize: vertical; line-height: 1.5; }
 .adm-sec-save { flex: none; margin-left: auto; padding: 7px 14px; font-size: 13px; white-space: nowrap; background: #2563eb; border-color: #2563eb; color: #fff; }
 .adm-sec-save:hover:not(:disabled) { background: #1d4ed8; border-color: #1d4ed8; }
 @media (max-width: 700px) { .adm-sec-head { flex-wrap: wrap; } .adm-sec-save { margin-left: 0; } }
+
+/* rarely needed fields tuck away under "More options" */
+.adm-more { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; }
+.adm-more > summary { cursor: pointer; font-weight: 600; font-size: 13.5px; list-style: none; }
+.adm-more > summary::-webkit-details-marker { display: none; }
+.adm-more > summary::before { content: '+ '; }
+.adm-more[open] > summary::before { content: '− '; }
+.adm-more[open] > summary { margin-bottom: 12px; }

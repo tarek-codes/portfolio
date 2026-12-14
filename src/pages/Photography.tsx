@@ -98,8 +98,7 @@ export default function PhotographyPage() {
               {Array.from({length: cols}, (_, c) => (
                 <div key={c} className="ph-col">
                   {shown.map((p, i) => i % cols === c && (
-                    <button key={p.src} className="ph-tile" onClick={() => setOpen(i)} aria-label={`Open photo: ${p.title}`}
-                      style={p.width && p.height ? {aspectRatio: `${p.width} / ${p.height}`} : undefined}>
+                    <button key={p.src} className="ph-tile" onClick={() => setOpen(i)} aria-label={`Open photo: ${p.title}`}>
                       <img src={p.src} alt={p.alt ?? p.title} loading="lazy" decoding="async" />
                       <span className="ph-cap">
                         <small>{String(i + 1).padStart(2, '0')}{p.category ? ` — ${p.category}` : ''}</small>

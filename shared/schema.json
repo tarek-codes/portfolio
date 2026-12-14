@@ -140,7 +140,8 @@
     {
      "key": "brand",
      "label": "Brand colour (CSS colour, tints the name pill and dates)",
-     "type": "text"
+     "type": "text",
+     "advanced": true
     },
     {
      "key": "when",
@@ -160,12 +161,14 @@
     {
      "key": "logoBg",
      "label": "Logo background (CSS colour)",
-     "type": "text"
+     "type": "text",
+     "advanced": true
     },
     {
      "key": "initials",
      "label": "Initials (if no logo)",
-     "type": "text"
+     "type": "text",
+     "advanced": true
     },
     {
      "key": "points",
@@ -215,12 +218,14 @@
     {
      "key": "logoBg",
      "label": "Logo background (CSS colour)",
-     "type": "text"
+     "type": "text",
+     "advanced": true
     },
     {
      "key": "initials",
      "label": "Initials (if no logo)",
-     "type": "text"
+     "type": "text",
+     "advanced": true
     },
     {
      "key": "location",
@@ -246,7 +251,8 @@
     {
      "key": "bio",
      "label": "Short bio (shown in the popup)",
-     "type": "textarea"
+     "type": "textarea",
+     "advanced": true
     },
     {
      "key": "image",
@@ -256,7 +262,8 @@
     {
      "key": "imageAlt",
      "label": "Photo description",
-     "type": "text"
+     "type": "text",
+     "advanced": true
     }
    ]
   },
@@ -270,7 +277,8 @@
      "key": "slug",
      "label": "URL slug (a-z, 0-9, -)",
      "type": "text",
-     "required": true
+     "required": true,
+     "advanced": true
     },
     {
      "key": "name",
@@ -291,12 +299,14 @@
     {
      "key": "overview",
      "label": "Overview",
-     "type": "textarea"
+     "type": "textarea",
+     "advanced": true
     },
     {
      "key": "problem",
      "label": "Problem statement",
-     "type": "textarea"
+     "type": "textarea",
+     "advanced": true
     },
     {
      "key": "highlights",
@@ -366,7 +376,8 @@
        "type": "url",
        "required": true
       }
-     ]
+     ],
+     "advanced": true
     }
    ]
   },
@@ -428,12 +439,14 @@
     {
      "key": "imageAlt",
      "label": "Image description",
-     "type": "text"
+     "type": "text",
+     "advanced": true
     },
     {
      "key": "imageHref",
      "label": "Image link",
-     "type": "url"
+     "type": "url",
+     "advanced": true
     }
    ]
   },
@@ -447,7 +460,8 @@
      "key": "id",
      "label": "Id (a-z, 0-9, -)",
      "type": "text",
-     "required": true
+     "required": true,
+     "advanced": true
     },
     {
      "key": "name",
@@ -653,17 +667,20 @@
       {
        "key": "imageAlt",
        "label": "Hero image description",
-       "type": "text"
+       "type": "text",
+       "advanced": true
       },
       {
        "key": "imageCredit",
        "label": "Image credit",
-       "type": "text"
+       "type": "text",
+       "advanced": true
       },
       {
        "key": "imageCreditHref",
        "label": "Image credit link",
-       "type": "url"
+       "type": "url",
+       "advanced": true
       }
      ]
     }
@@ -717,12 +734,14 @@
     {
      "key": "link",
      "label": "Link (Letterboxd / TMDB)",
-     "type": "url"
+     "type": "url",
+     "advanced": true
     },
     {
      "key": "watchedOn",
      "label": "Watched on (date)",
-     "type": "text"
+     "type": "text",
+     "advanced": true
     }
    ]
   },
@@ -848,7 +867,8 @@
     {
      "key": "imageAlt",
      "label": "Photo description",
-     "type": "text"
+     "type": "text",
+     "advanced": true
     }
    ]
   },
@@ -873,7 +893,8 @@
     {
      "key": "alt",
      "label": "Description (for screen readers)",
-     "type": "text"
+     "type": "text",
+     "advanced": true
     },
     {
      "key": "category",
@@ -897,29 +918,19 @@
     {
      "key": "date",
      "label": "Date taken (e.g. Mar 2026)",
-     "type": "text"
+     "type": "text",
+     "advanced": true
     },
     {
      "key": "camera",
      "label": "Camera / lens / settings",
-     "type": "text"
+     "type": "text",
+     "advanced": true
     },
     {
      "key": "note",
      "label": "Story behind the shot",
      "type": "textarea"
-    },
-    {
-     "key": "width",
-     "label": "Width in px (optional, avoids layout shift)",
-     "type": "number",
-     "min": 1
-    },
-    {
-     "key": "height",
-     "label": "Height in px (optional)",
-     "type": "number",
-     "min": 1
     }
    ]
   },
@@ -1172,7 +1183,8 @@
     {
      "key": "excerpt",
      "label": "Short summary (shown in the list)",
-     "type": "textarea"
+     "type": "textarea",
+     "advanced": true
     },
     {
      "key": "body",
@@ -1182,7 +1194,8 @@
     {
      "key": "link",
      "label": "Link to read it elsewhere instead (optional, e.g. Medium)",
-     "type": "url"
+     "type": "url",
+     "advanced": true
     }
    ]
   }

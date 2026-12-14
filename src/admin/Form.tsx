@@ -6,14 +6,24 @@ import GeoFinder, {nearestDistrict, slug} from './GeoFinder';
 
 type Obj = Record<string, unknown>;
 
+const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+/** [typed field, field it fills, how]: the second is filled while it is empty or still matches what the first used to give */
+const DERIVE: [string, string, (s: string) => string][] = [
+  ['name', 'id', slug], ['name', 'slug', slug],
+  ['title', 'alt', (s) => s], ['title', 'imageAlt', (s) => s], ['name', 'imageAlt', (s) => s],
+  ['org', 'initials', initials], ['school', 'initials', initials],
+];
+
 /** A form for one object, built from the schema's field list. Calls onChange with the whole updated object. */
 export function FieldsForm({fields, value, onChange}: {fields: Field[]; value: Obj; onChange: (v: Obj) => void}) {
   const keys = new Set(fields.map((f) => f.key));
-  const places = keys.has('lat') && keys.has('lon') && keys.has('name');
+  const places = keys.has('lat') && keys.has('lon') && (keys.has('name') || keys.has('school'));
   const set = (key: string, v: unknown) => {
     const next: Obj = {...value, [key]: v};
-    // the id follows the name until it has been edited by hand
-    if (key === 'name' && keys.has('id') && (!value.id || value.id === slug(String(value.name ?? '')))) next.id = slug(String(v));
+    // ids, alt texts and initials follow what you type until you edit them by hand
+    for (const [src, dst, fn] of DERIVE) {
+      if (key === src && keys.has(dst) && (!value[dst] || value[dst] === fn(String(value[src] ?? '')))) next[dst] = fn(String(v));
+    }
     // a typed coordinate pair picks the district when none is chosen yet
     if ((key === 'lat' || key === 'lon') && keys.has('district') && !next.district && next.lat !== '' && next.lon !== '' && next.lat != null && next.lon != null) next.district = nearestDistrict(Number(next.lat), Number(next.lon));
     onChange(next);
@@ -21,17 +31,30 @@ export function FieldsForm({fields, value, onChange}: {fields: Field[]; value: O
   const pickPlace = (h: {name: string; area: string; lat: number; lon: number}) => {
     const next: Obj = {...value, lat: h.lat, lon: h.lon};
     if (keys.has('district')) next.district = nearestDistrict(h.lat, h.lon);
-    if (!value.name) next.name = h.name;
+    if (keys.has('name') && !value.name) {
+      next.name = h.name;
+      for (const [src, dst, fn] of DERIVE) if (src === 'name' && keys.has(dst) && !value[dst]) next[dst] = fn(h.name);
+    }
     if (keys.has('area') && !value.area) next.area = h.area;
-    if (keys.has('id') && (!value.id || value.id === slug(String(value.name ?? '')))) next.id = slug(String(next.name));
+    if (keys.has('location') && !value.location) next.location = [h.name, h.area].filter(Boolean).join(', ');
     onChange(next);
   };
   return (
     <div className="adm-fields">
       {places && <GeoFinder onPick={pickPlace} />}
-      {fields.map((f) => (
+      {fields.filter((f) => !f.advanced).map((f) => (
         <FieldInput key={f.key} field={f} value={value[f.key]} onChange={(v) => set(f.key, v)} />
       ))}
+      {fields.some((f) => f.advanced) && (
+        <details className="adm-more">
+          <summary>More options <span className="adm-muted">({fields.filter((f) => f.advanced).map((f) => f.label.replace(/ \(.*$/, '')).join(', ')})</span></summary>
+          <div className="adm-fields">
+            {fields.filter((f) => f.advanced).map((f) => (
+              <FieldInput key={f.key} field={f} value={value[f.key]} onChange={(v) => set(f.key, v)} />
+            ))}
+          </div>
+        </details>
+      )}
     </div>
   );
 }
