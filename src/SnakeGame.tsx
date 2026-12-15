@@ -146,11 +146,11 @@ export default function SnakeGame() {
         <form className="snake-who" onSubmit={(e) => { e.preventDefault(); if (phase !== 'playing') start(); }}>
           <label htmlFor="snake-name" className="snake-label">GitHub username</label>
           <div className="snake-row">
-            <input id="snake-name" className="snake-input" value={name} onChange={(e) => setName(clean(e.target.value))} placeholder="octocat" maxLength={16}
+            <input id="snake-name" className="snake-input" value={name} onChange={(e) => setName(clean(e.target.value))} placeholder="github username" maxLength={16}
               autoComplete="off" autoCapitalize="none" spellCheck={false} disabled={phase === 'playing'} aria-describedby="snake-hint" />
             <button type="submit" className="snake-btn" disabled={!ok || phase === 'playing'}>{phase === 'over' ? 'Play again' : 'Play'}</button>
           </div>
-          <p id="snake-hint" className="snake-hint">Small letters only, 2 to 16, no numbers. Arrow keys or WASD, or swipe on the board.</p>
+          <p id="snake-hint" className="snake-hint">Small letters only, no numbers. Arrow keys, WASD or swipe.</p>
         </form>
         <div className="snake-board" onTouchStart={(e) => { touch.current = {x: e.touches[0].clientX, y: e.touches[0].clientY}; }} onTouchEnd={onTouchEnd}>
           <div className="snake-stats" aria-live="polite"><span>Score <b>{score}</b></span><span>Best <b>{best}</b></span></div>

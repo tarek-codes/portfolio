@@ -14,7 +14,7 @@ import {profile, about, experience, education, projects, skills, achievements} f
 import {Logo, Section, BulletList, SkillPill, toneStyle} from '../ui';
 import {Icon} from '@astryxdesign/core/Icon';
 import {brandIcons, skillIcons} from '../icons';
-import {CalendarDaysIcon, XMarkIcon, MapPinIcon, ComputerDesktopIcon, DocumentTextIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon, PuzzlePieceIcon, CodeBracketIcon, ServerStackIcon, CpuChipIcon, LanguageIcon, CircleStackIcon, Squares2X2Icon, SparklesIcon, CursorArrowRaysIcon} from '@heroicons/react/24/outline';
+import {CalendarDaysIcon, XMarkIcon, MapPinIcon, ComputerDesktopIcon, DocumentTextIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon, CodeBracketIcon, ServerStackIcon, CpuChipIcon, LanguageIcon, CircleStackIcon, Squares2X2Icon, SparklesIcon, CursorArrowRaysIcon} from '@heroicons/react/24/outline';
 import CvModal from '../CvModal';
 import SnakeGame from '../SnakeGame';
 
@@ -344,7 +344,7 @@ export default function Home() {
         </VStack>
       </Section>
 
-      <Section id="snake" title="Play Snake" icon={PuzzlePieceIcon}>
+      <Section id="snake">
         <SnakeGame />
       </Section>
     </>
