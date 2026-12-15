@@ -2,7 +2,7 @@ import {useContext, useEffect, useState} from 'react';
 import {ThemeControls} from '../theme-controls';
 import {Link, useNavigate} from 'react-router-dom';
 import {COLLECTIONS, COLLECTION_NAMES, type CollectionDef} from '../schema';
-import {applyCollection, getCollection, resetCollection, useContentVersion} from '../remote';
+import {applyCollection, getCollection, loadRemoteContent, refreshCollection, resetCollection, useContentVersion} from '../remote';
 import type {Game, Watched} from '../content';
 import {ApiError, api, getToken, setToken} from './api';
 import {FieldsForm} from './Form';
@@ -68,20 +68,25 @@ const blankItem = (def: CollectionDef): Obj =>
   Object.fromEntries(def.fields.map((f) => [f.key, f.type === 'strings' || f.type === 'list' ? [] : '']));
 
 export default function AdminPage() {
-  const [state, setState] = useState<'checking' | 'out' | 'in'>(getToken() ? 'checking' : 'out');
+  const [state, setState] = useState<'checking' | 'out' | 'in' | 'failed'>(getToken() ? 'checking' : 'out');
   const [info, setInfo] = useState<Info>(() => JSON.parse(sessionStorage.getItem('pf-admin-info') || '{"storage":"","tmdb":false}'));
 
   useEffect(() => {
     document.title = 'Admin · Tarek Alam Bhuiyan';
     if (!getToken()) return;
-    api('/api/session').then(() => setState('in')).catch(() => { setToken(''); setState('out'); });
+    // Load the saved content in full before the editor opens: the site's own 0.8s load can time out, and saving
+    // from the built-in defaults would wipe what was added before.
+    api('/api/session')
+      .then(async () => { if (await loadRemoteContent(15000)) setState('in'); else setState('failed'); })
+      .catch(() => { setToken(''); setState('out'); });
   }, []);
 
   const signOut = () => { setToken(''); setState('out'); };
 
   if (state === 'checking') return <div className="adm-login-page adm-muted">Checking your session…</div>;
+  if (state === 'failed') return <div className="adm-login-page adm-muted">Could not load your saved content, so editing is paused to protect it. Reload the page to try again.</div>;
   if (state === 'out') {
-    return <Login onDone={(i) => { setInfo(i); sessionStorage.setItem('pf-admin-info', JSON.stringify(i)); setState('in'); }} />;
+    return <Login onDone={(i) => { setInfo(i); sessionStorage.setItem('pf-admin-info', JSON.stringify(i)); setState('checking'); void loadRemoteContent(15000).then((ok) => setState(ok ? 'in' : 'failed')); }} />;
   }
   return <Dashboard info={info} onSignOut={signOut} />;
 }
@@ -172,7 +177,9 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
   const subOf = (it: Obj) => (def.subtitleKey ? String(it[def.subtitleKey] ?? '') : '');
 
   const saveDraft = async () => {
-    const next = editing === 'new' ? [...list, draft] : list.map((x, i) => (i === editing ? draft : x));
+    const base = editing === 'new' ? await latest().catch(() => null) : list;
+    if (!base) { setMsg({kind: 'err', text: 'Could not load your saved content. Nothing was changed.'}); return; }
+    const next = editing === 'new' ? [...base, draft] : list.map((x, i) => (i === editing ? draft : x));
     if (await save(next)) setEditing(null);
   };
   const remove = async (i: number) => {
@@ -197,10 +204,12 @@ function Dashboard({info, onSignOut}: {info: Info; onSignOut: () => void}) {
       setMsg({kind: 'ok', text: 'Reset to the default.'});
     } catch (e) { setMsg({kind: 'err', text: (e as Error).message}); } finally { setBusy(false); }
   };
-  const addMusic = async (adds: Obj[]) => { await save([...list, ...adds], `Added ${adds.length} to "${def.label}".`); };
-  const addMedia = async (adds: Watched[]) => { await save([...list, ...adds], `Added ${adds.length} to your watched list.`); };
-  const addPictures = async (adds: Obj[]) => { await save([...list, ...adds], `Added ${adds.length} to "${def.label}". Open one to add a caption or details.`); };
-  const addGames = async (adds: Game[]) => { await save([...list, ...adds], `Added ${adds.length} to your games list.`); };
+  /** The saved list as it is on the server right now (the screen's copy may be stale, e.g. edited in another tab). */
+  const latest = async () => (def.kind === 'list' ? ((await refreshCollection(name)) as Obj[]) : []);
+  const addMusic = async (adds: Obj[]) => { await save([...(await latest()), ...adds], `Added ${adds.length} to "${def.label}".`); };
+  const addMedia = async (adds: Watched[]) => { await save([...(await latest()), ...adds], `Added ${adds.length} to your watched list.`); };
+  const addPictures = async (adds: Obj[]) => { await save([...(await latest()), ...adds], `Added ${adds.length} to "${def.label}". Open one to add a caption or details.`); };
+  const addGames = async (adds: Game[]) => { await save([...(await latest()), ...adds], `Added ${adds.length} to your games list.`); };
 
   return (
     <div data-lenis-prevent className={"adm" + (collapsed ? " collapsed" : "") + (preview ? " previewing" : "") + (dragging ? " dragging" : "")} style={{['--pw' as string]: pw + 'px'}}>

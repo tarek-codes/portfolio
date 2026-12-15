@@ -39,12 +39,24 @@ export function applyCollection(name: string, value: unknown, notify = true) {
 
 export const resetCollection = (name: string) => applyCollection(name, clone(defaults[name]));
 
+/** Loads the saved edits. Resolves true when the server answered; false when offline or on static hosting. */
 export async function loadRemoteContent(timeoutMs = 800) {
   try {
-    const r = await fetch('/api/content', {signal: AbortSignal.timeout(timeoutMs)});
-    if (!r.ok) return;
+    const r = await fetch('/api/content', {signal: AbortSignal.timeout(timeoutMs), cache: 'no-store'});
+    if (!r.ok) return false;
     const {collections} = (await r.json()) as {collections?: Record<string, unknown>};
     for (const [name, value] of Object.entries(collections || {})) applyCollection(name, value, false);
     bump();
-  } catch { /* offline or no backend (static hosting): the built-in content is used */ }
+    return true;
+  } catch { /* offline or no backend (static hosting): the built-in content is used */ return false; }
+}
+
+/** Re-reads one collection from the server (throws if it cannot), so an edit never builds on a stale copy. */
+export async function refreshCollection(name: string) {
+  const r = await fetch('/api/content', {signal: AbortSignal.timeout(15000), cache: 'no-store'});
+  if (!r.ok) throw new Error('Could not load your saved content. Nothing was changed.');
+  const {collections} = (await r.json()) as {collections?: Record<string, unknown>};
+  const v = collections?.[name];
+  applyCollection(name, v === undefined ? clone(defaults[name]) : v);
+  return getCollection(name);
 }
