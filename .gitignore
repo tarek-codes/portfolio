@@ -6,3 +6,5 @@ dist
 data/content.json
 data/visitors.json
 data/uploads/
+
+data/scores.json

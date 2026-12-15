@@ -2,6 +2,8 @@
 //   GET    /api/content              edited content (public)
 //   POST   /api/visit                {id} -> {count}  counts a unique visitor (public; ids are hashed, never stored raw)
 //   GET    /api/visitors             {count}  unique visitors so far (public)
+//   GET    /api/leaderboard          {top:[{name,score}]}  snake high scores (public)
+//   POST   /api/score                {name,seed,moves} -> {top,score}  the run is replayed on the server; only a real game counts (public)
 //   POST   /api/login                {password} -> {token}
 //   GET    /api/session              checks a token
 //   PUT    /api/content/:name        {value}  (auth)   save a collection
@@ -14,6 +16,7 @@
 import crypto from 'node:crypto';
 import schema from '../shared/schema.json' with {type: 'json'};
 import {createStore} from './store.mjs';
+import {replay} from '../shared/snake.mjs';
 
 const COLLECTIONS = schema.collections;
 const TOKEN_TTL_MS = 4 * 60 * 60 * 1000; // a stolen token dies fast; to cut off every session at once, change ADMIN_SESSION_SECRET
@@ -93,6 +96,18 @@ function visitBrake(ip) {
   const rec = visitsByIp.get(ip);
   if (!rec || rec.reset < now) { visitsByIp.set(ip, {count: 1, reset: now + 60 * 60 * 1000}); return; }
   if (++rec.count > 10) throw new HttpError(429, 'Too many visits from this address.');
+}
+
+/* ---------------- snake leaderboard ---------------- */
+
+/* a few finished games per IP per hour; the run itself is replayed by the server, so a score can't simply be made up */
+const scoresByIp = new Map();
+function scoreBrake(ip) {
+  const now = Date.now();
+  if (scoresByIp.size > 5000) scoresByIp.clear();
+  const rec = scoresByIp.get(ip);
+  if (!rec || rec.reset < now) { scoresByIp.set(ip, {count: 1, reset: now + 60 * 60 * 1000}); return; }
+  if (++rec.count > 60) throw new HttpError(429, 'Too many games from this address. Try again later.');
 }
 
 /* ---------------- validation: only known fields, sane types ---------------- */
@@ -546,6 +561,18 @@ export async function handle({method, url, headers = {}, body, ip = 'unknown'}) 
   const json = (status, data) => ({status, body: data});
   try {
     if (method === 'GET' && p === '/api/content') return json(200, await getStore().getAll());
+
+    if (method === 'GET' && p === '/api/leaderboard') return json(200, {top: await getStore().topScores(10)});
+
+    if (method === 'POST' && p === '/api/score') {
+      const name = body && typeof body.name === 'string' ? body.name : '';
+      if (!/^[a-z]{2,16}$/.test(name)) throw new HttpError(400, 'Use 2 to 16 small letters, no numbers.');
+      scoreBrake(ip);
+      const g = replay(body.seed, body.moves);
+      if (!g || !g.over) throw new HttpError(400, 'That game could not be verified.');
+      if (g.score < 1) return json(200, {score: 0, top: await getStore().topScores(10)});
+      return json(200, {score: g.score, top: await getStore().submitScore(name, g.score, 10)});
+    }
 
     if (method === 'GET' && p === '/api/visitors') return json(200, {count: await getStore().countVisitors()});
 

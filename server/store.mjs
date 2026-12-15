@@ -6,6 +6,7 @@ import path from 'node:path';
 
 const KEY = 'portfolio:content';
 const VISITORS_KEY = 'portfolio:visitors';
+const SCORES_KEY = 'portfolio:snake';
 
 function fileStore(file) {
   const read = async () => {
@@ -33,6 +34,7 @@ function fileStore(file) {
       await write(d);
     },
     ...fileVisitors(path.join(path.dirname(file), 'visitors.json')),
+    ...fileScores(path.join(path.dirname(file), 'scores.json')),
     async putImage(id, dataUrl) {
       const dir = path.join(path.dirname(file), 'uploads');
       await fs.mkdir(dir, {recursive: true});
@@ -63,6 +65,33 @@ function fileVisitors(file) {
           await fs.rename(tmp, file);
         }
         return ids.size;
+      });
+      queue = job.catch(() => {});
+      return job;
+    },
+  };
+}
+
+/** Snake leaderboard: each name keeps its best score. Writes are serialised so two scores at once can't lose one. */
+function fileScores(file) {
+  let queue = Promise.resolve();
+  const read = async () => {
+    try { return JSON.parse(await fs.readFile(file, 'utf8')); } catch { return {}; }
+  };
+  const top = (all, n) => Object.entries(all).map(([name, score]) => ({name, score})).sort((a, b) => b.score - a.score || (a.name < b.name ? -1 : 1)).slice(0, n);
+  return {
+    topScores: async (n) => top(await read(), n),
+    submitScore(name, score, n) {
+      const job = queue.then(async () => {
+        const all = await read();
+        if (!(all[name] >= score)) {
+          all[name] = score;
+          await fs.mkdir(path.dirname(file), {recursive: true});
+          const tmp = `${file}.${process.pid}.tmp`;
+          await fs.writeFile(tmp, JSON.stringify(all));
+          await fs.rename(tmp, file);
+        }
+        return top(all, n);
       });
       queue = job.catch(() => {});
       return job;
@@ -111,6 +140,19 @@ function upstashStore(url, token) {
       const r = await fetch(`${url}/get/${encodeURIComponent(`portfolio:img:${id}`)}`, {headers});
       if (!r.ok) throw new Error(`Storage read failed (${r.status})`);
       return (await r.json()).result || null;
+    },
+    async topScores(n) {
+      const r = await fetch(url, {method: 'POST', headers, body: JSON.stringify(['ZREVRANGE', SCORES_KEY, 0, n - 1, 'WITHSCORES'])});
+      if (!r.ok) throw new Error(`Storage read failed (${r.status})`);
+      const flat = (await r.json()).result || [];
+      const out = [];
+      for (let i = 0; i < flat.length; i += 2) out.push({name: String(flat[i]), score: Number(flat[i + 1])});
+      return out;
+    },
+    async submitScore(name, score, n) {
+      const r = await fetch(url, {method: 'POST', headers, body: JSON.stringify(['ZADD', SCORES_KEY, 'GT', score, name])}); // GT: only ever raises a name's best
+      if (!r.ok) throw new Error(`Storage write failed (${r.status})`);
+      return this.topScores(n);
     },
     async countVisitors() {
       const r = await fetch(url, {method: 'POST', headers, body: JSON.stringify(['SCARD', VISITORS_KEY])});

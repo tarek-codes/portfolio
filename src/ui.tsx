@@ -32,6 +32,7 @@ export const TONES: Record<string, [string, string, string, string]> = {
   education: ['#bbf7d0', '#14532d', '#14532d', '#bbf7d0'],
   projects: ['#fecaca', '#991b1b', '#7f1d1d', '#fca5a5'],
   skills: ['#ddd6fe', '#4c1d95', '#4c1d95', '#ddd6fe'],
+  snake: ['#bbf7d0', '#14532d', '#14532d', '#bbf7d0'],
   achievements: ['#fed7aa', '#7c2d12', '#7c2d12', '#fed7aa'],
   home: ['#e5e7eb', '#111827', '#374151', '#f3f4f6'],
   artists: ['#fbcfe8', '#831843', '#831843', '#fbcfe8'],

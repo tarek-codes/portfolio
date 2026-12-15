@@ -14,8 +14,9 @@ import {profile, about, experience, education, projects, skills, achievements} f
 import {Logo, Section, BulletList, SkillPill, toneStyle} from '../ui';
 import {Icon} from '@astryxdesign/core/Icon';
 import {brandIcons, skillIcons} from '../icons';
-import {CalendarDaysIcon, XMarkIcon, MapPinIcon, ComputerDesktopIcon, DocumentTextIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon, CodeBracketIcon, ServerStackIcon, CpuChipIcon, LanguageIcon, CircleStackIcon, Squares2X2Icon, SparklesIcon, CursorArrowRaysIcon} from '@heroicons/react/24/outline';
+import {CalendarDaysIcon, XMarkIcon, MapPinIcon, ComputerDesktopIcon, DocumentTextIcon, UserCircleIcon, BriefcaseIcon, AcademicCapIcon, RectangleStackIcon, WrenchScrewdriverIcon, TrophyIcon, PuzzlePieceIcon, CodeBracketIcon, ServerStackIcon, CpuChipIcon, LanguageIcon, CircleStackIcon, Squares2X2Icon, SparklesIcon, CursorArrowRaysIcon} from '@heroicons/react/24/outline';
 import CvModal from '../CvModal';
+import SnakeGame from '../SnakeGame';
 
 /** an icon for each professional interest, picked by keyword so new interests added in the admin still get one */
 const INTEREST_ICONS: [RegExp, typeof CodeBracketIcon][] = [[/full|web|front/i, CodeBracketIcon], [/backend|api/i, ServerStackIcon], [/machine|learning|ai\b/i, CpuChipIcon], [/nlp|language/i, LanguageIcon], [/data/i, CircleStackIcon], [/system|design|architect/i, Squares2X2Icon], [/hack/i, TrophyIcon]];
@@ -341,6 +342,10 @@ export default function Home() {
             );
           })}
         </VStack>
+      </Section>
+
+      <Section id="snake" title="Play Snake" icon={PuzzlePieceIcon}>
+        <SnakeGame />
       </Section>
     </>
   );
